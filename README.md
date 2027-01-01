@@ -1,53 +1,57 @@
-# The binary Goldbach exceptional set below the square-root barrier
+# Unconditional Goldbach Exceptional Set Below Square Root
 
-**Peiwei Wu and Qian Peng** · v1.0.0 · January 1, 2027  
-Sole corresponding author — [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+Version 1.1.0 · January 1, 2027 · Peiwei Wu and Qian Peng
 
-[Repository](https://github.com/zxcipo753/unconditional-goldbach-exceptional-set-below-square-root) · [Manuscript](main.tex) · [Verifier](verify.py) · [Citation](CITATION.cff) · [MIT license](LICENSE)
+Qian Peng is the sole corresponding author. Contact [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au).
 
-Let $E(X)$ count positive even integers up to $X$ that cannot be expressed as a sum of two primes. Equal primes are allowed. The preprint proves the unconditional bound
+## Result and scope
+
+Let $E(X)$ count positive even integers at most $X$ that cannot be written as the sum of two primes. Equal primes are allowed. The manuscript proves
 
 $$
-E(X) \ll X^{79/159} = X^{1/2-1/318}.
+E(X) \ll X^{47/100} \qquad (X \ge 2)
 $$
 
-The implied constant is ineffective because the argument uses Siegel's theorem. The proof uses no GRH and no theorem from an unrefereed 2025–2026 manuscript. The comparison with recent preprints concerns the analytic inputs. Section 3 credits [Huixi Li, Theorem 1.1 (December 2026)](https://hexagonmath.org/2612.07415v1) for the arbitrary-modulus Burgess bound and gives a self-contained proof of the auxiliary form used here.
+with an ineffective absolute constant. The previous release gave the exponent $79/159$. The proof combines a correlation estimate on a set of frequencies with a bound for groups of zeros at one modulus. The new comparisons in §7.4 and the weights in §8 allow the conductor cutoff $X^{53/100}$.
 
-## Reproduce the finite certificate
+Section 13 also localizes the possible excess over $O(X^{0.45})$ on each sufficiently large block $[X,2X]$. Outside a bounded union of progressions $d \mid C!\,n$ with $X^{0.53}<d\le X^{0.55}$, at most $O(X^{0.45})$ exceptional integers remain. The stronger global exponent $0.45$ is open in this argument.
 
-From the release directory, use Python 3.9 or later with assertions enabled.
+## Contents
+
+| File | Purpose |
+| --- | --- |
+| `main.tex` | Complete manuscript, proofs, tables, disclosure and bibliography in one LaTeX source |
+| `verify.py` | Standalone verifier with the full integer certificate embedded |
+| `README.md` | Reproduction instructions and interpretation of the checks |
+| `CITATION.cff` | Citation metadata and author identifiers |
+| `LICENSE` | MIT licence for the software and accompanying documentation |
+
+## Reproduce the finite checks
+
+Use Python 3.9 or later with assertions enabled. From the directory containing this file run
 
 ```sh
-OMP_NUM_THREADS=1 python3 -I -B -W error verify.py
+python3 verify.py
 ```
 
-The verifier needs only the standard library. It reads no external data, uses no network or optimizer, and embeds the certificate in `CERT`. A successful run exits with status 0 and reports
+From the parent directory the equivalent command is `python3 out_v110/verify.py`. The verifier uses only the Python standard library. It requires no network access, external data, optimizer or LaTeX installation. The options `-O` and `-OO` disable assertions and are rejected.
+
+A successful run exits with status 0. Its final three lines are
 
 ```text
-3860 finite prime-power lift checks passed.
-Scales, first-zero comparisons and small real parameters passed.
-35 records, 1386 Gaussian rows, 7522 packet ranges, 698038 interval tests including subdivisions
-Largest certified cost = 998000031/1000000000 = 0.998000031 < 0.999
-PASS for the finite inequalities.
+76 records, 2898 Gaussian rows, 18869 packet ranges, 3167840 interval tests including subdivisions
+Largest cost 998950032 / 1000000000 < 999/1000
+PASS for the finite inequalities. Analytic inputs and deductions require proof.
 ```
 
-The interval tests use directed integer rounding and rational arithmetic. They check the inequalities in Sections 7–8 using published first-zero bounds as data. The prime-power examples illustrate Section 3.4. The general analytic arguments and the published inputs require mathematical review.
+The program uses integer and rational arithmetic with outward rounding. Sections 5.5 and 8.3 explain the enclosures, subdivision tests and tails. The run also checks 2,700 complex Gaussian cells and their infinite tail, 28,260 coefficient comparisons and 3,860 prime-power lift examples.
 
-## Reading guide
+Two printed ratios concern the same unmarked packet at $t=3.715$. The ratio must be at most one. For $A=400/159$ it lies between $0.983781$ and $0.983782$. For $A=80/33$ it lies between $1.941286$ and $1.941287$. Verifying the second interval confirms the obstruction in §13.1. It gives no lower bound on $E(X)$.
 
-| Sections | Argument |
-| --- | --- |
-| 1–3 | The theorem, classical inputs and the auxiliary character-sum lemma |
-| 4–6 | Prime response, Graham's sieve, centered Gaussian tests and exponential weights |
-| 7–8 | First-zero comparisons, packet bounds and the finite certificate |
-| 9–11 | Restricted density estimates, bilinear approximation and correlation |
-| 12–13 | A possible Siegel zero, positivity and the dyadic conclusion |
-| 14 | Sharp absolute-counting criterion, cube conductors and the $33/53$ alternative |
+The computation checks the finite inequalities and exponent margins. The conductor-uniform character estimate, density estimates and Fourier argument require the written proofs. Section 3 credits Huixi Li’s preprint [Hexagon:2612.07415v1](https://hexagonmath.org/2612.07415v1) and gives a self-contained auxiliary proof of the form used here. The argument assumes no result from an unrefereed manuscript or external zero table.
 
-The single source file `main.tex` uses the standard article class with `amsmath`, `amssymb`, `amsthm` and `hyperref`. It includes its bibliography and needs no external figures or bibliography database. On a typesetting host, compile twice to resolve references.
+## Citation and version history
 
-## Citation
+Cite Peiwei Wu and Qian Peng, *Unconditional Goldbach Exceptional Set Below Square Root*, version 1.1.0, January 1, 2027. The [concept DOI](https://doi.org/10.5281/zenodo.25860118) identifies the series. The [v1.0.0 DOI](https://doi.org/10.5281/zenodo.25860119) identifies the earlier release, *The binary Goldbach exceptional set below the square-root barrier*. This package uses the concept DOI and assigns no new release DOI.
 
-Peiwei Wu and Qian Peng (2027). *The binary Goldbach exceptional set below the square-root barrier*. Version 1.0.0. Manuscript and verification software. [GitHub](https://github.com/zxcipo753/unconditional-goldbach-exceptional-set-below-square-root).
-
-Machine-readable citation and archive metadata are in [CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json).
+The manuscript uses the standard article class with AMS mathematics, booktabs, geometry and hyperref. All references are inline. No separate bibliography, figures or generated files are required.
