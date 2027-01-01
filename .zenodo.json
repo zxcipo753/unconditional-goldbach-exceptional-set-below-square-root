@@ -1,10 +1,10 @@
 {
-  "title": "Unconditional Goldbach Exceptional Set Below Square Root (E(X) << X^{47/100})",
+  "title": "Unconditional Goldbach Exceptional Set Below Square Root",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2027-01-01",
-  "version": "1.1.0",
-  "description": "First released on 2027-01-01 (v1.0.0 DOI: 10.5281/zenodo.25860119, original title: 'The binary Goldbach exceptional set below the square-root barrier'). This v1.1.0 update sharpens the unconditional binary Goldbach exceptional set bound from E(X) << X^{79/159} to E(X) << X^{47/100} via quotient-conductor character grouping, an elementary Stepanov-Weil character sum bound, and deterministic finite certificate checks (verify.py).",
+  "version": "1.2.0",
+  "description": "First released on 2027-01-01 (v1.0.0 DOI: 10.5281/zenodo.25860119, original title: 'The binary Goldbach exceptional set below the square-root barrier'). This v1.2.0 update establishes unconditionally that E(X) << X^{9/20} (with an ineffective absolute constant) for the number of positive even integers up to X that are not sums of two primes, raising the admissible modulus to X^{11/20} via separate Gaussian shifts on characters and their quotients, a secondary test bounding earlier quotient-character zeros, and a positive local term compensating for the higher shift, accompanied by an integer- and rational-arithmetic verifier (verify.py).",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -28,7 +28,8 @@
     "Goldbach conjecture",
     "exceptional set",
     "analytic number theory",
-    "character sums",
-    "exponential sums"
+    "Dirichlet L-functions",
+    "zero-density estimates",
+    "character sums"
   ]
 }

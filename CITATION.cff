@@ -1,8 +1,8 @@
 cff-version: "1.2.0"
-message: "Please cite Peiwei Wu and Qian Peng, version 1.1.0, when using this manuscript or its verification software."
+message: "Please cite Peiwei Wu and Qian Peng, Unconditional Goldbach Exceptional Set Below Square Root, version 1.2.0 (2027), when using this manuscript or verifier."
 type: software
 title: "Unconditional Goldbach Exceptional Set Below Square Root"
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2027-01-01"
 authors:
   - family-names: "Wu"
@@ -23,11 +23,11 @@ identifiers:
 repository-code: "https://github.com/zxcipo753/unconditional-goldbach-exceptional-set-below-square-root"
 license: "MIT"
 abstract: >-
-  The manuscript gives the unconditional estimate E(X) = O(X^(47/100))
+  The manuscript gives the unconditional estimate E(X) = O(X^(9/20))
   for the number of positive even integers up to X that are not sums
   of two primes. The implied constant is ineffective. The standalone
-  Python verifier checks the finite weight inequalities and exponent
-  comparisons using integer and rational arithmetic.
+  Python verifier uses integer and rational arithmetic to check the
+  finite inequalities, including 24,089,880 interval and rectangle tests.
 keywords:
   - "binary Goldbach problem"
   - "exceptional sets"

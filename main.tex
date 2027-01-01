@@ -1,5 +1,7 @@
+% Version 1.2.0 of Zenodo concept 10.5281/zenodo.25860118
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage[letterpaper,margin=1.08in]{geometry}
@@ -7,16 +9,22 @@
 \hypersetup{
   pdftitle={Unconditional Goldbach Exceptional Set Below Square Root},
   pdfauthor={Peiwei Wu and Qian Peng},
-  pdfsubject={The binary Goldbach exceptional set and an unconditional exponent of 47/100}
+  pdfsubject={An unconditional bound with exponent 9/20 for the binary Goldbach exceptional set}
 }
 \raggedbottom
 \allowdisplaybreaks[2]
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
 \setlength{\emergencystretch}{2em}
 \setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*{\l@section}{\@dottedtocline{1}{0pt}{2.1em}}
+\makeatother
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\sgn}{sgn}
 \DeclareMathOperator{\Rea}{Re}
 \DeclareMathOperator{\Ima}{Im}
 \DeclareMathOperator{\cond}{cond}
@@ -35,27 +43,29 @@
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 
 \title{Unconditional Goldbach Exceptional Set Below Square Root}
-\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: qianpeng@student.unimelb.edu.au}}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
 \date{January 1, 2027}
 
 \begin{document}
 \maketitle
 \begin{abstract}
 Let $E(X)$ count the positive even integers up to $X$ that cannot be
-written as the sum of two primes. We prove $E(X)\ll X^{47/100}$
-with an ineffective absolute constant. On each dyadic block we approximate
-a prime exponential sum on the large spectrum of a probability measure
-supported on exceptional integers. After truncation, the conductors that
-matter at an integer $n$ divide a fixed multiple of $n$. Grouping
-characters by the conductors of their quotients reduces positivity to a
-quadratic inequality for zeros at one modulus. We prove this inequality
-using Gaussian weights, a sieve estimate and separate comparisons at the
-first zeros. We treat a possible exceptional real zero by a moving
-test. The accompanying certificate checks the finite inequalities
-using integer and rational arithmetic.
+written as a sum of two primes. We prove unconditionally that
+$E(X)\ll X^{9/20}$ with an ineffective absolute constant.
+The proof approximates the prime exponential sum on the large spectrum
+of a probability measure supported on exceptional integers. The resulting
+positivity problem reduces, away from a possible exceptional real zero,
+to bounding a sum of squares of exponential sums over zeros at one
+modulus. We increase the admissible modulus to $X^{11/20}$ by using
+separate Gaussian shifts on characters and their quotients. A second
+test bounds the contribution of earlier zeros on quotient characters.
+On each tested character a positive local term compensates for the
+loss from the higher shift. The accompanying certificate uses integer and rational
+arithmetic for $24{,}089{,}880$ interval and rectangle tests.
 \end{abstract}
 
-\tableofcontents
+{\small\tableofcontents\par}
+\clearpage
 
 \section{Introduction}\label{sec:1}
 
@@ -69,36 +79,22 @@ at most one.
 \begin{theorem}\label{thm:main}
 For every $X\ge 2$,
 \[
- E(X)\ll X^{47/100}.
+ E(X)\ll X^{9/20}=X^{0.45}.
 \]
 The implied constant is absolute and ineffective.
 \end{theorem}
 
-\paragraph{Relation to previous work.}
-Montgomery and Vaughan~\cite{MV} proved a power saving $E(X)\ll
-X^{1-\delta}$ for an absolute $\delta>0$. Pintz~\cite{P18} studied
-the exceptional set by retaining the terms of an explicit formula
-associated with zeros close to one. Our earlier release,
-v1.0.0~\cite{WP}, gave the exponent $79/159$, while Green and
-Peluse~\cite{GP26} independently studied the $0.48$ threshold.
-The improvement here comes from controlling additional zeros in the
-presence of a leading conjugate pair, reversing that comparison when a
-real zero leads, and accounting for the minimum in each group of zeros.
-The key comparisons are \eqref{eq:7.4} and \eqref{eq:7.5}.
+\subsection{The two counts}\label{sec:1.1}
 
-Huixi Li~\cite[Theorem 1.1]{Li} has stated a quantitative fourth-root
-character-sum estimate for arbitrary moduli. We give a self-contained
-proof of the qualitative estimate needed here in \sect{3}. This is an
-auxiliary lemma. We make no separate claim of novelty for the
-character-sum estimate. The references to preprints and to our earlier
-release give context. No theorem from an unrefereed source or numerical
-table of zeros is assumed.
-
-\paragraph{Choice of parameters.}
-On a block $[X,2X]$ fix
+We work on $[X,2X]$. Suppose $M$ exceptional integers remain after
+we set aside the progressions described below. If $M\ge X^{0.45}$,
+the uniform probability on these integers has squared mass
+$1/M\le X^{-0.45}$. The correlation formula will contradict this
+inequality once we prove positivity outside the progressions. The
+second count bounds the total size of the progressions. We take
 \[
- s=\frac{53}{100},\qquad A=\frac{400}{159},\qquad
- \frac34 As=1,\qquad 1-s=\frac{47}{100}.
+ s=\frac{11}{20},\qquad A=\frac{80}{33},\qquad
+ \frac34 As=1,\qquad 1-s=\frac9{20}.
 \]
 The correlation estimate of Sections~\ref{sec:9}--\ref{sec:11} holds
 against a probability $p$ on exceptional integers with
@@ -113,13 +109,113 @@ $\rho=\beta+i\gamma$ set
  Q=q^{3/4},\qquad L=\log Q,\qquad
  \lambda=(1-\beta)L,\qquad \mu=\gamma L .
 \]
-Then $X^{\beta-1}\le\exp(-A\lambda)$. Sections~\ref{sec:4}--\ref{sec:8}
-bound a sum of squares of sums of these majorants strictly below one.
-The size bound on the lists used there follows independently from
-\sect{9.1}. A real zero within $o(1/\log X)$ of one requires a
-separate argument in \sect{12}. Section~\ref{sec:13} completes the proof
-and locates the possible excess over $O(X^{0.45})$. We give a numerical
-obstruction to using the same weights for the latter exponent.
+Then $A\lambda\le(1-\beta)\log X$. To bound the contribution of
+zeros, group occurrences into packets $\mathcal P$ so that two characters
+in the same packet have a quotient of bounded conductor. We need
+\[
+ \sum_{\mathcal P}\left(\sum_{j\in\mathcal P}
+       \exp(-A\lambda_j)\right)^2 \le 1-\delta
+\]
+for some fixed $\delta>0$. Proposition~\ref{prop:fixed} gives the precise
+hypotheses. Sections~\ref{sec:4}--\ref{sec:8} prove it, using the list
+size bound of \sect{9.1}, which in turn uses only the preliminary
+estimates and the sieve limit \eqref{eq:4.3}. A real zero within
+$o(1/\log X)$ of one requires the separate argument of \sect{12}.
+Section~\ref{sec:13} combines the two counts. Each is $O(X^{9/20})$.
+
+\subsection{Earlier results and the normalization of the weights}\label{sec:1.2}
+
+Montgomery and Vaughan~\cite{MV} proved that $E(X)\ll X^{1-\delta}$
+for an absolute $\delta>0$. Pintz's explicit formula~\cite{P23} retains
+contributions from zeros close to one. Part~II~\cite[Theorem~1 and
+(2.40)--(2.46)]{P18} gives the exponent $0.72$ and already groups
+characters to bound a sum of squares of exponential sums.
+Zhao~\cite[Theorems~1.1 and~1.2]{Zhao} states the exponent $7/10$ and
+a closely related estimate at one modulus. In units
+$\lambda_q=(1-\beta)\log q$, Zhao's coefficient in the exponential is
+$10/3$, with a prescribed positive lower bound on the zero parameters
+and a bounded-conductor condition within each group. Our coefficient is
+$3A/4=20/11$. The smaller coefficient gives larger weights.
+In \eqref{eq:4.1} we impose a lower bound only on real zeros of
+nonprincipal real characters and derive the other lower bounds in
+\sect{7}.
+
+Pintz and Alth\"ofer~\cite[Theorem~1]{PA} give the exponent
+$7/12+\eps$ under a common zero-free half-plane
+$\Rea s>\theta_0$, $\theta_0<1$, for Dirichlet $L$-functions and
+an additional exponential-sum hypothesis. We assume neither hypothesis.
+All analytic estimates used in the proof below are derived here.
+
+\subsection{Changes across the three versions}\label{sec:1.3}
+
+Let $e$ denote the exponent in the hypothesis $\sum_n p_n^2\le X^{-e}$
+and let $b$ denote the cutoff exponent for the conductor times
+$1+|\gamma|$ in the Fourier model. In each version $3A/4=1/s$.
+The final column gives the exponent in the bound for $E(X)$.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Version & $e$ & $b$ & $A$ & $3A/4$ & $s$ & $1-s$\\
+\midrule
+v1.0.0~\cite{WP100} & $0.49$ & $0.52$  & $53/20$   & $159/80$ & $80/159$ & $79/159$\\
+v1.1.0~\cite{WP110} & $0.45$ & $0.552$ & $400/159$ & $100/53$ & $53/100$ & $47/100$\\
+v1.2.0             & $0.45$ & $0.552$ & $80/33$   & $20/11$  & $11/20$  & $9/20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What carries over from v1.0.0.}
+The approximation on the large spectrum, the reduction to divisors
+of $C!\,n$, and the use of a marked minimum in each packet already
+appear in~\cite[\S\S5.3, 10--11 and~13]{WP100}. In particular, both
+summands of \eqref{eq:5.5} occur there. The qualitative fourth-root
+character estimate and its proof by restricting a moment also go back
+to \cite[\S3]{WP100}. Section~\ref{sec:3} explains the relation to the
+quantitative result of Huixi Li~\cite{Li}.
+
+\paragraph{The step to v1.1.0.}
+In~\cite[\S\S5.4, 7.4 and~8]{WP110} we kept a common parameter
+through \eqref{eq:5.7} and removed designated first occurrences by
+\eqref{eq:5.8}. An explicit quadratic trigonometric test, the case
+$d=0$ of \sect{7.4} below, and the reverse comparison
+\eqref{eq:7.5} replaced the earlier use of tables for a conjugate
+pair. These estimates and the resulting certificate allowed
+$A=400/159$, hence $s=0.53$.
+
+Sections~9--12 of~\cite{WP110} already established the present
+probability threshold and the moving test for a very close real zero.
+The fixed-modulus density estimate \eqref{eq:9.2} proved there and
+reproduced here has coefficient $2.575$. The stronger coefficient
+$5/2$ used in~\cite[\S9.2]{WP100} had relied in part on an external
+density theorem. The coefficient $2.575$ suffices in \sect{10.2} because
+$2.575\cdot0.7758=1.997685<2$.
+
+The moving test in~\cite[\S12]{WP110} gave positivity on the whole
+block in the close-zero case, removing a separate exceptional count
+of up to $X^{0.493}$ in~\cite[\S12]{WP100}. In the ordinary case
+v1.1.0 confined the possible excess over $O(X^{0.45})$ to progressions
+with $X^{0.53}<d\le X^{0.55}$.
+
+\paragraph{The step to v1.2.0.}
+The new estimate is \eqref{eq:4.1} at $A=80/33$. This includes those
+last moduli in the positivity argument. The earlier coefficients fail
+at this value of $A$ even at a single fixed parameter $t=3.715$.
+Section~\ref{sec:8.5} compares the two calculations there.
+The new proof has two principal changes.
+\begin{enumerate}
+\item The quotient shift $s'$ may exceed the lower bound $a$ for the
+list. Equation~\eqref{eq:5.11} counts the loss once per earlier zero
+on a quotient character. Auxiliary Gaussian inequalities bound the sum.
+\item The shift $h$ on the tested characters may exceed the packet
+minimum by up to $0.9$. The same parameter that measures lost response
+in \eqref{eq:5.14} increases the local weight in \eqref{eq:5.13}.
+We retain the positive pair terms needed for this comparison.
+\end{enumerate}
+Together with the four estimates of \sect{5.5}, a sieve cutoff with
+two slopes in \sect{6}, the degree-four comparison in \sect{7.4}
+and marking up to $4.2$ in place of $3$, these changes give the
+certificate of \sect{8}. The density and Fourier estimates retain the
+parameters of v1.1.0.
 
 \paragraph{Conventions.}
 Write $e(t)=\exp(2\pi i t)$, $y_+=\max(y,0)$, $\varphi$ for Euler's
@@ -185,26 +281,28 @@ kernel.
 
 \subsection{Complete sums with a simple zero or pole}\label{sec:2.2}
 
-We prove two special cases of the Weil bounds~\cite{Weil}. The
-argument combines the extension-field method for character sums
-associated with Davenport~\cite{Davenport} with the auxiliary-polynomial
-method of Stepanov and Bombieri~\cite{Stepanov,Bombieri}. First we allow
-the constants to depend on the field and character. A polynomial of
-bounded degree will then give the required uniformity.
+We give a self-contained proof of the two square-root estimates needed
+below. For the history of these estimates see Weil~\cite{Weil}. We
+combine the auxiliary-polynomial method of Stepanov~\cite{Stepanov}
+and Bombieri~\cite{Bombieri} with the use of extension fields in
+character sums as in Davenport~\cite{Davenport}. The point-count
+constant may initially depend on the field and the character. A
+polynomial of bounded degree will give the required uniformity, also
+for the rational additive phases below.
 
 Consider either of the following functions over the prime field.
 \begin{itemize}
 \item A quotient $f$ of products of at most $k$ linear factors in total, with a
-simple zero or simple pole, tested against a multiplicative character of order
-$m>1$.
+simple zero or simple pole at a finite point $a\in\Fp$, tested against
+a multiplicative character of order $m>1$.
 \item A constant plus a sum of at most $k$ nonzero constant multiples of $1/(x-a)$
 for distinct $a$, with at least one pole, tested against a nontrivial additive
 character.
 \end{itemize}
 
-Exclude zeros and poles in the first case, poles in the second. A bounded number of
-additional omissions costs at most that number. We prove the sum over the remaining
-field elements is $O_k(\sqrt{p})$.
+Exclude precisely the zeros and poles in the first case and the poles
+in the second. We show that the sum over the remaining field elements
+is $O_k(\sqrt p)$.
 
 Fix $p$ and the data. Over the extension of size $Q$ consider, respectively,
 \[
@@ -325,7 +423,9 @@ Factor $L(T)=\prod(1-\alpha_i T)$ over the complex numbers. The series for its
 logarithm converges in $|T|<1/\sqrt{p}$ by the bound for all $\nu$. Exponentiating
 shows that $L$ has no zero there. Thus $|\alpha_i|\le\sqrt{p}$ and
 $|S_1|=|\sum\alpha_i|\le2k\sqrt{p}$. This proves both complete-sum estimates without
-any assumption on how $p$ or the character order varies.
+any assumption on how $p$ or the character order varies. Once the
+bound for $S_1$ is established, omitting any further $m'$ points
+changes the sum by at most $m'$.
 
 \subsection{Fourier transforms and the functional equation}\label{sec:2.3}
 
@@ -586,9 +686,22 @@ absorbed by nonvanishing at $1$. The choice of $\chi_0$ explains the ineffectivi
 
 \section{An auxiliary character-sum lemma for arbitrary conductors}\label{sec:3}
 
-Huixi Li~\cite{Li} treats short character sums for arbitrary moduli.
-We prove the following auxiliary estimate, including all prime powers,
-because the length threshold fixes the conductor cost in \eqref{eq:4.2}.
+Huixi Li~\cite[Theorem~1.1]{Li} states a short-sum estimate
+$\ll Nq^{-c\eps^2}$ for nonprincipal characters modulo $q$ of
+conductor $f$ when $N\ge f^{1/4}q^\eps$ and $0<\eps\le1$.
+We need a qualitative power saving for primitive characters and handle
+induction separately. The fourth-root threshold determines the conductor
+cost in \eqref{eq:4.2}.
+
+The following proof is self-contained. Its complete sums come from the
+Stepanov--Weil argument in \sect{2.2}. Restricting a moment, sampling
+and bounding contacts of rational graphs are also features of Li's
+method. Here we keep track of coefficientwise congruences throughout a
+sequence of residue classes, using only previously exposed digits when
+forming each test. The discarded mass is transferred back to the
+interval at a modulus at most $\sqrt r$. This is the auxiliary argument
+of~\cite[\S3]{WP100,WP110}, with no claim of priority for the
+short-sum bound.
 
 \begin{lemma}\label{lem:interval}
 For every fixed $\eps>0$ and every primitive nonprincipal character $\chi$ of
@@ -597,10 +710,14 @@ conductor $r$,
  \left|\sum_{M<n\le M+N}\chi(n)\right|
  \ll_\eps N r^{-c(\eps)}\qquad\text{if }N\ge r^{1/4+\eps},
 \]
-uniformly in $M$, where $c(\eps)>0$ depends only on $\eps$.
+uniformly for integers $M$ and positive integers $N$, where $c(\eps)>0$
+depends only on $\eps$.
 \end{lemma}
 
 \paragraph{Proof of Lemma~\ref{lem:interval}.}
+For real endpoints one may round to an interval of consecutive integers
+and use the assertion with $\eps/2$ for large $r$. The count of terms
+changes from the real length by at most one.
 We restrict the tuples in a complete moment after fixing a residue
 class. The estimate for the discarded mass will be an average over
 these classes.
@@ -1106,8 +1223,8 @@ take
  c(\eps)=\frac{\min(b,c_4,6b-3\eta)}{10k}.
 \]
 
-For $\eps\ge0.01$ one may use the value at $0.005$. All constants here specify
-powers. No threshold at which the final theorem becomes effective is asserted.
+For $\eps\ge0.01$ one may use the value at $0.005$. This specifies
+the power saving in Lemma~\ref{lem:interval}.\hfill$\square$
 
 \section{Prime and sieve tests at one modulus}\label{sec:4}
 
@@ -1117,7 +1234,9 @@ $q$ tends to infinity. We call each group of occurrences in the following
 partition a \emph{packet}.
 
 \begin{proposition}\label{prop:fixed}
-Let $q$ tend to infinity with $Q=q^{3/4}$, $L=\log Q$. Suppose no nonprincipal real
+Let $q$ tend to infinity with $Q=q^{3/4}$, $L=\log Q$ and $A=80/33$.
+Consider all characters modulo $q$, with zeros counted on their
+primitive inducing functions. Suppose no nonprincipal real
 character modulo $q$ has a real zero with $\lambda<c_0$, where $0<c_0\le0.0001$ is
 fixed. Take any sublist of the zeros through fixed height $T$ with $\lambda\le H_0$,
 and partition it into packets, keeping all occurrences of a given character
@@ -1181,11 +1300,11 @@ its indicator by Fubini. Multiplication by $\exp(-\sigma|t|)$ preserves
 nonnegativity of the transform since this factor has transform
 $2\sigma/(\sigma^2+4\pi^2v^2)$ when $\sigma>0$ by direct integration, and the
 product corresponds to convolution by inversion. The case $\sigma=0$ is immediate.
-Hence $\Rea F\ge0$ on the closed right half-plane. In this version the upper bound
-is
+Hence $\Rea F\ge0$ on the closed right half-plane. In this case
 \begin{equation}
  \begin{aligned}
- &\eps_p\Rea F(-h+iL\gamma)+\frac v8 f(0)\\
+ &\int f(t)\exp(ht)\Rea\bigl(\chi(n)n^{-i\gamma}\bigr)\dd\nu\\
+ &\quad\le\eps_p\Rea F(-h+iL\gamma)+\frac v8 f(0)\\
  &\qquad-\sum_j\Rea F\bigl((1-\beta_j)L-h+i(\gamma-\gamma_j)L\bigr)+o(1).
  \end{aligned}
  \tag{4.2a}\label{eq:4.2a}
@@ -1273,10 +1392,14 @@ The remaining unselected inside terms have favorable sign and boundedly many
 selected terms outside are $o(1)$. Send $L$ to infinity, then $d$ and then $\nu_1$
 to zero. This proves the prime estimates.
 
-\paragraph{Passage to Gaussian tests.} The same estimates allow bounded shifts and
-test parameters in compact sets with uniform piecewise derivative bounds. In
-particular we use $f(t)=\exp(-x^2t^2)$ at all bounded tilts $h\ge0$ for $x$ in a
-compact subset of $(0,\infty)$, and $f(t)=\exp(-4t)$ at tilt zero. Multiply the
+\paragraph{Passage to Gaussian tests.}
+For the fixed tests these estimates are uniform for bounded shifts
+and a common compact support with uniform bounds on the function,
+its one-sided derivatives of order one and the total variation of
+its first derivative. These bounds suffice for the two integrations
+by parts. We use $f(t)=\exp(-x^2t^2)$ at bounded tilts $h\ge0$ for $x$
+in a compact subset of $(0,\infty)$, and $f(t)=\exp(-ct)$ at tilt
+zero for $c=5,10$. Multiply the
 untilted test first by $(1-t/R_0)_+$ and let $R_0$ tend to infinity after $L$. The
 untilted even extensions are positive definite, as are the triangular cutoffs and
 $\exp(-\sigma|t|)$, so every truncated test satisfies the required transform
@@ -1290,7 +1413,7 @@ prime sums has modulus at most
 By \sect{2.5} the interval masses are bounded uniformly. The bound tends to zero by
 summability. The same argument with Lebesgue measure covers every retained transform
 uniformly in the imaginary part, since $\lambda\ge0$. The exponential test works
-identically with majorant $\exp(-4j)$.
+identically with majorant $\exp(-cj)$.
 
 \subsection{Sieve averages by integral transforms}\label{sec:4.2}
 
@@ -1307,16 +1430,19 @@ probability density of still smaller support. Put
 The two limits are
 \begin{equation}
  \begin{aligned}
- L a_H&\longrightarrow\int H'(t)^2\dd t,\\
+ L a_H&\longrightarrow\int_0^\infty H'(t)^2\dd t,\\
  \sum_{\exp(uL)<n\le\exp(wL)}\frac{B(n)^2}{n}
  &\longrightarrow\int_u^w (w-v)H'(v)^2\dd v\qquad(w>u).
  \end{aligned}
  \tag{4.3}\label{eq:4.3}
 \end{equation}
 
-To see this, extend $H$ smoothly with compact support to the real line, and write
-$H(t)=\int\widehat{H}(z)\exp(-zt) \dd z/(2\pi i)$ on $\Rea z=1$ with
-$\widehat{H}(z)=\int H(v)\exp(zv)\dd v$, rapidly decreasing there. For fixed $s\ge0$
+Extend $H$ smoothly with compact support to the real line. Write
+\[
+ \widehat H(z)=\int_{-\infty}^{\infty} H(v)\exp(zv)\dd v,\qquad
+ H(t)=\frac{1}{2\pi i}\int_{\Rea z=1}\widehat H(z)\exp(-zt)\dd z .
+\]
+The transform decreases rapidly on this vertical line. For fixed $s\ge0$
 consider the double sum defining $a_H$ with denominator $[d,e]^{1+s/L}$. After
 inserting two inversions the Euler product is
 \[
@@ -1352,7 +1478,8 @@ Direct counting gives $\sum_{n\le N} B(n)^2 = N a_H + O(\exp(2(u+y)L))$, which
 handles oscillating multipliers above that length. In short initial cutoffs through
 $Q^x$ we use $u$ small positive and $y=x-u$, and send $u$ to zero and the smoothing
 width to zero after taking $L$ large, so that $L a_H$ tends in these limits to
-$1/x$. In cutoffs from $Q^u$ to $Q^{u+y}$ the second limit in \eqref{eq:4.3} tends,
+$1/x$. For a linear transition from $Q^u$ to $Q^{u+y}$ the second limit
+in \eqref{eq:4.3} tends,
 for $w\ge u+y$, to $1/2+(w-u-y)/y$. All sharp leading coefficients below refer to
 these successive limits. These limits require no differentiation of an asymptotic formula.
 
@@ -1370,11 +1497,12 @@ Distinct-character terms on multiples of $[d,e]$ vanish when $([d,e],q)>1$, and
 otherwise save a power by \sect{3} and partial summation.
 Short prefixes may be expressed as differences of two intervals of length comparable
 to $N/[d,e]$ with threshold slack. Summing $1/[d,e]$ costs $O(\log^3(2R))$ by
-grouping by greatest common divisor. Drop the unit restriction on each remaining
-square before expanding. Bounded variation multipliers are allowed by partial
-summation. If all quotients of distinct characters have bounded conductor, the
-threshold becomes
-$Q^{\nu_1}$.
+grouping by greatest common divisor. Partial summation permits bounded
+multipliers of bounded variation in this off-diagonal estimate. In
+the remaining terms we drop the unit restriction on each whole
+square before expanding. This last comparison requires a nonnegative
+multiplier, as in our applications. If all quotients of distinct
+characters have bounded conductor the threshold becomes $Q^{\nu_1}$.
 
 Put $\tau(t)=(t-1/3)_+/(2t)$, $\tau(0)=0$. For any continuous compactly supported
 $g\ge0$ we obtain
@@ -1474,10 +1602,14 @@ occurrences with identical character, including multiplicity. Let
  \end{aligned}
 \]
 
-Each character tested must have no zero of parameter below $h$ within distance one
-of a tested ordinate. A singleton in a test may itself be earlier if it is the only
-violation and is explicitly retained. For distinct characters globally assume there
-is no zero of their quotient of parameter below $a$ within one of the ordinate
+On each tested character we first require that no zero with parameter
+below $h$ lie within distance one of a tested ordinate on that character.
+A singleton, meaning a packet with just one occurrence included in the
+current test, may itself be earlier if it is the only violation on
+its character and is explicitly retained. Sections~\ref{sec:5.5}
+and~\ref{sec:5.7} treat additional earlier zeros. For distinct
+characters globally assume there is no zero of their quotient of
+parameter below $a$ within one of the ordinate
 difference. Locally these quotients are bounded in conductor. From \eqref{eq:4.2}
 and \eqref{eq:5.1},
 \begin{equation}
@@ -1492,8 +1624,9 @@ second half of \eqref{eq:5.1}. Distinct characters cost at most $I\kappa$ global
 and $o(1)$ within a packet. We may replace $I,D$ by upper bounds fixed in advance,
 since the original bracket is nonnegative and $D$ bounds individual terms.
 
-Here is a useful elementary consequence. If $P^2\le c^2 U^2+B(M+H')+o(1)$, $B>0$,
-then
+Suppose that for some $c\ge0$, $B>0$ and all bounded nonnegative
+weights in the following optimization we have
+$P^2\le c^2U^2+B(M+H')+o(1)$. Then
 \begin{equation}
  \sum_j\frac{\bigl((R(\lambda_j)_+)^2-c^2\bigr)_+}{B}\le 1+o(1).
  \tag{5.4}\label{eq:5.4}
@@ -1515,7 +1648,7 @@ In a packet set $y=x$, $a=h$, $m=0$. With $c=0$, $B=J_x(-h)^2$ the local weight
 sums to at most $1+o(1)$. If all products within a packet have conductors tending to
 infinity, a further weight valid at a global shift $a$ is
 \[
- M_{x,a}(t)=\left(2L_{x,a}(t)-\frac{\kappa}{J_x(-a)}\right)_+.
+ \mathcal M_{x,a}(t)=\left(2L_{x,a}(t)-\frac{\kappa}{J_x(-a)}\right)_+.
 \]
 
 Indeed Cauchy on the real part uses $(\Rea Y)^2=(|Y|^2+\Rea Y^2)/2$. The first term
@@ -1594,7 +1727,8 @@ use $(R_j,1)$ throughout any packet by omitting that packet from $Q_0$ in
 \eqref{eq:5.6} and the weight adjustment. This covers the unmarked option below
 without any monotonicity assumption on the adjusted charges.
 
-A second version of \eqref{eq:5.7} applies to the local real-part test giving $M$ in
+A second version of \eqref{eq:5.7} applies to the local real-part test
+giving $\mathcal M_{x,a}$ in
 \sect{5.2}. There use $r_j=R_j$, $v_j=1$ throughout, $B=J_x(-a)^2/2$ and
 $c^2=J_x(-a)\kappa/2$. Indeed its upper bound is $c^2U^2+B(M+H')$, using $M$ here
 for the sum of squared coefficients. Now $2P-1\le P^2$ absorbs the starred term when
@@ -1633,85 +1767,309 @@ limiting argument gives the corresponding bound with $o(1)$ along the original
 sequence by compactness. The strict tests on the fixed numerical constants allow
 this passage.
 
-\subsection{A shift valid in every packet}\label{sec:5.5}
+\subsection{Local estimates with earlier occurrences}\label{sec:5.5}
 
-With $x=1.8$ and $h=3$, including packets with arbitrarily many earlier occurrences,
-we claim
+The following two bounds hold over a whole packet, even when many
+parameters precede the shift.
 \begin{equation}
- \sum_j L_{1.8,3}(\lambda_j)\le 9+o(1).
+ \sum_j L_{2.10,4}(\lambda_j)\le 11+o(1),\qquad
+ \sum_j L_{2.35,5}(\lambda_j)\le 50+o(1).
  \tag{5.9}\label{eq:5.9}
 \end{equation}
+For $(x,h)=(3.25,5.5)$ or $(3.70,7)$ suppose that just one
+occurrence has parameter below $h$ and that its parameter is at most
+$0.05$. Then $\sum_{\lambda_j\ge h} L_{x,h}(\lambda_j)\le 6+o(1)$.
 
-Write $D=J_x(-3)$. For $0\le l\le3$ and real $v$ we will verify
+We prove the four estimates together. Put $D=J_x(-h)$ and test
+indices $j$ with $\lambda_j\ge h$ and $R_j>0$. Such indices have
+$\lambda_j<h+6$ since $J_x(t)\le 1/t$ for $t>0$. On each tested
+character charge the loss
+\[
+ \mathcal E_j=\sum_{\substack{\chi_k=\chi_j\\ \lambda_k<h}}
+   \bigl(-\Rea J_x(\lambda_k-h+i(\mu_j-\mu_k))\bigr)_+ .
+\]
+Use the enlarged list of \sect{7} throughout. In particular the sum
+includes every earlier zero on the tested character within one unit of
+$\gamma_j$, even if absent from the original sublist. Assign to each
+earlier parameter $l$ the weight $B(l)$ indicated below. The last
+column gives the upper bound for the sum of the local weights, up to
+$o(1)$.
+\begin{center}
+\begin{tabular}{@{}cclcc@{}}
+\toprule
+$x$ & $h$ & $B(l)$ & $b$ & $N$\\
+\midrule
+$2.10$ & $4$ & $L_{1.37,0}(l)$ & $1.6$ & $11$\\
+$2.35$ & $5$ & $0.95L_{1.10,0}(l)+0.05 L_{2.10,4}(l)/11$ & $4.3$ & $50$\\
+$3.25$ & $5.5$ & $1$ & $1$ & $6$\\
+$3.70$ & $7$ & $1$ & $1$ & $6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each application $\sum_{\lambda_k<h}B(\lambda_k)\le1+o(1)$ by
+\sect{5.2}, the preceding estimate or the hypothesis on the single
+earlier occurrence. The routine \texttt{uniform} verifies
 \begin{equation}
- \bigl(-\Rea J_x(l-3+iv)\bigr)_+
- \sqrt{\left(13+\frac{v^2}{4}\right)\frac5{12}}
- \le\frac32 D L_{1.4,0}(l).
+ \bigl(-\Rea J_x(l-h+iv)\bigr)_+
+ \sqrt{\frac4{15}\left(h+16+\frac{v^2}{h+10}\right)}
+ \le bD B(l).
  \tag{5.10}\label{eq:5.10}
 \end{equation}
+Here $0\le l\le h$ in the first two rows and $0\le l\le0.05$ in
+the last two. Section~\ref{sec:8.4} gives the interpolation and tail
+estimates for all real $v$.
 
-Consider only the rows $j$ with $\lambda_j\ge3$ and positive response $R_j$. These
-have $\lambda_j<9$ by $J_x(u)\le1/u$ for $u>0$. Define $\mathrm{loss}_j$ on each
-such row as the sum over earlier occurrences $k$ with $\lambda_k<3$ on that
-character of $(-\Rea J_x(\lambda_k-3+i(\mu_j-\mu_k)))_+$. At height $\gamma_k$ the
-test $\exp(-4t)$ at shift zero in \eqref{eq:4.2} gives
+Apply \eqref{eq:4.2} with $\exp(-10t)$ at $\gamma_k$ and bound the
+prime sum absolutely. On that character,
 \[
- \sum_j\frac{4+\lambda_j}{(4+\lambda_j)^2+(\mu_j-\mu_k)^2}
- \le\frac14+\frac16+o(1)
+ \sum_j\frac{10+\lambda_j}{(10+\lambda_j)^2+(\mu_j-\mu_k)^2}
+ \le \frac1{10}+\kappa+o(1)=\frac4{15}+o(1).
 \]
-on this character by the trivial prime bound. The reciprocal of each displayed
-kernel is at most $13+(\mu_j-\mu_k)^2/4$. Thus the $\ell^2$ norm of the losses
-contributed by $k$ is $\le(3/2)D L_{1.4,0}(\lambda_k)+o(1)$. Sum by the triangle
-inequality and \sect{5.2} to bound the entire loss norm by $(3/2)D+o(1)$. With
-weights $(R_j-\mathrm{loss}_j)_+$ the lower bound for $P$ is $M+H'+o(1)$ by
-\eqref{eq:5.1}, since all tested rows have $\lambda\ge3$. Its squared upper bound is
-$D^2(M+H')+o(1)$.
+On the tested rows the reciprocal of this kernel is at most
+$h+16+v^2/(h+10)$ for $v=\mu_j-\mu_k$. Squaring \eqref{eq:5.10}
+and summing shows that the contribution of $k$ to the loss vector
+has Euclidean norm at most $bD B(\lambda_k)+o(1)$. Thus
+$\|\mathcal E\|_2\le bD+o(1)$.
 
-The resulting norm of the positive responses on these rows is $\le(5/2)D+o(1)$. On
-the untested rows with $\lambda<3$, the verifier checks $L_{1.8,3}(\lambda)\le2
-L_{1.4,0}(\lambda)$ by using opposite endpoints of each tenth. These rows therefore
-cost at most $2+o(1)$ in \eqref{eq:5.9}. Since $25/4+2<9$ this proves \eqref{eq:5.9}
-on the entire packet.
-
-\paragraph{Verification of the shifted test.} We give the details of
-\eqref{eq:5.10}. Set $s=3-l$ and by symmetry $v\ge0$. For $v\ge9$ use the full-line
-formula following \eqref{eq:5.1}. Rotate the integral for $J_x(s+iv)-J_x(iv)$ by
-$-\pi/4$.
-The arc vanishes by the Gaussian and $\exp(-v|\Ima t|)$ on this sector, and
-$|1-\exp(-st)|\le s|t|$ there. The modulus of the difference is at most $2s/v^2$.
-Consequently the negative part in \eqref{eq:5.10} is at most
+With $w_j=(R_j-\mathcal E_j)_+$ on the tested rows, the argument of
+\sect{5.2} gives $P\ge M+H'+o(1)$ and $P^2\le D^2(M+H')+o(1)$.
+Consequently $\|w\|_2\le D+o(1)$, so the positive responses on these
+rows have norm at most $(1+b)D+o(1)$. For the first two estimates the
+verifier also checks
 \[
- \frac52\exp\left(-\frac{v^2}{4x^2}\right)+\frac{2s}{v^2}.
+ L_{x,h}(l)\le \bigl(N-(1+b)^2\bigr) B(l)\qquad(0\le l\le h).
 \]
+Adding the earlier entries proves \eqref{eq:5.9}. For the last two
+rows we sum only over the remaining entries, and $(1+b)^2\le6$.
 
-Here $\sqrt{\pi} (\exp(9/(4x^2))+1/2)/x<5/2$. Each term times the square root
-decreases for $v\ge9$. Check at $9$ using the upper $s$ and lower $L$ on each tenth.
+\subsection{Earlier zeros on quotient characters}\label{sec:5.6}
 
-On $[0,3]\times[0,9]$ interpolate bilinearly from the grid of tenths. Each pure
-second derivative has modulus bounded by the full-line second moment with tilt $3$
-and width $1.8$, less than $2$. The interpolation error is thus at most
-$2\cdot2\cdot0.1^2/8=0.005$. At grid vertices expand $J_1(z)$ for $z=(-s+iv)/1.8$
-through degree $159$, then scale by $1/1.8$. Consecutive terms two apart satisfy
-$T_j=z^2 T_{j-2}/(2j)$ starting with $\sqrt{\pi}/2$ and $-z/2$. Since $|z|^2\le28$,
-the two sequences start below $3$ in modulus and at step $k$ have ratio at most
-$7/k$.
+Let $a$ be a lower bound for all parameters on the enlarged list of
+\sect{7}. In a global test choose a quotient shift $s'\in[a,h]$ and
+replace $g$ by $f_{y,s'}$. Use the corresponding integral $I$ in
+\eqref{eq:5.2} and increase $D$ to
+\begin{equation}
+ \begin{aligned}
+ D&=J_y(-s')+mJ_x(-h)+P_y(s'),\\
+ P_y(s')&\ge \sum_{\lambda_k<s'}
+       \bigl(J_y(\lambda_k-s')-J_y(0)\bigr).
+ \end{aligned}
+ \tag{5.11}\label{eq:5.11}
+\end{equation}
+The sum is over the entire enlarged list, with multiplicities. An
+$o(1)$ error in the inequality for $P_y$ is harmless on bounded
+lists. With this change the upper bounds of
+\S\S\ref{sec:5.2}--\ref{sec:5.4} continue to hold. In particular
+$d=\kappa/(D-\kappa)$ uses the increased $D$. The conditions on
+the shift $h$ of the tested characters remain in force for now.
 
-At $k=80$ the geometric tail bound for both together is $\le4\cdot3\cdot7^{80}/80! <
-10^{-25}$. Each complex integer rounding error is $<2$ scaled units, including the
-initial terms. Subsequent amplification is at most $\exp(7)<1100$ per error, and the
-code subtracts $10^{19}$ units at scale $10^{42}$, more than enough for the
-truncation and all propagated errors. The check uses the worst vertex lower bound
-minus $0.005$, the largest $v$, and the smallest local weight on the cell.
+To prove this, retain the cost $\kappa$ for each pair of distinct
+characters outside a common packet. An earlier zero of the quotient
+character in \eqref{eq:4.2} may increase that cost. Since
+$\Rea J_y(iv)\ge0$, its contribution is bounded above by
+\[
+ \begin{aligned}
+ -\Rea\bigl(J_y(\lambda_k-s'+iv)-J_y(iv)\bigr)
+ &=-\int p_k(t)\cos(vt)\dd t,\\
+ p_k(t)&=e^{-y^2t^2}\bigl(e^{(s'-\lambda_k)t}-1\bigr)\ge0 .
+ \end{aligned}
+\]
+For fixed $k$ include all ordered pairs whose quotient is $\chi_k$.
+Transforms added at ordinates more than one unit away from the
+comparison ordinate are $o(1)$ by integration by parts. Quotients of
+bounded conductor have no such zeros for large $q$, and $\chi_k$ is
+nonprincipal.
 
-\section{An exponential weight for the tail}\label{sec:6}
+For each $t$ multiplication by $\chi_k$ permutes the characters
+modulo $q$. Extend $Y_\chi$ by zero outside the selected rows.
+Removing the common phase of modulus one, Cauchy's inequality gives
+\[
+ \left|\sum_\chi Y_{\chi\chi_k}(t)\overline{Y_\chi(t)}\right|
+ \le\sum_\chi |Y_\chi(t)|^2.
+\]
+It follows that the total extra cost for $k$ is at most
+$\sum_\chi\int p_k(t)|Y_\chi(t)|^2\dd t$. Its diagonal coefficient
+is $J_y(\lambda_k-s')-J_y(0)$. For the starred coefficient at
+frequency $v$, subtract the exact untilted transform from the last
+bound in \eqref{eq:5.1}. This gives
+\[
+ \int p_k(t)\cos(vt)\dd t
+ \le \bigl(J_y(\lambda_k-s')-J_y(0)\bigr)e^{-v^2/(4y^2)}.
+\]
+Since $y\le x$, the exponential is at most the factor $b_{ji}$ for
+the corresponding pair. Summing over $k$ proves \eqref{eq:5.11}.
+Thus each earlier zero is counted once, irrespective of the number
+of pairs giving its character.
 
-The Gaussian responses vanish eventually. We give an exponential weight whose sum is
-also $\le1+o(1)$. In this section let $\varphi_0=1/3$ and use $b=1/3$ globally,
-$b=0$ in a packet. For $x,y,z>0$ put
+\paragraph{Bounding the sum in \eqref{eq:5.11}.}
+For $s'=a$ take $P_y=0$. If $a<s'\le t_0$, where $t_0$ is the
+global lower bound for all occurrences after the leaders, take one
+or two copies of $J_y(a-s')-J_y(0)$ according to the number of
+leaders. For $s'>t_0$ use the table \texttt{PEN} in \texttt{verify.py}.
+Take the largest $a'\le a$ in $\{0.100,0.250,0.400,0.550\}$.
+The row gives $a',s',y$, two auxiliary widths, an integer multiplier
+and an upper bound in hundredths.
+
+Use an ordinary global test on the whole list with both shifts equal
+to $a'$, these auxiliary widths and multiplier, and $Q_0=0$.
+The first summand of \eqref{eq:5.5} applied to every entry gives
+a weight of sum at most $1+o(1)$. On every interval of length
+$0.005$ from $a'$ to $s'$ the verifier multiplies this weight at
+the right endpoint by the tabulated bound and compares it to
+$J_y(t-s')-J_y(0)$ at the left endpoint. Both functions decrease.
+Summing proves the desired bound without invoking \eqref{eq:5.11}
+in any auxiliary test. Of the $4{,}211$ global rows, $3{,}815$
+use $s'>a$ and $3{,}215$ use $s'>t_0$. The $64$ auxiliary bounds
+cover $16{,}960$ cells.
+
+\subsection{A higher shift on the tested characters}\label{sec:5.7}
+
+Consider a packet with minimum in $[l,r]$, where $0.75\le l<4.2$
+is a multiple of $0.001$. A global test with $h>l$ can lose part
+of its response on this packet. To measure the loss, we use the same
+variable in the global test and in a local inequality which retains
+positive contributions from pairs. Write $v$ for a difference of
+scaled ordinates. For the local test put
 \[
  \begin{gathered}
- r=\varphi_0+x+y,\quad k=2(b+\varphi_0+3x+y+z),\quad
- C=\frac{1/2+(\varphi_0+x)/y}{xz},\\
+ X_0=\min\left(2.45,1.55+0.05\left\lfloor
+                  \frac{l-0.75}{0.10}\right\rfloor\right),
+ \qquad R_0(t)=J_{X_0}(t-l)-\kappa,\\
+ F(t)=\exp(-X_0^2t^2+lt),\qquad
+ G(t)=F(t)-0.6\exp(-X_0^2t^2-8t).
+ \end{gathered}
+\]
+Here $X_0$ is a width and $G(t)\ge0.4F(t)>0$ for $t\ge0$. Define
+\[
+ D_0=\int G(t)\dd t,\qquad I_0=\int\frac{F(t)^2}{G(t)}\dd t,\qquad
+ B(v)=\frac1{D_0}\int G(t)\cos(vt)\dd t .
+\]
+By \eqref{eq:5.1} applied to the two transforms separately,
+$B(v)\le\exp(-v^2/(4X_0^2))$.
+
+For $x\in\{1.10,1.15,1.20,1.25,1.30\}$ define
+\[
+ E_x(u,v)=\left(\frac{J_x(-u)-\kappa}{2}\exp(-v^2/(4x^2))
+                   -\Rea J_x(-u+iv)\right)_+ .
+\]
+For $\lambda_j\le4.2$ let
+\[
+ z_j=\frac{1}{0.30}
+ \max_{(x,h)}
+ \frac{1}{h-l}
+ \sum_{\substack{k\ne j,\ \chi_k=\chi_j\\ \lambda_k<h}}
+ E_x(h-\lambda_k,\mu_j-\mu_k),
+\]
+where the maximum ranges over the global rows used on this packet
+with $x$ as above and $l<h\le\min(4,l+0.9)$. An empty maximum
+is zero. Set $z_j=0$ for $\lambda_j>4.2$. We claim that
+\begin{align}
+ 0\le z_j&\le1.5+o(1),\tag{5.12}\label{eq:5.12}\\
+ \sum_j\frac{0.958\,R_0(\lambda_j)_+
+   \bigl(R_0(\lambda_j)_++z_j R_0(l)\bigr)}
+   {J_{X_0}(-l)^2}&\le 1+o(1).
+ \tag{5.13}\label{eq:5.13}
+\end{align}
+Moreover, for any such global row we may include the packet through
+$\lambda=4.2$ with no contribution from this packet to $Q_0$,
+taking in \eqref{eq:5.7}
+\begin{equation}
+ r_j=J_x(\lambda_j-h)-\kappa-0.30(h-l)z_j,\qquad v_j=1.
+ \tag{5.14}\label{eq:5.14}
+\end{equation}
+The same $z_j$ works in every row. We may pass to limits in
+\eqref{eq:5.12} on the bounded list.
+
+\paragraph{The transform inequalities.}
+For $|v|\le40$ the routine \texttt{balance} constructs a common
+nonnegative upper bound $K(v)$ on frequency cells of width $0.05$.
+For $|v|>40$ take $K(v)=1.04/v^2$. For $0<u\le0.9$ and the
+indicated global widths we have
+\begin{equation}
+ \begin{aligned}
+ E_x(u,v)&\le uK(v),\\
+ K(v)(p+v^2/p)\left(\frac16+\frac15-\frac{1}{9.2}\right)
+     &\le0.45\qquad(5.75\le p\le9).
+ \end{aligned}
+ \tag{5.15}\label{eq:5.15}
+\end{equation}
+For the local width, throughout $0\le u\le0.9$,
+\begin{equation}
+ 2\Rea J_{X_0}(u+iv)-(J_{X_0}(u)-\kappa)B(v)
+ \ge K(v)R_0(l)/0.30 .
+ \tag{5.16}\label{eq:5.16}
+\end{equation}
+Also $0.958 I_0D_0\le J_{X_0}(-l)^2$ at all required $l$.
+Section~\ref{sec:8.4} justifies the finite checks and the tails.
+
+\paragraph{Bounding the loss.}
+Use $\exp(-5t)$ in \eqref{eq:4.2} at height $\gamma_j$.
+For each $k$ contributing to $z_j$ we have $p=5+\lambda_k\in[5.75,9]$.
+For $\lambda_j\le4.2$ the diagonal term is at least $1/9.2$.
+Removing it leaves a sum of $p/(p^2+v^2)$ at most
+$1/6+1/5-1/9.2+o(1)$. Since $h-\lambda_k\le h-l$, the two parts
+of \eqref{eq:5.15} imply $0.30z_j\le0.45+o(1)$.
+
+\paragraph{The additional local weight.}
+Take $w_j=R_0(\lambda_j)_+$. In $\int G|Y|^2\dd\nu$ the terms
+with distinct characters are $o(1)$ by the bounded-conductor
+evaluation applied separately to the two Gaussians. The principal
+terms give their ordinary cosine transforms. This evaluation extends
+to tilt $-8$ by absolute tail control and the same contour argument
+at bounded height. Alternatively, truncate that Gaussian continuously
+and divide the truncation by $\exp(-t^2)$. Approximate the quotient
+uniformly by polynomials in $\exp(-t^2)$ on $[0,1]$ and multiply
+back. The resulting error is bounded by a small multiple of
+$\exp(-t^2)$ plus the tail, both controlled by \sect{2.5}.
+
+For the prime response $P$ against $F$, Cauchy's inequality and
+the weighted prime estimate applied to $F^2/G$ give
+$P^2\le I_0\int G|Y|^2\dd\nu+o(1)$. Use
+$2P-I_0D_0\le P^2/(I_0D_0)$ and retain the actual starred terms
+of \eqref{eq:4.2}. For $v=\mu_j-\mu_k$ we obtain
+\[
+ \sum_j w_j^2+
+ \sideset{}{^*}\sum_{j,k} w_j
+ \bigl[2\Rea J_{X_0}(\lambda_k-l+iv)-w_kB(v)\bigr]
+ \le I_0D_0+o(1),
+\]
+where both weights in the starred sum are positive. Each bracket is
+nonnegative by \eqref{eq:5.1}. Every $k$ in the definition of
+$z_j$ has positive weight since $J_{X_0}(0.9)>\kappa$.
+For each $j$ retain the terms of a maximizing row. By
+\eqref{eq:5.15}--\eqref{eq:5.16} their brackets sum to at least
+$R_0(l)z_j$. The bound on $I_0D_0$ proves \eqref{eq:5.13}.
+
+\paragraph{The modified global response.}
+Use the unmarked option of \sect{5.4} for this packet. Every earlier
+occurrence on a tested character is included since $h\le4$. Return
+to the notation $B=I(D-\kappa)$ of \sect{5.3}. In this packet the
+starred part of the upper bound can be taken to be $BH'$. Indeed,
+after reserving $c^2U^2$, its coefficient is at most
+$ID b_{jk}-c^2\le B b_{jk}$. No part of $Q_0$ is subtracted here.
+
+In the argument with $2P-1\le P^2$ the weights satisfy
+$Bw_k\le(J_x(\lambda_k-h)-\kappa)_+$. When $\lambda_k\ge h$,
+twice the actual transform in the lower bound covers $Bw_k b_{jk}$
+by \eqref{eq:5.1}. For $\lambda_k<h$ the shortfall is at most
+$2E_x(h-\lambda_k,v)$, even if $w_k=0$. Together these terms cost
+at most $2\cdot0.30(h-l)z_j$ on row $j$, precisely the subtraction
+in twice \eqref{eq:5.14}. This proves \eqref{eq:5.6} with the
+modified responses for the required weights, including their
+proportional reductions in the continuity argument. Other packets
+retain their original rules. In particular \eqref{eq:5.8} remains
+available when the leaders removed belong to other packets.
+
+\section{An exponential weight with a two-slope cutoff}\label{sec:6}
+
+The positive parts of the Gaussian responses vanish eventually. We
+construct a positive weight with an exponential tail whose sum is
+at most $1+o(1)$. Put $\varphi_0=1/3$ and take $b=1/3$ globally,
+$b=0$ inside a packet. For $x,y,z>0$ and $0\le\delta<1$ define
+\[
+ \begin{gathered}
+ r=\varphi_0+x+y,\qquad k=2(b+\varphi_0+3x+y+z),\\
+ C=\frac{\bigl(1/2+(\varphi_0+x)/y\bigr)(1+\delta^2)-\delta/2}{xz},\\
  B_t(l)=\frac{1-\exp(-2tl)}{6l}+
  \left(\frac{1-\exp(-tl)}{l}\right)^2,\\
  C_b(l)=C\sqrt{B_r(l)B_z(l)},\qquad
@@ -1723,13 +2081,13 @@ We claim $\sum_j W_b(\lambda_j)\le1+o(1)$ in the specified scope. We use the
 following three choices, with values at zero interpreted by continuity.
 
 \begin{center}
-\begin{tabular}{@{}cccccc@{}}
+\begin{tabular}{@{}ccccccc@{}}
 \toprule
-Weight & $b$ & $x$ & $y$ & $z$ & $k$\\
+Weight & $b$ & $x$ & $y$ & $z$ & $\delta$ & $k$\\
 \midrule
-$W$ & $1/3$ & $1/16$ & $1/6$ & $1/9$ & $163/72$\\
-$Z$ & $1/3$ & $0.03$ & $0.085$ & $0.055$ & $269/150$\\
-$V$ & $0$ & $1/36$ & $1/12$ & $1/18$ & $10/9$\\
+$W$ & $1/3$ & $1/16$ & $1/6$ & $1/9$ & $0$ & $163/72$\\
+$Z$ & $1/3$ & $0.029$ & $0.084$ & $0.054$ & $0.05$ & $107/60$\\
+$V$ & $0$ & $1/36$ & $1/12$ & $1/18$ & $0$ & $10/9$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1739,9 +2097,14 @@ For fixed small $\eps>0$ and $0\le v\le z$ put
  u=b+2x+\eps+v,\qquad U=Q^u,\qquad V'=Q^{u+y},\qquad Y=Q^{u+r+\eps}.
 \]
 
-Let $\Psi$ be the smooth divisor weight with transition from $U$ to
-$V'$, and let $\Theta$ be the initial weight through $Q^x$, as in
-\sect{4.2}.
+Let $\Psi$ be the divisor weight with transition from $U$ to $V'$
+and $\Theta$ the initial weight through $Q^x$. In the logarithmic
+variable the cutoff $H$ defining $\Psi$ has slopes
+$-(1-\delta)/y$ and $-(1+\delta)/y$ on successive halves of the
+transition. The total drop is one. As in \sect{4.2}, shrink the
+transition slightly and smooth inside the endpoints so that the
+derivatives converge in $L^2$ to this piecewise constant derivative.
+Use a linear transition before smoothing for $\Theta$.
 
 For each zero the identity
 \begin{equation}
@@ -1760,9 +2123,21 @@ Sum \eqref{eq:6.1} with nonnegative bounded weights $w_j$ and use Cauchy with fi
 $\sum_{U<n\le Y} \Psi(n)^2/n$. By the second limit of \eqref{eq:4.3}, sending the
 smoothing width to zero, this is
 \[
- \int_0^y\frac{t}{y^2}\dd t+\int_y^{r+\eps}\frac1y\dd t+o(1)
- =\frac12+\frac{\varphi_0+x+\eps}{y}+o(1).
+ \int_0^y(r+\eps-t)H'(u+t)^2\dd t+o(1)
+ =\left(\frac12+\frac{\varphi_0+x+\eps}{y}\right)(1+\delta^2)
+   -\frac{\delta}{2}+o(1).
 \]
+Indeed the integrals of $r+\eps-t$ over the first and second halves
+differ by $y^2/4$. This accounts for the linear saving $\delta/2$.
+For $Z$ the support changes from $(0.030,0.085,0.055)$ in
+\cite[\S6]{WP110} to $(0.029,0.084,0.054)$, reducing $k$ from
+$269/150$ to $107/60$. The two slopes reduce $C$ at this new
+support because
+\[
+ \frac{\delta}{2}-\delta^2\left(\frac12+\frac{\varphi_0+x}{y}\right)>0 .
+\]
+Here $C=302433125/98658$. The length exponent $k$ depends on the
+support alone.
 
 The second factor is the sum with weights $\Theta(n)^2/n$ of $|\sum w_j
 \chi_j(n)n^{1-\rho_j}|^2$. Distinct-character terms vanish up to $o(1)$, since
@@ -1773,9 +2148,9 @@ direct counting and the first limit of \eqref{eq:4.3} as in \sect{4.2}. The seco
 factor is at most
 \[
  \frac1x\sum_{j\sim i} w_jw_i\int_u^{u+r+\eps}\exp(tZ_{ji})\dd t+o(1),
- \qquad Z_{ji}=\lambda_j+\lambda_i+i(\mu_i-\mu_j),
 \]
-where $\sim$ includes the diagonal and means identical characters. Average in $v$
+where $Z_{ji}=\lambda_j+\lambda_i+i(\mu_i-\mu_j)$ and $j\sim i$
+means identical characters, including $j=i$. Average in $v$
 before taking absolute values. With $D_t(Z)=\int_0^t \exp(-vZ)\dd v$ the average of
 the integral is
 \[
@@ -1845,8 +2220,10 @@ tending to infinity, according as it equals its conjugate packet or is disjoint 
 it. All characters represented have conductors tending to infinity by nonvanishing
 on $\Rea s=1$ at bounded heights.
 
-Take the smallest $\lambda$ on this enlarged list and call it $\alpha$. If
-$\alpha\ge0.610$ use type $H$. If smaller, take a leading occurrence. A real zero of
+We fix the enlarged list and merge its packets before selecting a
+leader or marking any minima. Write $\alpha$ for the smallest
+$\lambda$ on this list. If $\alpha\ge0.650$ use type $H$. Otherwise
+take a leading occurrence. A real zero of
 a real character gives type $R$. Otherwise take the occurrence and its conjugate,
 necessarily different labels or different ordinates. In type $A$ they belong to
 separate packets. In type $T$ they lie in the same packet. A further copy always
@@ -1898,7 +2275,7 @@ leading occurrence in $R$ and the two selected in $A$ or $T$. With $z$ as above 
 $w=\psi(n)n^{-i\gamma'}$, use $(1+\Rea z)(1+\Rea w)$ on units with Gaussian width
 $x$ and shift $\alpha$. The mixed terms are $\tfrac12\Rea(zw)$ and
 $\tfrac12\Rea(z\overline{w})$. For types $A$ and $T$ assume
-$\alpha\le0.610$ and $x\ge0.900$ in this comparison. Write $D=J_x(-\alpha)$,
+$\alpha\le0.650$ and $x\ge0.900$ in this comparison. Write $D=J_x(-\alpha)$,
 $J=J_x(0)$. Then
 \begin{equation}
  0\le D+c-J-J_x(h-\alpha)+o(1),
@@ -1916,7 +2293,7 @@ Gaussian factor. The $w$ test sees the original or conjugate occurrence with
 coefficient $J$ times that factor. These occurrences are distinct from the selected
 further occurrence, counting multiplicity. For both relations at once and a
 conjugate pair they are distinct from one another as well. For the conjugate-pair
-use of this comparison with $\alpha\le0.610$ and $x\ge0.900$ the inequality $D<2J$
+use of this comparison with $\alpha\le0.650$ and $x\ge0.900$ the inequality $D<2J$
 is checked by scaling at the worst ratio.
 
 In $R$ with $\psi=\chi$ the two principal terms coincide. This case works without
@@ -1958,105 +2335,124 @@ possibilities locally, and \eqref{eq:7.1} at a smaller or equal global floor the
 suffices globally. A local exclusion by \eqref{eq:7.0} works just as well for this
 last step.
 
-\subsection{A quadratic test for a conjugate pair}\label{sec:7.4}
+\subsection{A degree-four test for a conjugate pair}\label{sec:7.4}
 
-The following test also applies within any packet equal to its conjugate. Let
-$\chi,\gamma$ give a minimum with a distinct conjugate occurrence,
-$z=\chi(n)n^{-i\gamma}$. Set $w=\psi(n)n^{-i\gamma'}$ for any further occurrence
-outside these two, including further copies. In this paragraph $\alpha$ is the
-minimum and $H$ is the proposed upper bound for the parameter of $w$. In a global
-comparison $\alpha$ is the global minimum. For a comparison entirely inside a
-self-conjugate packet we may use its own minimum instead, as justified below. Use
+Let $\chi,\gamma$ give a minimum with a distinct conjugate occurrence.
+Put $z=\chi(n)n^{-i\gamma}$ and let $w=\psi(n)n^{-i\gamma'}$ represent
+a further occurrence, excluding just these two and counting further
+copies. Here $\alpha$ is the minimum and $H$ a proposed upper bound
+for the parameter of $w$. For a global comparison use the global
+minimum. Inside a self-conjugate packet one may use its own minimum as
+justified below.
+
+For $c>0$, $d\ge0$ and $N=1+2c^2+2d^2$, use the nonnegative
+expression on units
 \[
- \begin{gathered}
- (1+\Rea w)\frac{|1+c(z+\bar z)|^2}{1+2c^2}
- =(1+\Rea w)(1+p\Rea z+q_2\Rea z^2),\\
- p=\frac{4c}{1+2c^2},\qquad q_2=\frac{2c^2}{1+2c^2},\qquad c>0.
- \end{gathered}
+ (1+\Rea w)\frac{|1+c(z+\bar z)+d(z^2+\bar z^2)|^2}{N}
+  =(1+\Rea w)\left(1+\sum_{j=1}^4 p_j\Rea z^j\right).
 \]
-
-On units this polynomial is nonnegative. The notation $q_2$ is a coefficient,
-unrelated to the modulus. Use width $x$, shift $\alpha$, and write $J=J_x(0)$,
-$D=J_x(-\alpha)$. Suppose
+The coefficients, obtained by autocorrelation of $(d,c,1,c,d)$, are
+\[
+ (p_1,p_2,p_3,p_4)=N^{-1}\bigl(4c(1+d),\,2c^2+4d,\,4cd,\,2d^2\bigr).
+\]
+Taking $d=0$ recovers the quadratic comparison. Use width $x$ and shift
+$\alpha$. Write $J=J_x(0)$ and $D=J_x(-\alpha)$. Require
 \begin{equation}
- q_2D<pJ,\qquad pD<2J.
+ p_1D<2J,\qquad
+ p_jD<p_{j-1}J \quad (2\le j\le4,\ p_j>0).
  \tag{7.3}\label{eq:7.3}
 \end{equation}
-
-The comparison is
+If the further occurrence has parameter at most $H$, we obtain
 \begin{equation}
- 0\le D+K/6-pJ-J_x(H-\alpha)+o(1)
+ 0\le D+K/6-p_1J-J_x(H-\alpha)+o(1).
  \tag{7.4}\label{eq:7.4}
 \end{equation}
-if the further occurrence has parameter $\le H$. The following are the values of
-$K$. Local means that $w$ belongs to a packet of one of the two selected
-occurrences.
-
+Put $O=p_1+p_3$ and $E=p_2+p_4$. The local column below applies
+when $w$ belongs to one of the leading packets.
 \begin{center}
 \begin{tabular}{@{}ccc@{}}
 \toprule
 Type & Global $K$ & Local $K$\\
 \midrule
-$A$ & $1+2p+2q_2$ & $1+3p/2+2q_2$\\
-$T$ & $1+2p+q_2$ & $1+p+q_2$\\
+$A$ & $1+2O+2E$ & $1+2O+2E-p_1/2$\\
+$T$ & $1+2O+E$ & $1+O+E$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-To count costs expand the mixed factors as $\Rea(w z^i)$ for $i=\pm1,\pm2$ with
-coefficients $p/2$ and $q_2/2$. Allow every nonprincipal term $1/6$ times its
-coefficient except for the following savings. In $T$ the square has bounded
-conductor. In local $T$ both mixed terms with $|i|=1$ have bounded conductor. In
-local $A$ at least one of them does. The plain $w$ and $z$ terms subtract the
-responses at their designated occurrences. For local $T$, every monomial has either
-bounded conductor or character in the same packet, because its character is a
-bounded twist of a power of $\chi$ and $\chi^2$ has bounded conductor. Thus all
-shifts for local $T$ are justified at the packet minimum. Local $A$ still uses the
-global minimum.
+Each mixed term $\Rea(wz^j)$, for either sign of $j$, has coefficient
+$p_{|j|}/2$. Allow each nonconstant term its coefficient times
+$\kappa$. Omit this cost for the pure even powers in $T$, the odd
+mixed powers in local $T$ and at least one of the mixed powers with
+$|j|=1$ in local $A$. Those characters have bounded conductor. The
+plain $w$ and $z$ terms subtract the designated responses. In local
+$T$ every character occurring has bounded conductor or belongs to the
+packet, since $\chi^2$ has bounded conductor. Thus the packet minimum
+covers all shift violations. Local $A$ still uses the global minimum.
 
-We check all possible principal contributions. For frequency $v$ in the units $\mu$
-the principal response is at most $D \exp(-v^2/(4x^2))$. We give the cancellations
-with this same exponential kept throughout.
+\paragraph{Principal terms.}
+For a principal term of scaled frequency $v$, \eqref{eq:5.1} bounds
+the response by $D\exp(-v^2/(4x^2))$. Keep this same exponential
+in each comparison below.
 \begin{itemize}
-\item If $z^2$ has principal character, $\gamma\ne0$ and the linear $z$ test retains
-the additional conjugate occurrence at distance $2|\mu|$. It subtracts $pJ$ times
-the required exponential. This pays the coefficient $q_2$.
-\item If $w z^i$ has principal character with $|i|=1$, the $w$ test can retain the
-corresponding conjugate or original occurrence at distance $|L\gamma'+iL\gamma|$.
-Its coefficient $J$ pays $(p/2)D$. When both relations hold these two occurrences
-are distinct, and both are additional to the designated $w$ occurrence.
-\item If $w z^i$ has principal character with $|i|=2$, use the term $w z^{i/2}$. Its
-character equals $\chi^{-i/2}$. It sees the occurrence at ordinate $-(i/2)\gamma$,
-at distance $|L\gamma'+iL\gamma|$ in the scaled units. It therefore pays $(q_2/2)D$
-from $(p/2)J$. The two signs use separate terms. These terms cannot themselves
-be principal in this use since $\chi$ is nonprincipal.
+\item If a pure power of index $j\ge2$ is principal, retain the
+conjugate occurrence in the term of index $j-1$. Its distance is
+$|j\mu|$. The coefficient $p_{j-1}J$ covers $p_jD$ by
+\eqref{eq:7.3}. For $j=2$ this is an additional occurrence in the
+linear term, distinct since $\chi$ is then real and $\gamma\ne0$.
+\item If $wz^j$ has principal character with $|j|=1$, the $w$ term
+retains the original or conjugate occurrence at distance
+$|L\gamma'+j\mu|$. The two signs use different occurrences if both
+are needed. Each is additional to the chosen $w$ occurrence, also
+when there is multiplicity. Here $J>p_1D/2$.
+\item If $wz^j$ has principal character with $|j|\ge2$, the mixed term
+$wz^{j-\sgn(j)}$ has character $\chi^{-\sgn(j)}$. It sees the
+occurrence at ordinate $-\sgn(j)\gamma$ at distance
+$|L\gamma'+j\mu|$. Its coefficient gives $p_{|j|-1}J/2>p_{|j|}D/2$.
 \end{itemize}
+The neighboring terms used in the first and third rules are
+nonprincipal and indexed injectively within each rule. We evaluate
+different terms separately even if induction identifies their
+characters. Each additional occurrence has parameter $\alpha$, so
+\eqref{eq:5.1} gives the claimed lower response. This proves
+\eqref{eq:7.4}. To obtain an exclusion for $\alpha\le b$ it suffices
+to check \eqref{eq:7.3} and strict negativity in \eqref{eq:7.4}
+at $b$, since $D-J_x(H-\alpha)$ increases with $\alpha$.
 
-The constant term is already included. Each retention above takes place in the
-specified summand, even when two summands have the same character after induction.
-This accounts for every term and proves \eqref{eq:7.4}. To exclude all $\alpha\le b$
-in an interval, it suffices to verify \eqref{eq:7.3} at $b$ and strict negativity in
-\eqref{eq:7.4} there. Indeed $J_x(-\alpha)-J_x(H-\alpha)$ increases with $\alpha$ by
-its integral. Tests for different applications can have different $c$ and $x$.
-
-\paragraph{The reverse comparison.} Suppose the global leader is $R$ with parameter
-in $[a,b]$, and a different, non-self-conjugate packet has minimum $\le0.682$. Use
-its conjugate pair for $z$ and the real leader for $w$, now at shift $a$. The $z$
-and $w$ responses to subtract are at least
-\[
- j=J_x(0.682-a),\qquad j'=J_x(b-a).
-\]
-
-No mixed term $w z$ or $w \overline{z}$ can be principal since the packets are
-different. The only principal mixed terms still possible have $|i|=2$. Their
-compensation uses $j$ in place of $J$ by the first half of \eqref{eq:5.1}. Thus,
-with $D=J_x(-a)$, the two tests
+\paragraph{The reverse comparison.}
+Suppose a type $R$ leader has parameter in $[a,b]$ and a packet
+different from its conjugate has minimum at most $r$. Use this
+conjugate pair for $z$, the real leader for $w$, shift $a$ and
+$d=0$. Write $j=J_x(r-a)$, $j'=J_x(b-a)$ and $D=J_x(-a)$.
+Neither mixed term of index $\pm1$ can be principal since the
+packets are different. Compensation for the mixed terms of index
+$\pm2$ uses $j$ in place of $J$ by \eqref{eq:5.1}. The pure square
+has unbounded conductor. Thus
 \begin{equation}
- q_2D<pj,\qquad D+(1+2p+2q_2)/6<pj+j'
+ p_2D<p_1j,\qquad D+(1+2p_1+2p_2)/6<p_1j+j'
  \tag{7.5}\label{eq:7.5}
 \end{equation}
-exclude such a packet. We use this only for records for which the verifier proves
-both inequalities. No reverse test is applied to exclude a self-conjugate packet.
+excludes this case. No reverse comparison is used for a
+self-conjugate packet.
+
+\paragraph{Size of the gain.}
+For comparison, the following are sufficient lower bounds for a
+further occurrence at the same upper endpoints $b$ used in
+\cite[\S7.4 and \S8.2]{WP110}. The last column gives the parameters
+for the new bounds. The routine \texttt{coverage} checks these four
+comparisons separately from the partition used in \sect{8}.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Test & $b$ & v1.1.0 & v1.2.0 & $(x,c,d)$\\
+\midrule
+$A$ global & $0.296$ & $1.353$ & $1.363$ & $(0.640,0.66,0.07)$\\
+$A$ local  & $0.296$ & $1.804$ & $1.809$ & $(0.700,0.66,0.07)$\\
+$T$ global & $0.452$ & $1.158$ & $1.167$ & $(0.880,0.66,0.03)$\\
+$T$ local  & $0.452$ & $2.369$ & $2.570$ & $(1.060,0.68,0.10)$\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \section{Proof of the fixed-modulus inequality}\label{sec:8}
 
@@ -2066,9 +2462,10 @@ margin there is proportional to $\alpha$.
 \subsection{Small real parameters}\label{sec:8.1}
 
 Suppose $c_0\le\alpha\le0.0001$, $D_1=\log(1/\alpha)>9.21$. The remaining parameters
-are $\ge0.85D_1$ globally and $\ge1.1D_1$ in the first packet. Indeed in
-\eqref{eq:7.1} take the triangle $(1-t/r)_+$ with $r=1.1$, and for the local version
-and \eqref{eq:7.2} take $r=0.8$. At the proposed $h=gD_1$ we have
+are $\ge0.94D_1$ globally and $\ge1.3D_1$ in the first packet. In
+\eqref{eq:7.1} take the triangle $(1-t/r)_+$ with $r=1.035$ globally.
+Use $r=0.73$ locally in \eqref{eq:7.1}--\eqref{eq:7.2}.
+At the proposed floor $h=gD_1$ we have
 \[
  D\le\alpha\int_0^r t(1-t/r)\exp(ht)\dd t
  \le\frac{\exp(-(1-gr)D_1)}{(gD_1)^2},
@@ -2082,15 +2479,20 @@ Remove the leading occurrence and write $s_i$ for the remaining sums of $f$ in e
 packet, with packet $1$ leading. By \sect{6} locally, then by weighted Cauchy
 locally followed by the global $Z$ bound,
 \[
- s_1\le\frac{f(1.1D_1)}{V(1.1D_1)}+o(1),\qquad
- \sum_i s_i^2\le\frac{f(0.85D_1)^2}{V(0.85D_1) Z(0.85D_1)}+o(1).
+ s_1\le\frac{f(1.3D_1)}{V(1.3D_1)}+o(1),\qquad
+ \sum_i s_i^2\le\frac{f(0.94D_1)^2}{V(0.94D_1) Z(0.94D_1)}+o(1).
 \]
 
-The whole quantity in \eqref{eq:4.1} is at most $1-2A\alpha+2A^2\alpha^2+2s_1+\sum
-s_i^2$. After dividing the errors by $\alpha$ both displayed bounds decrease with
-$D_1$ by \sect{6} and the exponent checks in \texttt{tiny()}. Substituting $9.21$
-and reducing the two arguments to $10.12$ and $7.82$ gives at most $1-\alpha+o(1)$
-for the whole quantity.
+The left side of \eqref{eq:4.1} is at most
+$1-2A\alpha+2A^2\alpha^2+2s_1+\sum_i s_i^2$. After division
+by $\alpha$ both displayed majorants decrease with $D_1$ by
+\sect{6}, since
+\[
+ 1.3(A-10/9)>1,\qquad 0.94(2A-10/9-107/60)>1 .
+\]
+Substituting $9.21$ and decreasing the two arguments to $11.97$ and
+$8.65$ gives at most $1-\alpha+o(1)$ for the whole expression, as
+verified in \texttt{tiny}.
 
 For $0.0001\le\alpha\le0.015$, the table gives successive upper endpoints $b$,
 global lower bounds $t$ and lower bounds $h$ in the first packet.
@@ -2110,158 +2512,216 @@ $h$ & $10.42$ & $9.76$ & $9.06$ & $8.39$ & $7.61$ & $6.76$ & $6.23$ & $5.84$ & $
 
 At each upper endpoint $b$ the verifier uses \eqref{eq:7.1} with Gaussian width $1.510$ and
 \eqref{eq:7.2} locally with $2.300$. Let $a$ be the preceding endpoint, starting at
-$0.0001$. Put $L'=L_{1.8,3}$ and $L''=L_{2.5,5.5}$ if $t\ge5.5$, $L''=L'$ otherwise.
-The following bounds hold up to $o(1)$,
+$0.0001$. Define
 \[
  \begin{aligned}
- s_1&\le y=\min\left\{\frac{f(h)}{V(h)},\
- \sup_{v\ge h}\frac{f(v)}{0.32V(v)+(0.68/9)L'(v)}\right\},\\
- \sum_{i\ne1}s_i^2&\le z=\min\left\{\frac{f(t)^2}{V(t)Z(t)},\
- \sup_{v\ge t}\frac{f(v)^2}{Z(v)(0.30V(v)+0.70L''(v))}\right\}.
+ P(v)&=\begin{cases}
+ 0.8V(v)+0.2 L_{3.70,7}(v)/6 & (h\ge7),\\
+ 0.4V(v)+0.6 L_{3.25,5.5}(v)/6 & (h<7),
+ \end{cases}\\
+ Q_1(v)&=0.33 V(v)+0.67 L_{3.5,t}(v).
  \end{aligned}
 \]
-
-Indeed \eqref{eq:5.9} gives the factor $9$ in the first packet. Elsewhere the shift
-defining $L''$ is no greater than $t$ and is valid without loss. Apply the same
-Cauchy argument as above. Cells of width $0.01$ through $12$ and detector-only tails
-beyond give $(f(a)+y)^2+z<1-a/2$. This proves \eqref{eq:4.1} in these cases.
+In the leading packet only the leader precedes the indicated shift,
+and its parameter is at most $0.015$. Hence $P$ sums to at most
+$1+o(1)$ on the remainder by \sect{5.5}. In every other packet the
+shift $t$ is valid without loss. The same Cauchy argument gives,
+up to $o(1)$,
+\[
+ \begin{aligned}
+ s_1&\le y=\min\left\{\frac{f(h)}{V(h)},
+                       \sup_{v\ge h}\frac{f(v)}{P(v)}\right\},\\
+ \sum_{i\ne1}s_i^2&\le z=\min\left\{\frac{f(t)^2}{V(t)Z(t)},
+                        \sup_{v\ge t}\frac{f(v)^2}{Z(v)Q_1(v)}\right\}.
+ \end{aligned}
+\]
+For each ratio the verifier uses an upper numerator at the left
+endpoint and a lower denominator at the right endpoint on cells of
+length $0.01$ up to $14$. Beyond $14$ it keeps only the exponential
+weights in the denominator and uses the monotonicity in \sect{6}.
+The test in \texttt{tiny} gives $(f(a)+y)^2+z<1-a/2$, proving
+\eqref{eq:4.1} for these parameters.
 
 \subsection{Certificate for the remaining parameters}\label{sec:8.2}
 
-In \texttt{verify.py} each header gives the type, endpoints $a,b$, global and local
-floors $t_0,t_1$, bin width for the minimum and the initial search mesh, then an
-allowance $b_0$
-and two coefficients $w,z$. All six fields from $a$ through the initial search mesh
-are in thousandths. The last three entries are in billionths. The verification does
-not use the initial search mesh to bound the intervals. Each following row gives
-$h,x,y$ in thousandths, the integer sieve multiplier $m$, a conditioning code and a
-coefficient in billionths. All data are included.
+\paragraph{Records and lower bounds.}
+The header of each record in \texttt{verify.py} begins with the type
+and six fields in thousandths. These are $a,b$, the global and local
+lower bounds $t_0,t_1$ for further occurrences, a bin width for the
+minimum and the mesh used to find the coefficients. The last mesh
+plays no role in the coverage argument. The next three fields give
+an allowance $b_0$ and the coefficients $w,z$ of $W,Z$ in billionths.
+Two triples give the global and local parameters of \sect{7.4},
+with $x$ in thousandths and $c,d$ in hundredths. Each subsequent
+Gaussian row gives $h,x,y$ in thousandths, an integer multiplier $m$,
+a conditioning code, the coefficient in billionths and the quotient
+shift $s'$ in thousandths.
 
-Outside $H$ the minimum $\alpha$ is in $[a,b]$. Every further occurrence has
-parameter $\ge t_0$ and in the leading packet or packets $\ge t_1$. The verifier
-checks consecutive coverage through $0.610$. For $A$ and $T$ use \sect{7.4} with $c$
-in $0.32,0.35,\ldots,0.71$ and $x$ in $0.650,0.680,\ldots,1.430$, checking existence
-separately for each floor. In $R$ the local floor uses \eqref{eq:7.0} with $x=1.2$
-or \eqref{eq:7.2} with some width in $1.20,1.25,\ldots,2.50$. The global floor uses
-\eqref{eq:7.1} with a width in $0.90,0.95,\ldots,1.55$ or is $a$.
+Outside type $H$ we have $\alpha\in[a,b]$. Every further occurrence
+has parameter at least $t_0$, and at least $t_1$ in either leading
+packet. The function \texttt{coverage} checks consecutive intervals
+through $0.650$. For types $A$ and $T$ it verifies
+\eqref{eq:7.3}--\eqref{eq:7.4} with the header triples. Of the
+$26+15$ pairs of tests, seven global and sixteen local tests have
+$d>0$. In type $R$ first obtain the local bound from
+\eqref{eq:7.0} with $x\in\{1,1.05,\ldots,1.50\}$ or from
+\eqref{eq:7.2} with $x\in\{1.20,1.25,\ldots,2.50\}$.
+This covers the same-character case for the global bound, which
+is either $a$ or follows from \eqref{eq:7.1} with
+$x\in\{0.90,0.95,\ldots,1.55\}$. In type $H$ all parameters are at
+least $0.650$. The strict exclusions persist for large $q$. At shared
+endpoints one can pass to a subsequence of fixed choices.
 
-In $H$ all parameters are at least $0.610$. The strict exclusions persist for large
-$q$. Where intervals meet we can pass to a subsequence of fixed choices.
+\paragraph{Selecting the marks.}
+A mark designates an occurrence with parameter in the interval
+$[l,r]$. Let $n$ be the number of marks in a packet and $t_*$ a
+lower bound for the remaining entries. Ties are allowed throughout,
+with copies counted separately.
+\begin{enumerate}
+\item In a leading $R$ or $A$ packet mark one minimum. In a leading
+$T$ packet mark both selected occurrences. Use $[l,r]=[a,b]$ and
+$t_*=t_1$.
+\item In every other packet with minimum below $4.2$ use the header
+bin width, starting at $t_0$ and cutting the final interval at $4.2$.
+If $r>0.805$ mark one minimum and use $t_*=l$. Since the width is at
+most $0.050$, we have $l\ge0.75$ as required by \sect{5.7}.
+\item For $r\le0.805$ in a self-conjugate packet, if the minimum is a
+real zero of a real character, mark it and use $t_*=l$ or a stronger
+bound from \eqref{eq:7.0} at $r$ with $x=1.450$, $c=1/3$.
+The characters in this test have bounded conductor or belong to the
+packet. The real case in \sect{7.2} requires no restriction $D<2J$.
+Otherwise mark the minimum and its conjugate, using the first
+upper endpoint at least $r$ in the following table. Each line follows
+from \eqref{eq:7.3}--\eqref{eq:7.4} in local $T$ at that endpoint.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Upper endpoint & $t_*$ & $x$ & $c$ & $d$\\
+\midrule
+$0.650$ & $1.796$ & $1.300$ & $0.64$ & $0.04$\\
+$0.700$ & $1.680$ & $1.330$ & $0.62$ & $0.03$\\
+$0.750$ & $1.580$ & $1.360$ & $0.64$ & $0.01$\\
+$0.800$ & $1.490$ & $1.420$ & $0.62$ & $0$\\
+$0.805$ & $1.411$ & $1.420$ & $0.62$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item For $r\le0.805$ in a packet different from its conjugate, mark
+one minimum with $t_*=l$. Denote this case by $B$. In an $R$ record
+first try to exclude $B$ by \eqref{eq:7.5} at the bin endpoint with
+$x\in\{0.80,0.85,\ldots,1.15\}$ and $c\in\{0.45,0.50,\ldots,0.65\}$.
+\item Leave all other packets unmarked, with $n=0$ and $l=r=t_*=4.2$.
+\end{enumerate}
 
-Use the following packet rules. A mark designates an occurrence, with $\lambda$ in
-the indicated interval $[l,r]$. Write $n$ for the number of marks in that packet and
-$t_*$ for the lower bound on all its remaining parameters.
+\paragraph{Global weights.}
+For each Gaussian row apply \sect{5.6} at shift $s'$.
+Use the following rules simultaneously over the list.
 \begin{itemize}
-\item In a leading $R$ or $A$ packet mark one minimum. In a leading $T$ packet mark
-both selected occurrences. Use $[a,b]$ and $t_*=t_1$.
-\item For each other packet with minimum below $3$, use the header bin width,
-starting at $t_0$ and cutting the last interval at $3$. For $r>0.850$ mark one
-minimum and use $t_*=l$. The same rule can include a minimum at the right endpoint.
-\item For $r\le0.850$ in a self-conjugate packet, if the minimum is a real zero of a
-real character, mark it and use $t_*=l$ or the stronger exclusion by \eqref{eq:7.0}
-with $x=1.450$ and $c=1/3$ evaluated at $r$. This uses the local minimum in place of
-$\alpha$. The characters tested are in that packet or bounded, exactly as for local
-$T$ in \sect{7.4}. The $R$ compensation in \sect{7.2} does not need $D<2J$.
-Otherwise mark the minimum and its conjugate and use $t_*=1.370$. The verifier
-checks \eqref{eq:7.3}--\eqref{eq:7.4} at $b=0.850$, $c=0.60$, $x=1.500$ for this
-purpose.
-\item For $r\le0.850$ in a packet different from its conjugate, mark one minimum and
-use $t_*=l$. Call this case $B$ in the verifier. For type $R$ headers with $r<0.682$
-the verifier instead checks \eqref{eq:7.5} at $c=0.55$ and $x=0.900$, which excludes
-this case.
-\item Other packets with minima $\ge3$ can be left unmarked, with $l=r=3$,
-$t_*=\max(3,t_0)$. If $t_0>3$ this includes every nonleading packet.
+\item If $h\le l$, include the full packet.
+\item For a nonleading marked bin with $r>0.805$, $l<h\le l+0.9$
+and $x\ge1.10$, include the packet through $4.2$ by \sect{5.7}.
+The code checks $h\le4$ and membership of $x$ in the required grid.
+\item In the remaining cases include only the mark if $n=1$ and
+$l<h\le t_*$. The only possible earlier occurrence on the character
+is that mark, explicitly retained. Otherwise omit the packet.
 \end{itemize}
 
-These alternatives cover ties since each version bounds every remaining occurrence,
-with multiplicity. The names $R,A,T$ in the code for local weights refer to the
-actual leading packets only.
+In a full packet use \eqref{eq:5.8} with $(r_j,v_j)=(R(t),1)$ for
+the first mark and $(R(t)+dR(r),1+d)$ for the second mark and
+all remaining entries when there is a mark. Here $d$ comes from
+\sect{5.3}. The response at the upper endpoint $r$ is a lower bound
+for the response on the minimum. In an unmarked packet or for a
+singleton use $(R(t),1)$ throughout. In the second rule above use
+\eqref{eq:5.14} on the mark and the remaining entries. Write
+$\zeta_j=z_j$ of \sect{5.7} to distinguish this parameter from the
+coefficient of $Z$. In the limit $0\le\zeta_j\le1.5$. We can drop
+all Gaussian charges on remaining entries above $4.2$.
 
-\paragraph{Global weights.} For each row use \S\S\ref{sec:5.3}--\ref{sec:5.4}
-globally with the stated $h,x,y,m$ and quotient shift $a$. Include each packet in
-full if $h\le l$. For a packet with one mark and $l<h\le t_*$ include that mark
-alone. Its only possible earlier occurrence on that character is the mark itself,
-which is explicitly retained. Omit the packet in every other case. These choices are
-simultaneous over the list. For a singleton the adjusted weight for later terms in
-\sect{5.3} is never needed.
+Conditioning code zero means $k=0$ in \eqref{eq:5.8}. Codes $1,2,3$
+apply respectively to $R,A,T$. Remove the designated leaders using
+a lower enclosure for $R(b)$ and respectively
+$k=1,2,1+(1+d)^2$. In type $T$ the second leader has adjusted
+response at least $(1+d)R(b)$. The code checks inclusion of the
+removed leaders and the hypotheses of \eqref{eq:5.8}. Each removed
+leader has zero charge from this row.
 
-Define $U(t)$ and $U^+(t,r)$ by the summand in \eqref{eq:5.8} with $(r_j,v_j)$ equal
-to $(R(t),1)$ and $(R(t)+d R(r),1+d)$ respectively. In defining these functions use
-the following conditioning codes.
-\begin{itemize}
-\item Zero uses $k=0$ and removes no terms.
-\item Codes $1,2,3$ respectively apply only to $R,A,T$. The selected leaders must be
-included. Remove just them as in \eqref{eq:5.8}, taking $r$ there equal to the lower
-enclosure of $R(b)$ and $k$ respectively $1$, $2$, $1+(1+d)^2$. In $T$ the second
-designated occurrence is a subsequent term for \eqref{eq:5.7}, with coefficient at
-least $(1+d)R(b)$. The conditions for \eqref{eq:5.8} are tested in the code.
-\end{itemize}
+Weight each row's charges by its coefficient. Add $wW(t)+zZ(t)$ on
+every occurrence. For each mark evaluate its charge at $r$, keeping
+its own $\zeta_j$ where applicable. Let $H$ be the total on the
+marks in a packet, plus $b_0$ for a leading $R$ or $T$ packet,
+$b_0/2$ for each leading $A$ packet, and zero otherwise. Write $G(t)$
+for the total charge on a remaining entry, with dependence on $\zeta_j$
+implicit. Thus the sum of all $H$ and $G$ is at most $b_0+w+z$ plus
+the sum of the row coefficients and $o(1)$.
 
-Use $U$ for a mark and $U^+$ for a second mark, evaluating at $b$ or the right bin
-endpoint as applicable. A removed mark has zero charge in that row. Give all other
-included occurrences $U^+(t,r)$ when there is a mark and $U(t)$ when there is none.
-This is safe by monotonicity in the minimum and \sect{5.4}. Omit Gaussian charges
-above $4.2$. Thus the charges sum to $\le1+o(1)$ per row. Multiply them by the last
-field of the row in its stated units. Also charge every entry $wW(t)+zZ(t)$ from
-\sect{6}.
-
-For marks use its lower bound at the right endpoint. Let $H$ be the total charge on
-marks of a packet plus the allowance $b_0$ on a leading $R$ or $T$ packet, $b_0/2$
-on each leading $A$ packet, zero otherwise. Write $G(t)$ for the total charge on
-each remainder entry. On the whole list the sum of $H$ and all $G$ is at most
-$b_0+w+z$ plus all row coefficients and $o(1)$.
-
-For a positive local weight $\ell$ on the remainder with sum $\le u+o(1)$ put $p=n
-f(l)$. It suffices to establish
+\paragraph{A convexity test for one packet.}
+Let $\ell$ be a positive local weight on the remaining entries with
+sum at most $u+o(1)$. Put $p=n f(l)$. We verify
 \begin{equation}
  p^2\le H,\qquad
- \left(p+\frac{u f(t)}{\ell(t)}\right)^2\le
- H+\frac{u G(t)}{\ell(t)}\quad(t\ge t_*).
+ \left(p+u\frac{f(t)}{\ell(t)}\right)^2
+ \le H+u\frac{G(t)}{\ell(t)}\qquad(t\ge t_*).
  \tag{8.1}\label{eq:8.1}
 \end{equation}
+Both inequalities hold for all applicable choices of the $\zeta$
+parameters. In the limit, average the second inequality with masses
+$\ell(t)/u$, assigning the unused probability to the first inequality
+at zero increment. Convexity bounds the square of the full sum of
+$f$ in the packet by $H+\sum G(t)+o(1)$. Rescaling by $1+o(1)$
+does not affect this argument on bounded lists. The exponential weight
+makes $\ell$ strictly positive on every fixed compact range, and the
+verifier checks $u>0$. For an unmarked packet the condition reduces
+to $\ell G\ge f^2$.
 
-Indeed average the second inequality with masses $\ell(t)/u$, filling unused
-probability at zero increment with the first inequality. Jensen gives the square of
-the whole sum $\le H+\sum G(t)+o(1)$. Rescaling by $1+o(1)$ is harmless on our
-bounded lists, as the detector part makes $\ell$ strictly positive on the fixed
-compact range. For unmarked packets \eqref{eq:8.1} is simply $\ell G\ge f^2$.
-
-\paragraph{Local weights.} We specify the local weights in \eqref{eq:8.1}. Put
-$L_x=L_{x,l}$ and $V_0=0.45 V + 0.55 L_{1.8,3}/9$. By \eqref{eq:5.9} and \sect{6},
-$V_0$ sums to at most $1+o(1)$. A hat on $L_x$ means division by $1-n L_x(r)$ after
-removing the marks, with the subtracted value rounded down. In the following four
-cases take $u=1$.
+\paragraph{Local weights.}
+Write $L_x=L_{x,l}$ and put
+\[
+ V_0=0.10 V+0.50\,L_{2.10,4}/11+0.40\,L_{2.35,5}/50.
+\]
+This weight sums to at most $1+o(1)$ by \sect{5.5} and \sect{6}.
+On removing the marks, write $\widehat L_x=L_x/(1-nL_x(r))$,
+rounding the subtracted value down. In the next four cases take
+$u=1$.
 \begin{itemize}
-\item Leading $R$ uses $(1-g)$ times the hatted $L_x$ plus $gV_0$. Use
-$(x,g)=(1.20,0.30)$ for $a<0.09$, $(1.20,0.09)$ for $0.09\le a<0.19$ and
-$(1.40,0.035)$ otherwise.
-\item Leading $T$ uses $0.80$ times the hatted $L_{1.31}$ plus $0.20 V_0$.
-\item Leading $A$ uses $0.490$ times the hatted $L_{1.07}$ plus $0.069 V_0$ plus
-$0.441$ times the local real-part charge \eqref{eq:5.8} at $x=0.850$ and shift $a$.
-\item $B$ uses $0.700$ times the hatted $L_{1.42}$ plus $0.030 V_0$ plus $0.270$
-times the local real-part charge at $x=0.900$ and shift $a$.
+\item Leading $R$ uses $(1-g)\widehat L_x+gV_0$, with
+\[
+ (x,g)=
+ \begin{cases}
+ (1.20,0.30)&a<0.09,\\
+ (1.20,0.09)&0.09\le a<0.19,\\
+ (1.48,0.031)&a\ge0.19.
+ \end{cases}
+\]
+\item Leading $T$ uses $0.80\widehat L_{1.31}+0.20V_0$.
+\item Leading $A$ uses $0.686\widehat L_x+0.044V_0$ plus $0.270$
+times the local real-part charge \eqref{eq:5.8} at width $0.850$
+and shift $a$. Take $x=1.07$ for $a<0.500$ and $1.29$ otherwise.
+\item Case $B$ uses $0.780\widehat L_{1.44}+0.040V_0$ plus $0.180$
+times the local real-part charge at width $0.900$ and shift $a$.
 \end{itemize}
+For the two real-part charges remove one mark using $k=1$ and a
+lower enclosure for the response at $r$. The product conductors
+tend to infinity and the global bound $a$ applies to the products.
 
-In both real-part charges remove one mark with $k=1$ and the lower enclosure of the
-response at $r$. The product conductors tend to infinity because the packet is
-different from its conjugate. All shifts on products use the global lower bound $a$.
-
-For all remaining packets use $(1-g-v)L_x+gV_0+v L_{0.85}$ on the whole packet and
-$u=1-n\ell(r)$, with the subtracted quantity rounded down. For $n=0$ take
-$(x,g,v)=(2.45,0.090,0)$. Otherwise use the following choices.
+For every other packet take a weight on the whole packet and set
+$u=1-n\ell(r)$ with the subtracted value rounded down, using the
+mark's own $\zeta$ when applicable.
 \begin{itemize}
-\item For $n=2$ take $x=1.40$. For $n=1$ take $x=1.50$ below $l=0.680$, and above or
-at $0.680$ take $x=1.34+0.30(l-0.680)$ rounded to the nearest thousandth with ties
-up.
-\item Use $g=0.018,0.025,0.026,0.029,0.019$ on successive intervals cut at
-$0.680,0.700,1,1.650$. At equality take the later value.
-\item For $n=2$ take $v=0$. For $n=1$ take $v=0,0.067,0.045,0.020,0$ on successive
-intervals cut at $0.680,0.750,1.200,1.650$, with the same endpoint rule.
+\item For $n=0$ take $0.91L_{2.45}+0.09V_0$.
+\item For a nonleading marked bin with $r>0.805$ take $0.965$
+times the summand in \eqref{eq:5.13} plus $0.035V_0$, using each
+entry's own $\zeta_j$. At fixed $\zeta_j$ the summand decreases
+with the parameter. If no higher shifts are used take $\zeta_j=0$.
+\item Otherwise use $(1-g-v)L_x+gV_0+vL_{0.85}$. For $n=2$ take
+$x=1.40$. For $n=1$ take $x=1.50$ below $l=0.680$ and
+$x=1.34+0.30(l-0.680)$ at or above it, rounded to the nearest
+thousandth with ties up. Take $g=0.032$ below $0.680$ and $0.033$
+thereafter. Use $v=0$ if $n=2$ or $l<0.680$. In the other cases
+use $v=0.067$ for $l<0.750$ and $0.045$ thereafter.
 \end{itemize}
-
-All mixtures have the stated budgets by \eqref{eq:5.4}, \eqref{eq:5.8},
-\eqref{eq:5.9} and \sect{6}. Summing \eqref{eq:8.1} proves \eqref{eq:4.1} in these
-ranges because the total cost is less than $0.999$ and $c_0\le0.0001$.
+The local bounds follow from Sections~\ref{sec:5}--\ref{sec:6}.
+Consequently summing \eqref{eq:8.1} in the manner just described
+reduces \eqref{eq:4.1} to bounding the total record cost.
 
 \subsection{Directed arithmetic and coverage of the continuum}\label{sec:8.3}
 
@@ -2293,61 +2753,93 @@ moment on the half-line is $<2$.
 Reflection $J_1(-u)=\sqrt{\pi} \exp(u^2/4)-J_1(u)$ and scaling give the other
 values. Positive-argument local weights beyond the interpolation range may be
 weakened to zero.
-\item Write $F=f_{x,h}$, $R=g/F$ and $P=F/(R+m\omega)$. To the right of $1/3$ on
-$[u,v]$, $(\log P)''\ge-K$ with
+\item For the quadrature write $F=f_{x,h}$, $g=f_{y,s'}$, $R=g/F$
+and $P=F/(R+m\omega)$. To the right of $1/3$, on $[u,v]$, we have
+$(\log P)''\ge-K$ with
 \[
- K=6+\frac14\max\bigl(3v,3+1/(u-1/3)\bigr)^2.
+ K=7+\frac14\max\bigl(4v,4+1/(u-1/3)\bigr)^2 .
 \]
+Indeed the second logarithmic derivative of the denominator is the
+weighted mean of those of its terms plus the weighted variance of
+their logarithmic slopes. The mean is at most $2x^2$. The slope of
+$\log R$ lies between $-4$ and $3.38v$, and that of $\log\omega$
+between zero and $1/(u-1/3)$. Here $x\le1.30$, $h\le4$ and
+$s'\le h$. The variance is at most one quarter of the squared
+difference of the slopes. Together with $4x^2<7$ this proves the
+bound. On the left of $1/3$ take $K=7$.
 
-Indeed the second derivative of the logarithm of the denominator is the
-weighted mean of the corresponding second derivatives for the two terms,
-plus the weighted variance of their logarithmic slopes. The mean
-is at most $2x^2$, the slope of $\log R$ lies between $-3$ and $2.645v$ and that of
-$\log\omega$ between $0$ and $1/(u-1/3)$. Use $x\le1.15$. On the left $K=6$
-suffices. The generated grid checks $K(v-u)^2/8\le1/9000$ using an integer upper
-bound. Convexity after adding $K t^2/2$ bounds $\log P$ by its chord plus $1/9000$.
+Using an integer upper bound, \texttt{grid} checks
+$K(v-u)^2/8\le1/9000$. Convexity after adding $Kt^2/2$ bounds
+$\log P$ by its chord plus $1/9000$. Weighted AM--GM bounds the
+integral by $9000/8999$ times the upper trapezoid.
+On the gap of length $24/(3\cdot2^{25})$ just to the right of $1/3$
+we have $P\le\exp(8\cdot0.34)<16$. After $10$ use the tangent to
+the exponent in $\exp(-(2x^2-y^2)t^2+(2h-s')t)$, whose slope is
+negative there. For $m=0$, $x=y$ the integral is $J_x(s'-2h)$.
+Fix these upper bounds for $I,D$ throughout the charge calculation,
+including in $d$. The function \texttt{Test.resp} uses six times the
+response in scaled units.
 
-Weighted AM--GM thus bounds the integral by $9000/8999$ times the upper trapezoid.
-The gap of length $24/(3\cdot2^{25})$ just right of $1/3$ has
-$P\le\exp(6\cdot0.34)<8$. After $10$ use the tangent bound on
-$\exp(-(2x^2-y^2)t^2+(2h-a)t)$, whose slope in the exponent is negative there. For
-$m=0$ and $x=y$ there is a direct Gaussian formula. The resulting upper $I,D$ are
-fixed in the whole charge formula including $d$. In the code \texttt{Test.resp} uses
-six times the response in scaled units.
+\item On a cell use lower bounds $e,g$ for $\ell,G$ at the right
+endpoint and an upper bound $f$ at the left. Check
+\[
+ (pe+uf)^2\le e(He+ug).
+\]
+Together with $p^2\le H$ this suffices by convexity of
+$(p+yf)^2-yg$ on $0\le y\le u/e$. Monotonicity refers to the exact
+functions. Directed integer evaluations need only enclose their
+values at the chosen endpoints. The algorithm bisects on failure,
+requiring success on both children. A successful return covers the
+full interval through $14$. Beyond $14$ retain only the $V$ part
+locally. Ignore $G$ for marked packets and keep just the detectors
+globally for unmarked packets. The ratios in \sect{6} decrease.
+The verifier checks positivity of the normalizing denominators.
 
-To see that the variance bound above applies, the slope difference is bounded by
-$\max(2.645v,3+1/(u-1/3))$, and a two-point variance is at most one quarter the
-squared difference.
-\item On a cell use lower bounds $e,g$ on $\ell,G$ from the right endpoint and an
-upper $f$ from the left. Check $(p e+u f)^2\le(H e+u g)e$. Together with $p^2\le H$
-this suffices by convexity of $(p+y f)^2-y g$ on $0\le y\le u/e$. The algorithm
-bisects on failure, so a successful return covers the entire interval through $12$.
-Above $12$ retain only the $V$ part locally, ignoring $G$ for marked packets and
-retaining just the detectors globally otherwise. The ratios in \sect{6} decrease.
-All tests of positivity used to normalize weights are checked.
-\item In \texttt{Test} the integer $d$ field is $(6D-1)$ times the scale $S$. The
-initial $B$ is encoded by $6\cdot\mathtt{self.B}=36 S^2 B$, and $\mathtt{self.C2}=36
-S^2 c^2$. In applying \eqref{eq:5.8}, \texttt{self.offset} is rounded up in units of
-$1/(6S)$ while the new squared constants are rounded up at their respective scales.
-The factor $d$ in the numerator does not change. The local real-part version in
-\texttt{fresh} uses $36 S^2 B=18(SD)^2$ and $36 S^2 c^2=3S(SD)$, with a fixed upper
-$D$.
-
-Its subtracted term $(c')^2/B'=c^2/(B+c^2)$ is rounded up. For example the
-denominator \texttt{den} there equals the ceiling of $36 S^2 B\Delta$. These choices
-only reduce the charges. The finite checks for \eqref{eq:5.10} are explained in
-\sect{5.5}.
+\item Set $S=10^{42}$. In \texttt{Test} the field
+$\mathtt{self.d}=S(6D-1)$ encodes the reciprocal of the mathematical
+factor, so $d=S/\mathtt{self.d}$. Initially
+\[
+ 6\cdot\mathtt{self.B}=36S^2 B,\qquad
+ \mathtt{self.C2}=36S^2 c^2 .
+\]
+In \eqref{eq:5.8}, \texttt{self.offset} is rounded up in units
+of $1/(6S)$ and the new squared constants are rounded up at their
+respective scales. The factor $d$ in the numerator is unchanged.
+The local real-part version in \texttt{fresh} uses
+$36S^2 B=18(SD)^2$ and $36S^2 c^2=3S(SD)$ with a fixed upper $D$.
+Its subtracted term $(c')^2/B'=c^2/(B+c^2)$ is rounded up.
+The denominator \texttt{den} there is the ceiling of $36S^2B\Delta$.
+All these choices decrease the charges or leave them unchanged.
 \end{enumerate}
 
-For large $t$ we may omit rows in $G$ early because their contributions
-are nonnegative. With $A=400/159$ the verification covers $76$ records,
-$2{,}898$ Gaussian rows, $18{,}869$ packet ranges and $3{,}167{,}840$
-interval tests including subdivisions. The largest cost is
+Rows can be omitted early at large $t$ since their charges are
+nonnegative. The next subsection completes the error estimates for
+the higher shifts. For $A=80/33$ the main calculation in
+\texttt{check\_case} has the following counts.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Count\\
+\midrule
+Records ($1$ type $H$, $59$ type $R$, $26$ type $A$, $15$ type $T$) & $101$\\
+Gaussian rows & $4{,}211$\\
+Packet ranges & $35{,}437$\\
+Interval tests including subdivisions & $3{,}740{,}720$\\
+Rectangle tests & $20{,}349{,}160$\\
+\midrule
+Interval and rectangle tests combined & $24{,}089{,}880$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest record cost occurs for type $R$ on $[0.430,0.440]$.
+It is the sum of the allowance and coefficients of the record,
 \[
- \frac{998950032}{1000000000}=0.998950032<0.999.
+ \frac{998800031}{1000000000}=0.998800031
+ <\frac{9999}{10000}<1-\frac{c_0}{4}.
 \]
-Together with the small real case, this proves
-Proposition~\ref{prop:fixed}.
+This measures the bound on the total charge. Individual cells have
+separate comparisons in \eqref{eq:8.1}. The following checks are
+additional to the combined count above.
 
 \paragraph{Prime-power checks.} The separate \texttt{lift\_examples} routine checks
 $3{,}860$ finite cases of \sect{3.4} for the moduli $5^2$, $5^3$, $5^5$ and $7^3$.
@@ -2361,6 +2853,256 @@ the geometric series. The routine \texttt{precision\_examples} also compares the
 coefficient tests with independent value and derivative evaluations on $28{,}260$
 pairs. These examples include the degenerate case in which the final digit gives no
 cancellation. They do not prove the uniform estimates of \sect{3}.
+
+\subsection{Loss variables and complex transforms}\label{sec:8.4}
+
+\paragraph{The two loss variables.}
+The minimum and each subsequent entry in a packet of \sect{5.7}
+can have different values $\zeta_0$ and $\zeta$. We check them
+independently. At the marked endpoint $u$ is affine in $\zeta_0$
+before rounding. The charge $H$ is a constant plus a sum of
+nonnegative multiples of functions of the form
+\[
+ \bigl((W-d\zeta_0)_+^2-c^2\bigr)_+,\qquad d\ge0 ,
+\]
+where $W$ is the response after the offset and $d$ here denotes
+the loss coefficient. Lower $W$ and round the loss per step of
+$1/512$ up. This yields a convex lower function. On each of eight
+equal subdivisions of $[0,1.5]$ use the supporting line at its
+midpoint, taking the zero line where the function vanishes.
+Each subdivision has length $96$ in units of $1/512$. If the
+midpoint response $y$ is positive and $y^2>c^2$, the two endpoint
+values of the line, before division, are $y^2-c^2$ plus or minus $y$
+times the decrease in response over the subdivision.
+
+The routine \texttt{polygons} uses the lower of the adjacent lines
+at a shared vertex. Linear interpolation between the resulting
+vertices bounds $H$ from below. Interpolating the upward rounded
+values of $u$ bounds it from above. At fixed $f,\ell,G$ the left
+side minus the right side of the second inequality in \eqref{eq:8.1}
+is convex in $u$ and affine in $H$. Thus checking the vertices
+suffices. The first inequality covers $u=0$, so we may use an upper
+bound on $u$ and delete a vertex dominated by one with a larger $u$
+and smaller $H$.
+
+On a rectangle in $t,\zeta$ for a remaining entry use $f$ at the
+left $t$ endpoint, a lower $\ell$ at the right $t$ and left $\zeta$
+endpoints, and a lower $G$ at the right endpoints of both. These
+choices follow from \eqref{eq:5.13}--\eqref{eq:5.14}. The program
+first tries the detector and ordinary terms alone. It can then
+bisect in $\zeta$ on the $1/512$ grid and in $t$ as in \sect{8.3}.
+Every terminal check bounds the full cell. Together the subdivisions
+in the minimum, the remaining parameter and the loss cover all the
+packets. The tests of \eqref{eq:5.11} use the same directed rounding
+as the global first charge.
+
+\paragraph{Propagation of the complex transform.}
+Write $J=J_x$, $z=u+iv$. By evenness of the real part it suffices
+to take $v\ge0$. The routine \texttt{tr} computes $\Rea J(u+iv)$
+on $0\le v\le40$ at steps $h=0.05$. Here $x\ge1.1$,
+$-2.2x\le u\le8$ and $|u|\le8$ on the grids. Start at $v=0$ by
+\sect{8.3}. Integration by parts gives $2x^2J'(z)=zJ(z)-1$.
+For an increment $ih$, sum the Taylor terms through order $12$ using
+\[
+ \begin{aligned}
+ T_0&=J(z),&2x^2 T_1&=ih(zT_0-1),\\
+ &&2x^2 n T_n&=ihzT_{n-1}-h^2T_{n-2}\quad(n\ge2).
+ \end{aligned}
+\]
+Round each component down. Since $|z|\le41$ and
+$(41h+h^2)/(2\cdot1.1^2)<1$, rounding within a step contributes at
+most $2n$ units to term $n$ by induction, hence $156$ units in all.
+The order-$13$ remainder of the exact solution has modulus at most
+\[
+ \frac{h^{13}\exp(2.42)}{13!}\int_0^\infty t^{13}e^{-t^2/2}\dd t
+ =\frac{h^{13}\exp(2.42)\,2^6\,6!}{13!}<10^{-20},
+\]
+by completing a square and using $u\ge-2.2x$.
+
+A starting error propagates in the full series by the multiplier
+$\exp(((z+ih)^2-z^2)/(4x^2))$, of modulus at most one. As a function
+of the complex increment on the circle of radius $1/2$ the multiplier
+has modulus at most $\exp(9)$. Cauchy's coefficient bound gives
+a tail at most $\exp(9)(2h)^{13}/(1-2h)<10^{-8}$. Thus the truncated
+multiplier has modulus at most $1+10^{-8}$. The initial real
+enclosure has width below $10^{-8}$. After at most $800$ steps the
+error is bounded by
+\[
+ \frac{10^{-8}+800(10^{-20}+156/S)}{1-800\cdot10^{-8}}<10^{-7}.
+\]
+
+\paragraph{Interpolation.}
+A pure second derivative in either coordinate is bounded by
+\[
+ M_x(u)=\frac{(2x^2+u^2)J_x(u)-u}{4x^4}.
+\]
+This is the second moment from the differential equation, decreasing
+in $u$. Another bound is $6/(v+\min(u,0))^3$ when the denominator is
+positive. Rotate the integral for the derivative by $-\pi/4$. The
+Gaussian has modulus one on that ray and integrating the quadratic
+factor against the remaining exponential gives $4\sqrt2<6$ in the
+numerator. The connecting arc tends to zero by Gaussian decay away
+from the ray and exponential decay near it. These are the bounds
+used by \texttt{arm} and \texttt{err}. Linear interpolation at
+$t\in[a,b]$ costs at most $\sup|f''|\,(t-a)(b-t)/2$ by comparison
+with parabolas. In two variables the errors add because linear
+interpolation has nonnegative coefficients.
+
+For the rows of \sect{5.5}, \texttt{uniform} takes the smallest
+of the four vertex lower bounds, subtracts the interpolation error
+on each square of side $0.05$, and uses the largest frequency and
+smallest $B(l)$ on the square. For the last two rows the earlier
+range is only $[0,0.05]$. The early real estimates use opposite
+endpoints. Beyond $40$ rotate $J_x(-s+iv)-J_x(iv)$ with $s=h-l$.
+The inequality $|\exp(st)-1|\le s|t|\exp(s\Rea t)$ on the ray gives
+the bound $2s/(v-s)^2$. Its product with the square root in
+\eqref{eq:5.10} decreases with $v$, so it suffices to test at $40$
+with the upper $s$.
+
+\paragraph{The global and local comparisons.}
+For \eqref{eq:5.15} the routine \texttt{balance} bounds the
+expression inside the positive part of $E_x$ at
+$u=0.05,0.10,\ldots,0.90$ over each frequency cell. Use
+$\Rea J_x(iv)/J_x(0)$ for the Gaussian factor. The sum of the two
+second derivative bounds with their coefficients controls interpolation
+in $v$. Divide positive upper bounds by $u$ at the nodes. In the
+$u$ direction the negative part of the second derivative is at most
+the bound for $J$ alone, since the first term has nonnegative second
+derivative. Between positive nodes use the larger divided bound plus
+the interpolation error divided by the smaller $u$. On the first cell
+the undivided expression at zero is nonpositive and the cost after
+division is at most $0.05$ times the second derivative bound divided
+by two. Maxima give the array \texttt{K0}. For the second inequality
+of \eqref{eq:5.15} use convexity of $p+v^2/p$ in $p$ and its
+monotonicity in $v\ge0$.
+
+For \eqref{eq:5.16} subdivide $l$ at steps $0.05$ keeping $X_0$
+fixed on each piece. Bound $B(v)$ above using the four vertices in
+$l,v$ for the first Gaussian, the two vertices in $v$ for the
+subtracted one, the interpolation allowances and the lower or upper
+$D_0$ according to sign. Call this upper bound $A_0$. For
+$u=0,0.05,\ldots,0.90$ bound
+\[
+ 2\Rea J_{X_0}(u+iv)-(J_{X_0}(u)-\kappa)A_0
+\]
+from below at both ends of the frequency cell. Apart from rounding,
+the interpolation cost is at most
+\[
+ \frac{0.05^2}{8}\bigl(4\,\mathtt{err}(X_0,0,v_{\min})
+                    +|A_0| M_{X_0}(0)\bigr),
+\]
+where $\mathtt{err}$ denotes the better of the two moment bounds
+above at the lower frequency $v_{\min}$, in real units.
+The factor $2\Rea J$ contributes in both coordinates and the real
+$J_{X_0}(u)$ only in $u$. The absolute value covers either sign of
+$A_0$. For $I_0$ expand the geometric series
+\[
+ I_0=\sum_{n\ge0}0.6^n J_{X_0}\bigl(n(8+l)-l\bigr).
+\]
+For $n\ge25$ use $J\le1$ and sum the geometric tail. For large
+positive arguments use $J_{X_0}(t)\le1/t$. The verifier checks
+$0.958 I_0D_0\le J_{X_0}(-l)^2$ at every required thousandth.
+
+\paragraph{Frequencies beyond 40.}
+For $v\ge40$ and real $u$ in the stated ranges, rotation gives
+\[
+ \left|J_x(u+iv)-J_x(iv)-\left(\frac1{u+iv}-\frac1{iv}\right)\right|
+ \le\frac{24|u|x^2}{(v+\min(u,0))^4}.
+\]
+Indeed, removing the Gaussian in the rotated difference costs
+$|\exp(-x^2t^2)-1|\le x^2|t|^2$ on that ray. The other difference
+costs at most $|u||t|\exp(\max(0,-u)\Rea t)$. The cubic moment
+gives the factor $24$.
+
+For \eqref{eq:5.15} the check $J_x(-0.9)<2J_x(0)$ makes the
+residual Gaussian term nonpositive. Hence
+\[
+ E_x(u,v)/u\le v^{-2}+24x^2/(v-0.9)^4\le 1.04/v^2 .
+\]
+The remaining row comparison follows at $v=40$ after division by
+$v^2$. For \eqref{eq:5.16} drop the nonnegative first real transform.
+On $l\in[p,q]$ the rotation estimate gives
+\[
+ \begin{aligned}
+ -v^2D_0 B(v)\ \ge\
+ &\frac{p}{1+(q/40)^2}+\frac{4.8}{1+(8/40)^2}\\
+ &-24X_0^2\left(\frac{q\cdot40^2}{(40-q)^4}
+                          +\frac{4.8}{40^2}\right)
+ -40^2 J_{X_0}(0)\exp(-400/X_0^2).
+ \end{aligned}
+\]
+The rational terms before estimation are $l/(1+(l/v)^2)$ and
+$4.8/(1+(8/v)^2)$. In the first term use the lower endpoint in
+the numerator and the upper endpoint in the denominator. The
+deducted upper bounds decrease on this tail. We enlarge the
+Gaussian coefficient $0.4$ to one. The final test in \texttt{balance}
+multiplies the lower bound by $J_{X_0}(0.9)-\kappa$ and compares
+with $1.04R_0(l)D_0/0.30$. This proves the tail estimates and
+completes the proof of Proposition~\ref{prop:fixed}.\hfill$\square$
+
+\subsection{Comparison at the parameter 3.715}\label{sec:8.5}
+
+The first $R$ record of~\cite{WP110}, for
+$0.015\le\alpha\le0.020$, had no Gaussian rows. The packet at
+$t=3.715$ was unmarked, so the required inequality was
+$\exp(-2At)\le\ell_{\mathrm{old}}(t)G_{\mathrm{old}}(t)$ with
+\[
+ \begin{aligned}
+ \ell_{\mathrm{old}}(t)&=0.91L_{2.45,3}(t)
+    +0.09\bigl[0.45V(t)+0.55L_{1.8,3}(t)/9\bigr],\\
+ G_{\mathrm{old}}(t)&=0.027233727\, Z_{\mathrm{old}}(t).
+ \end{aligned}
+\]
+Here $Z_{\mathrm{old}}$ uses $(x,y,z)=(0.030,0.085,0.055)$ and
+$\delta=0$ in \sect{6}. The routine \texttt{obstruction} bounds
+the ratio of the left side to the right side at that point.
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule
+$A$ & Strict lower bound & Strict upper bound\\
+\midrule
+$400/159$ & $0.983781$ & $0.983782$\\
+$80/33$   & $1.941286$ & $1.941287$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $80/33$ this single point rules out the earlier coefficients.
+The strict inequality persists in a neighborhood by continuity.
+Subdividing the parameter interval cannot repair it. This is a
+restriction on those weights alone.
+
+The present record places the minimum in $[l,r]=[3.715,3.727]$ and
+marks it. The allowance $0.980221678$ belongs only to the packet
+of the real leader. On the packet under consideration we have
+$w=0$, $z=0.015800679$ and three Gaussian rows. Each uses $s'=2.1$
+and removes the real leader by \eqref{eq:5.8}.
+\begin{center}
+\begin{tabular}{@{}cccrr@{}}
+\toprule
+$h$ & $x$ & $y$ & $m$ & Coefficient\\
+\midrule
+$3.888$ & $1.30$ & $0.80$ & $32$ & $0.000247843$\\
+$3.900$ & $1.25$ & $0.80$ & $64$ & $0.000806028$\\
+$3.900$ & $1.30$ & $0.80$ & $64$ & $0.001723774$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With $G$ the resulting total charge, set $p=f(l)$,
+$H=G(r,\zeta_0)$, $u=1-\ell(r,\zeta_0)$, $e=\ell(l,\zeta)$
+and $g=G(l,\zeta)$. At $t=l$ the two ratios in \eqref{eq:8.1}
+satisfy
+\[
+ \max\left\{\frac{p^2}{H},\frac{(pe+up)^2}{e(He+ug)}\right\}
+ \le 0.944300\qquad(0\le\zeta_0,\zeta\le1.5).
+\]
+For this separate comparison divide each loss range into $64$ equal
+intervals. Use upper $u$ and lower $e$ at left endpoints, lower $H$
+and $g$ at right endpoints. For a proposed upper bound $R$ the
+difference $(p+yp)^2-R(H+yg)$ is convex in $y=u/e$, so it suffices
+to test zero and the resulting upper endpoint. These $4{,}096$
+rectangles are separate from the calculation in \sect{8.3}, which
+covers the entire bin and every remaining parameter, including
+the infinite tail.
 
 \section{Zero-density estimates}\label{sec:9}
 
@@ -2617,7 +3359,10 @@ can depend on the sample.
 
 \paragraph{The fourth moment.} The corresponding fourth moment of $L(1/2+it,\chi)$
 is $\ll P^{1+O(\eps)}$. Group by primitive conductor $r$ dividing $d$, paying
-$P^{o(1)}$ for missing Euler factors and divisor counts. The smooth approximate
+$P^{o(1)}$ for missing Euler factors and divisor counts. In the sampling
+estimate at modulus $r$ take $T_r=P/r-2\ge T$. Thus $r(T_r+2)=P$ and
+the polynomial lengths and logarithmic factors still refer to the
+original $P$, including when $r$ is small. The smooth approximate
 functional equation gives two polynomials through $P^{1/2+\eps}$, with negligible
 tail, unit root factors and weights of variation and supremum $O(P^{\eps})$ on
 dyadic intervals. These bounds follow by shifting the weight integral with kernel
@@ -2673,7 +3418,7 @@ shift from $2$ to $1/2$ gives a principal residue only for equal characters, of 
 $\ll N(1+|t_i-t_j|)^{-2}$, by two integrations by parts. Its row costs $O(N)$ by
 spacing. The remaining integral is at most a constant times
 \[
- N^{1/2}\int (1+|v|)^{-10}
+ N^{1/2}\int_{-\infty}^{\infty} (1+|v|)^{-10}
  \bigl|L(1/2+i(t_i-t_j+v),\chi_i\overline{\chi_j})\bigr|\dd v.
 \]
 
@@ -2955,12 +3700,15 @@ X^{0.0003}/(dN)$, and the initial errors at primes dividing $d$ are negligible a
 well.
 
 Discard the zeros $u>\bs\log X$, extending each character's $v$-integral to the full
-line and using the Plancherel row bound from \sect{10.1}. For $\beta\ge1/2$ unit
-$u$-layers have $\ll_{\eps} X^{0.7758\eps} \exp(1.997685(u+1))$ entries by
-\eqref{eq:9.2}, using $\sigma=\max(1/2,1-(u+1)/\log X)$ for the layer $[u,u+1)$.
-Against $\exp(-2u)$ this costs $\ll X^{1-0.0015\bs+o(1)}$ by taking
-$\eps=0.0005\bs$. For $\beta<1/2$ use $O(d T_d \log X)$ entries with the factor
-$X^{-1}$.
+line and using the Plancherel row bound from \sect{10.1}. Here
+$P=d(T_d+2)\le3X^{0.7758}$. For $\beta\ge1/2$ a unit layer $[u,u+1)$
+has $\ll_{\eps} X^{0.7758\eps}\exp(1.997685(u+1))$ entries by
+\eqref{eq:9.2} with $\sigma=\max(1/2,1-(u+1)/\log X)$.
+The density error $\eps$ is independent of the slack in
+Lemma~\ref{lem:interval}. Take $\eps=0.0005\bs$. Since
+$2-1.997685-0.7758\cdot0.0005>0.0015$, summing against
+$\exp(-2u)$ costs $\ll X^{1-0.0015\bs+o(1)}$.
+For $\beta<1/2$ use $O(d T_d \log X)$ entries with the factor $X^{-1}$.
 
 The discarded part has been bounded over every numerator, so restricting to $E$ can
 only lower that bound. At a numerator reduced to $a'/q$, $q$ dividing $d$, summing
@@ -3136,8 +3884,10 @@ $o(1)$, so \eqref{eq:10.2} holds for instance with $c=\nu/2$.
 
 \subsection{Arithmetic coefficients}\label{sec:11.1}
 
-For primitive $\chi,\psi$ of conductors $r,s'$ put $q_0=[r,s']$. For even $n$ define
-the singular series $S(\chi,\psi,n)$ here by summing
+For primitive $\chi,\psi$ of conductors $r,s'$ put $q_0=[r,s']$.
+The estimates involving $X^{o(1)}$ below are uniform for conductors
+bounded by any fixed power of $X$. For even $n$ define the singular
+series $\frS(\chi,\psi,n)$ by summing
 \[
  \sideset{}{^*}\sum_{a\bmod q}C_\chi(a,q)C_\psi(a,q)e(-na/q)
 \]
@@ -3147,7 +3897,7 @@ over $q$ multiples of $q_0$. Write $\frS(n)$ for the two-principal version. It i
  \left(1-\frac1{(p-1)^2}\right)\gg 1.
 \]
 
-Let $K(\chi,\psi,n)=S(\chi,\psi,n)/\frS(n)$. It is the average of
+Let $K(\chi,\psi,n)=\frS(\chi,\psi,n)/\frS(n)$. It is the average of
 $\overline{\chi(a)\psi(n-a)}$ over $a \bmod q_0$ with both arguments units. First
 restrict to $q$ dividing a common multiple $M$ of $q_0$. Additive inversion gives
 $M/\varphi(M)^2$ times the sum of these products on units modulo $M$. Each reduced
@@ -3257,9 +4007,11 @@ and $B^2\le X^{0.0001}$ by the choice of $\bs$ for large $X$. For the smaller
 parameter in $[l,l+1)$, $l\le m$, the third row of \sect{9.1} gives
 $O(\exp(0.86(l+1)))$ first choices.
 
-At a fixed first choice, nonzero coefficients require $\cond(\chi_i\chi_j)\le B$ by
-\eqref{eq:11.1}. Quotients of partners have conductor $\le B^2$ by canceling
-$\chi_i$. Thus the fourth row gives $O(\exp(0.31(m+1)))$ second choices. A pole can
+For each fixed $i$ only partners $j$ with $K(\chi_i,\chi_j,n)\ne0$
+matter. These satisfy $\cond(\chi_i\chi_j)\le B$ by \eqref{eq:11.1}.
+Every pair of such partners has quotient conductor $\le B^2$ by
+canceling $\chi_i$. Thus the fourth row gives $O(\exp(0.31(m+1)))$
+second choices. A pole can
 be added at unit cost and counts are capped at $\bs\log X$. The total for fixed $m$
 is
 \[
@@ -3412,7 +4164,7 @@ $X^{-\eps}$ for every fixed $\eps>0$.
 \section{Ordinary blocks and completion of the proof}\label{sec:13}
 
 If the close-zero case of \sect{12} does not apply, there is no real zero of a
-primitive nonprincipal real character of conductor $\le X^{0.53}$ with $u<\tau_0$,
+primitive nonprincipal real character of conductor $\le X^{0.55}$ with $u<\tau_0$,
 taking $\tau_0<c_1$. Fix $0<c_0\le\min(0.0001,\tau_0/5)$. By \sect{11.3} truncate to
 $u_i,u_j\le H$, $|\gamma_i|,|\gamma_j|\le T$ and $D_{ij}\le C$, with $H,T,C$ fixed
 and $C$ integral, at cost $<c_0/16$. Terms with one pole and one zero require
@@ -3433,15 +4185,24 @@ gives $O_C(X^{1-s})$ points. For all other $d$ set
 Induce to $q$ every character on the list whose conductor divides $d$. Distinct
 primitive sources remain distinct. Even the extra characters modulo
 $q$ satisfy the real-zero cutoff in \sect{4}, since $L=(3/4)\log q\ge(\log X)/5$ and
-$q\le X^{0.53}$. Join characters whose quotient conductor is $\le C$ and take
+$q\le X^{0.55}$. Join characters whose quotient conductor is $\le C$ and take
 connected components. Along a path the quotient conductor divides $C!$ because each
 edge quotient is induced from it. Every nonzero retained pair belongs to one such
 packet after conjugating the second occurrence by \eqref{eq:11.1}, and the list is
 closed under conjugation.
 
-Since $u\ge A\lambda$, the bounded-parameter estimate in \sect{11.2} and
-\eqref{eq:4.1} give an absolute total $\le1-c_0/4+o(1)$ for all retained zero pairs.
-The pole pair equals one. Thus $F(n)\ge c_0/8$ for large $X$ on the complement.
+The parameters on this list are bounded since
+$A\lambda=(1-\beta)(3A/4)\log q\le u\le H$. By \sect{11.2},
+$|K|\le1$ and conjugation, the total absolute contribution of
+the retained zero pairs is at most
+\[
+ (1+o(1))\sum_{\mathcal P}
+ \left(\sum_{j\in\mathcal P}\exp(-A\lambda_j)\right)^2
+ \le 1-c_0/4+o(1)
+\]
+by \eqref{eq:4.1} with $B_0=C!$. The pole pair contributes one.
+Allowing for the truncation error, $F(n)\ge c_0/8$ for large $X$
+outside the discarded progressions.
 
 \paragraph{Completion of the proof of Theorem~\ref{thm:main}.} In either case the
 total number of targets removed is $O(X^{1-s})$. If at least $X^{0.45}$ exceptional
@@ -3449,37 +4210,12 @@ even numbers remain in the block, their uniform probability satisfies
 \eqref{eq:11.3}. Its left side is $\gg_{\eps} X^{1-\eps}$ for every fixed $\eps>0$
 by the uniform lower bounds on $F$, $\frS(n)\gg1$ and $J(n)\gg X$. Taking $\eps<c$
 contradicts \eqref{eq:11.3} for large $X$. Thus fewer than $X^{0.45}$ exceptions
-remain, in addition to the $O(X^{0.47})$ discarded targets.
+remain. Since $s=11/20$, the discarded progressions also contain
+only $O(X^{9/20})$ integers. This proves the bound on each block.
 
-Summing over blocks $[X/2^{j+1},X/2^j]$ down to a bounded scale uses a convergent
-geometric series with ratio $2^{-0.47}$. Enlarging the constant covers the bounded
-scales.\hfill$\square$
-
-\begin{corollary}\label{cor:location}
-There are absolute integers $C,M$ such that for every sufficiently large
-$X$, all but $O(X^{0.45})$ of the exceptional integers in $[X,2X]$
-lie in the union of at most $M$ progressions of the form
-\[
- d\mid C!\,n,\qquad X^{0.53}<d\le X^{0.55}.
-\]
-The moduli may depend on $X$.
-\end{corollary}
-
-\begin{proof}
-In the close-zero case the union may be empty. In the ordinary case there
-are only boundedly many discarded progressions. Those with $d>X^{0.55}$
-have at most $O_C(X^{0.45})$ points altogether, by the same estimate for
-their steps. The rest are exactly of the indicated form.
-\end{proof}
-
-\subsection{What a bound with exponent 0.45 would require}
-\label{sec:limits}
-
-If \eqref{eq:4.1} held with $A=80/33$, we could use $s=0.55$ and
-raise the ordinary conductor cutoffs to $X^{0.55}$. The close-zero
-argument already reaches $X^{0.552}$. Since $(3/4)As=1$ would still
-hold, we would have $u\ge A\lambda$, and the discarded progressions
-would cost $O(X^{0.45})$ in total.
+Sum over $[X/2^{j+1},X/2^j]$ down to a fixed scale. The resulting
+geometric series has ratio $2^{-9/20}$. Enlarging the constant to
+cover bounded $X$ gives $E(X)\ll X^{9/20}$.\hfill$\square$
 
 \paragraph{Room in the density and Fourier estimates.}
 Write $a$ for the minimum grouping exponent in \sect{10},
@@ -3491,33 +4227,10 @@ For $k=2.575$ this threshold is $46/103$. The choices
 $a=0.2248$, $b=0.7758$ give $2a=0.4496$ and $kb=1.997685$.
 These inequalities leave room for $e=0.45$.
 
-\paragraph{A failed inequality for the present weights.}
-Consider the first type $R$ record, with
-$0.015\le\alpha\le0.020$. It has no Gaussian rows. In an unmarked
-packet, \eqref{eq:8.1} requires $\exp(-2At)\le\ell(t)G(t)$, where
-\[
-\begin{aligned}
- \ell(t)&=0.91L_{2.45,3}(t)
- +0.09\bigl[0.45V(t)+0.55L_{1.8,3}(t)/9\bigr],\\
- G(t)&=0.027233727\,Z(t).
-\end{aligned}
-\]
-At $t=3.715$, the routine \texttt{obstruction} encloses the ratio
-$\exp(-2At)/(\ell(t)G(t))$ between the following strict bounds.
-\begin{center}
-\begin{tabular}{@{}crr@{}}
-\toprule
-$A$ & Lower bound & Upper bound\\
-\midrule
-$400/159$ & $0.983781$ & $0.983782$\\
-$80/33$   & $1.941286$ & $1.941287$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The failure at the smaller value of $A$ occurs at a single specified
-point and persists under subdivision of its interval. This calculation
-concerns only the chosen weights. It implies neither the existence of
-zeros at these parameters nor a lower bound on $E(X)$.
+A further decrease in the final exponent by this argument would
+require both a smaller value of $A$ in \eqref{eq:4.1} and an
+appropriate decrease in $e$. The strict inequality in the finite
+certificate alone does not give either improvement.
 
 \paragraph{Why prime cubes matter.}
 Let $p$ be an odd prime, $d=p^3$ and $X=p^{25/4}$.
@@ -3541,19 +4254,19 @@ The explicit powers in \sect{3.6} and the strict finite inequalities
 do not yield a computable threshold for Theorem~\ref{thm:main}.
 
 \section*{Reproducibility}
-The accompanying \texttt{verify.py} contains all certificate records.
-Run \texttt{python3 verify.py} in the release directory with Python 3.9
-or later and assertions enabled. The program uses only the standard
-library. Section~\ref{sec:8.3} explains how its integer enclosures
-cover the continuous ranges. The program verifies the finite
-inequalities and exponent comparisons. The uniform character-sum,
-density and Fourier estimates depend on the mathematical arguments
-above.
+The standalone program \texttt{verify.py} contains all the coefficients.
+From its directory run \texttt{python3 -I -B verify.py} with Python 3.9
+or later and assertions enabled. It uses the standard library and four
+worker processes. Sections~\ref{sec:8.3}--\ref{sec:8.5} document the
+enclosures, the test counts and a comparison with the earlier weights.
+The computation verifies finite inequalities and exponent comparisons.
+The estimates uniform in the conductor, the zero-density arguments
+and the Fourier approximation depend on the proofs above.
 
 \section*{AI Disclosure}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 \bibitem{Bombieri}
 E.~Bombieri, Counting points on curves over finite fields,
@@ -3565,12 +4278,6 @@ Lecture Notes in Math. \textbf{383}, Springer, 1974, 234--241.
 H.~Davenport, On character sums in finite fields,
 \emph{Acta Math.} \textbf{71} (1939), 99--121.
 \doi{10.1007/BF02547751}.
-
-\bibitem{GP26}
-B.~Green and S.~Peluse,
-On the exceptional set in Goldbach's problem,
-preprint (2026).
-\href{https://arxiv.org/abs/2612.18845v2}{arXiv:2612.18845v2}.
 
 \bibitem{Li}
 Huixi Li, Short character sums for arbitrary moduli, preprint,
@@ -3588,6 +4295,17 @@ applications II. The exceptional set in Goldbach's problem,
 preprint (2018).
 \href{https://arxiv.org/abs/1804.09084v2}{arXiv:1804.09084v2}.
 
+\bibitem{P23}
+J.~Pintz, A new explicit formula in the additive theory of primes with
+applications I. The explicit formula for the Goldbach problem and the
+Generalized Twin Prime Problem, \emph{Acta Arith.} \textbf{210}
+(2023), 53--94. \doi{10.4064/aa220728-31-3}.
+
+\bibitem{PA}
+J.~Pintz and I.~Alth\"ofer, The Goldbach exceptional set: an exponent
+of $7/12$ and conditional refinements, preprint (2026).
+\href{https://arxiv.org/abs/2610.15559}{arXiv:2610.15559}.
+
 \bibitem{Stepanov}
 S.~A.~Stepanov, On the number of points of a hyperelliptic curve over
 a finite prime field, \emph{Math. USSR-Izv.} \textbf{3} (1969),
@@ -3598,10 +4316,20 @@ A.~Weil, On some exponential sums,
 \emph{Proc. Natl. Acad. Sci. USA} \textbf{34} (1948), 204--207.
 \doi{10.1073/pnas.34.5.204}.
 
-\bibitem{WP}
+\bibitem{WP100}
 Peiwei Wu and Qian Peng, \emph{The binary Goldbach exceptional set
 below the square-root barrier}, v1.0.0, Zenodo, January 1, 2027.
 \doi{10.5281/zenodo.25860119}.
+
+\bibitem{WP110}
+Peiwei Wu and Qian Peng, \emph{Unconditional Goldbach Exceptional
+Set Below Square Root}, v1.1.0, January 1, 2027.
+Zenodo concept \doi{10.5281/zenodo.25860118}.
+
+\bibitem{Zhao}
+G.~Zhao, The exceptional set of Goldbach problem and Linnik's constant,
+preprint (2025), revised January 2026.
+\href{https://arxiv.org/abs/2511.05631v2}{arXiv:2511.05631v2}.
 
 \end{thebibliography}
 \end{document}
