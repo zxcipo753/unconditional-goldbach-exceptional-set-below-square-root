@@ -1,37 +1,22 @@
 cff-version: "1.2.0"
-message: "Please cite Peiwei Wu and Qian Peng, Unconditional Goldbach Exceptional Set Below Square Root, version 1.2.0 (2027), when using this manuscript or verifier."
+message: "Please cite this work using the concept DOI below. Include the version number when referring to the finite certificate."
 type: software
-title: "Unconditional Goldbach Exceptional Set Below Square Root"
-version: "1.2.0"
-date-released: "2027-01-01"
+title: "An unconditional Goldbach exceptional set bound of exponent 0.42"
 authors:
-  - family-names: "Wu"
-    given-names: "Peiwei"
+  - given-names: "Peiwei"
+    family-names: "Wu"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-  - family-names: "Peng"
-    given-names: "Qian"
-    email: "qianpeng@student.unimelb.edu.au"
+  - given-names: "Qian"
+    family-names: "Peng"
     orcid: "https://orcid.org/0009-0009-2486-2485"
-contact:
-  - family-names: "Peng"
-    given-names: "Qian"
     email: "qianpeng@student.unimelb.edu.au"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25860118"
-    description: "Zenodo concept DOI for all versions"
+contact:
+  - given-names: "Qian"
+    family-names: "Peng"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: "qianpeng@student.unimelb.edu.au"
+version: "1.3.0"
+date-released: "2027-01-01"
+doi: "10.5281/zenodo.25860118"
 repository-code: "https://github.com/zxcipo753/unconditional-goldbach-exceptional-set-below-square-root"
-license: "MIT"
-abstract: >-
-  The manuscript gives the unconditional estimate E(X) = O(X^(9/20))
-  for the number of positive even integers up to X that are not sums
-  of two primes. The implied constant is ineffective. The standalone
-  Python verifier uses integer and rational arithmetic to check the
-  finite inequalities, including 24,089,880 interval and rectangle tests.
-keywords:
-  - "binary Goldbach problem"
-  - "exceptional sets"
-  - "Dirichlet L-functions"
-  - "zero-density estimates"
-  - "character sums"
-  - "interval arithmetic"
+license: MIT
