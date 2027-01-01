@@ -1,0 +1,2476 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\textwidth}{430pt}
+\setlength{\oddsidemargin}{19.9pt}
+\setlength{\evensidemargin}{19.9pt}
+\setlength{\textheight}{633pt}
+\setlength{\topmargin}{-24pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\DeclareMathOperator{\cond}{cond}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\frS}{\mathfrak{S}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\mob}{\mu_{\mathrm M}}
+\newcommand{\sect}[1]{\S\ref{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexagon}[1]{\href{https://hexagonmath.org/#1}{Hexagon:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\hypersetup{
+  pdftitle={The binary Goldbach exceptional set below the square-root barrier},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={An unconditional upper bound for the binary Goldbach exceptional set}
+}
+
+\title{The binary Goldbach exceptional set\\below the square-root barrier}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $E(X)$ count the positive even integers up to $X$ that are not sums of
+two primes. We prove the unconditional estimate
+$E(X)\ll X^{79/159}=X^{1/2-1/318}$. We approximate a prime exponential
+sum on the large spectrum of an arbitrary probability measure on the
+exceptions. The surviving pairs of zeros can be treated at one modulus
+depending on the target integer. A centered sieve inequality and Gaussian
+tests bound a sum of squares at that modulus strictly below the pole
+contribution. We handle a possible exceptional real zero separately.
+A finite certificate with integer arithmetic accompanies the proof.
+The implied constant is ineffective.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $\mathbb P$ denote the primes. We allow the two primes in a
+representation to coincide and define
+\[
+ E(X)=\#\{n\in 2\Z:0<n\le X,\ n\notin\mathbb P+\mathbb P\}.
+\]
+Counting from $4$ instead changes $E(X)$ by at most one.
+
+\begin{theorem}\label{thm:goldbach}
+For $X\ge 2$ one has
+\[
+ E(X)\ll X^{79/159},\qquad
+ \frac{79}{159}=\frac12-\frac1{318}.
+\]
+\end{theorem}
+
+\paragraph{Prior work and scope.}
+Montgomery and Vaughan \cite{MV} obtained $E(X)\ll X^{1-\delta}$ for an
+absolute $\delta>0$. Hongze Li \cite{Li99,Li00} obtained the exponents
+$0.921$ and $0.914$, and Lu \cite{Lu} obtained $0.879$. Pintz's 2018
+application \cite{P18} gives $0.72$. The underlying explicit formula,
+published in 2023 \cite{P23}, keeps the contributions of zeros close to
+one. Zhao \cite{Zhao} subsequently reported the exponent $7/10$.
+
+The hypotheses behind recent estimates matter for comparison. Under a
+fixed half-plane $\Rea s>\theta_0$, $\theta_0<1$, free of zeros of all
+Dirichlet $L$-functions, Pintz and
+Alth\"ofer \cite[Theorem 1]{PA} obtain $7/12+\eps$ with a further
+exponential-sum input. Huixi Li and Liu \cite{LL} obtain
+$X^{1/2}(\log X)^{100}$ under a common bound $\beta\le\Theta<11/12$
+on the real parts of nontrivial zeros. Under the generalized Riemann
+hypothesis for Dirichlet $L$-functions (GRH), Aquila \cite{Aquila}
+obtains $E(X)\ll_\theta X^{1/2}\exp(-(\log X)^\theta)$ for
+$0<\theta<1/4$, and Zhou et al.\ \cite{Zhou} give the exponent
+$3/8+\eps$. Other preprints invoke the Dirichlet zero-line statement as
+a theorem. Examples include Droll \cite{Droll}, with $29/225+\eps$,
+and Wro\'nski \cite[\S5.1]{Wronski}, with $14/125$.
+
+To our knowledge, Theorem~\ref{thm:goldbach} gives the first unconditional
+power saving below $X^{1/2}$ for $E(X)$ using only classical published
+analytic results as external inputs. We use neither GRH nor any theorem
+from an unrefereed 2025--2026 manuscript. Several of the preceding
+exponents are smaller. Our distinction concerns the hypotheses and the
+external inputs. Huixi Li \cite[Theorem 1.1]{Huixi}
+established the arbitrary-modulus fourth-root Burgess estimate in
+December 2026. We give the qualitative form needed here as an auxiliary
+lemma with a self-contained argument in \sect{sec:short}.
+
+\paragraph{Where the exponent enters.}
+On a block $[X,2X]$ put
+\[
+ s=\frac{80}{159},\qquad A=\frac{53}{20},\qquad \frac34 As=1.
+\]
+We obtain a prime correlation formula against any probability on exceptional
+targets with squared $\ell^2$ norm at most $X^{-.49}$. After truncation,
+all conductors in significant pairs belong to a bounded list and divide
+$C!\,n$ for a fixed integer $C$. Their least common multiple $d$ either
+places $n$ on one of boundedly many progressions of length $O(X^{1-s})$
+or divides a modulus $q$ in $[X^s/2,X^s]$. Put
+\[
+ Q=q^{3/4},\quad L=\log Q,\quad
+ \lambda=(1-\beta)L,\quad \mu=\gamma L.
+\]
+Then $X^{\beta-1}\le e^{-A\lambda}$. Grouping characters whose quotients
+have bounded conductor gives a sum of squares of sums of these weights.
+The key is to make that sum strictly less than one, uniformly away from
+a real zero approaching one on the $\log X$ scale.
+
+Sections~\ref{sec:prime}--\ref{sec:finite} establish this strict inequality.
+An additional occurrence after a leading conjugate pair and a second occurrence
+on a leading real character require separate tests. Section~\ref{sec:density}
+gives the counts needed at growing heights, and
+Sections~\ref{sec:spec}--\ref{sec:model} prove and truncate the correlation
+formula. Section~\ref{sec:siegel} deals with a possible very close real
+zero. Section~\ref{sec:end} completes the proof. Section~\ref{sec:limits}
+explains the limits of absolute counting and the exponent obtained with
+the classical Burgess parameter three.
+
+\paragraph{Conventions.}
+We write $e(t)=\exp(2\pi i t)$, $t_+=\max(t,0)$, $\varphi$ for Euler's
+function, $\mob$ for the M\"obius function, $(a,b)$ for the greatest
+common divisor and $[a,b]$ for the least common multiple. Characters vanish
+on nonunits. Products and quotients are formed at the least common multiple
+of the moduli and their conductors are taken after descent to primitive
+characters. A zero $\rho=\beta+i\gamma$ is a nontrivial zero of the primitive
+inducing function. An \emph{occurrence} includes its character label and
+one copy in its multiplicity. All terminating decimals are exact.
+Constants can depend on fixed test parameters. A power saving denotes a
+positive fixed power, which may change at each use.
+
+\section{Classical inputs}\label{sec:inputs}
+
+We use the functional equation and completed logarithmic derivative,
+Stirling's formula, Mellin inversion, the classical zero-free region for
+$\zeta$, unit-interval zero counts, the prime number theorem in fixed
+progressions, Mertens' estimate and Siegel's theorem. We specify here the
+other estimates whose ranges or constants will matter.
+
+\paragraph{Character sums.}
+For primitive nonprincipal $\chi$ of any conductor $r$, Burgess
+\cite{Burgess} gives
+\[
+ \left|\sum_{M<n\le M+N}\chi(n)\right|
+ \ll_\eps N^{2/3}r^{1/9+\eps}.
+\]
+See also \cite[Lemma 2.1]{HB}. We use this quantitative estimate at
+growing heights. Full periods can be removed on long intervals.
+We use the Weil bounds over $\Fp$ in two forms \cite[Ch.~11]{IK}.
+A complete multiplicative character sum of order greater than one on a
+rational product of boundedly many linear factors with a simple zero or
+pole is $O(\sqrt p)$. A complete nontrivial additive character sum on a
+rational function with constant polynomial part and a bounded positive
+number of distinct simple poles of nonzero residues is also $O(\sqrt p)$.
+Poles are omitted. A simple pole excludes an Artin--Schreier difference
+up to a constant. We also use the approximate functional equation
+\cite[Theorem 5.3]{IK}.
+
+\paragraph{Sieve and density.}
+The mean square used in \sect{sec:sieve} is Graham's estimate
+\cite[p.~84]{Graham}. Both ranges appear in \cite[Lemma 4, p.~49]{Jutila}.
+See also \cite[(11.13)]{HB}.
+Let $N(\sigma,T,\chi)$ count occurrences with $\beta\ge\sigma$ and
+$|\gamma|\le T$. For $4/5\le\sigma\le1$ and $T\ge2$ Jutila
+\cite[Theorem 1, (1.7)--(1.8)]{Jutila} gives
+\begin{align*}
+ \sum_{\chi\bmod d}N(\sigma,T,\chi)
+   &\ll_\eps (dT)^{(2+\eps)(1-\sigma)},\\
+ \sum_{r\le R}\ \sideset{}{^{*}}\sum_{\chi\bmod r}N(\sigma,T,\chi)
+   &\ll_\eps (R^2T)^{(2+\eps)(1-\sigma)}.
+\end{align*}
+Here the star denotes primitive characters. The single power of $d$ in
+the first inequality will be essential.
+
+\paragraph{First zeros.}
+We use Heath-Brown \cite[\S6]{HB} and Xylouris
+\cite[\S\S2--3, Tables 2, 7 and 11]{Xyl} for the case in which the first
+character or its first zero is nonreal. Section~\ref{sec:first} gives the
+rectangle and all entries used. For an exceptional real zero we use the
+repulsion inequality of Pintz \cite[Theorem 4, p.~234, (2.26)--(2.27)]{P19},
+stated in \sect{sec:siegel}. No estimate for $E(X)$ or for the least prime
+in a progression is a premise of the argument.
+
+\section{An auxiliary character-sum estimate}\label{sec:short}
+
+Huixi Li's arbitrary-modulus Burgess bound
+\cite[Theorem 1.1]{Huixi} applies even to induced characters, with a
+quantitative saving. We need only the following consequence in the
+fixed-height density argument. We supply the proof to keep the analytic
+inputs confined to \sect{sec:inputs}.
+
+\begin{lemma}\label{lem:short}
+For every fixed $\eps>0$ there is $c(\eps)>0$ such that every primitive
+nonprincipal character $\chi$ of conductor $r$ satisfies
+\[
+ \left|\sum_{M<n\le M+N}\chi(n)\right|\ll_\eps Nr^{-c(\eps)}
+ \qquad(N\ge r^{1/4+\eps})
+\]
+uniformly in $M$.
+\end{lemma}
+
+\begin{proof}
+We bound a moment after deleting a small mass of shifts at each base
+residue. Take $0<\eps<.01$ and put
+\[
+ b=\eps/4,\qquad \rho_0=b/40,\qquad \eta=10\rho_0,\qquad
+ B=\lfloor r^b\rfloor .
+\]
+An ordered $k$-tuple $\mathbf v$ of shifts in $[1,B]$ has mass $B^{-k}$.
+Choose a fixed $k$ with $k\rho_0>5$, subject to one further lower bound
+depending only on $\eps$. Write
+\[
+ f_{\mathbf v}(Z)=\sum_{i=1}^k\frac1{Z+v_i},\qquad
+ W(z)=B^{-1}\sum_{1\le j\le B}\chi(z+j).
+\]
+
+\subsection{Sampling rational functions}\label{sec:sampling}
+
+Consider $n$ distinct rational functions over $\Fp$ with numerator and
+denominator degrees at most $d$. Count incidences $(f,x)$ at regular points
+where another function has the same first $u$ Taylor coefficients, beginning
+with its value. For fixed $d,u$ this count is $O(n^{1+1/u})$ provided
+$p$ is sufficiently large and $C(d,u)n^{1/u}<p$.
+
+Indeed, interpolate a nonzero polynomial $P$ in $Z$ and $u$ further
+variables vanishing identically on every graph
+$(Z,f,f',\ldots,f^{(u-1)})$. Degree $D=O(n^{1/u})$ suffices since
+clearing denominators imposes $O(n(D+1))$ linear conditions on
+$\asymp D^{u+1}$ coefficients. Take the least possible degree. The
+partial derivative in the highest derivative variable occurring in $P$
+is nonzero since $D<p$. If $f-g$ vanishes to order $j\ge u$, then
+$j\le 2d<p$. The difference of their $i$th derivatives has order exactly
+$j-i$ for $i<u$. Subtract the two graph identities at a contact. The
+term of lowest possible order forces the indicated partial derivative
+to vanish at the contact. If each graph had more than $C'D$ contact
+abscissae, clearing denominators would make that derivative vanish
+identically on each graph, contradicting minimality. Repeatedly delete a
+graph with at most $C'D$ contacts, applying the same argument to the
+remaining graphs. At a shared Taylor expansion of multiplicity $m\ge2$
+this counts $m-1\ge m/2$ incidences, proving the estimate.
+
+For arbitrary $n$, choose $(f,x)$ uniformly. The probability that more
+than $np^{-u+\eta}$ other functions match at a regular point is
+$O(p^{-\eta/(2u)})$. For $n\le n_0=\lfloor p^{u-\eta/2}\rfloor$ this
+follows by division by $np$. Otherwise sample $n_0$ functions without
+replacement and mark a uniform member. Conditional on the event at the
+mark, a match survives with probability at least
+$1-(1-p^{-u+\eta})^{n_0-1}\ge1/2$. Apply the small-sample estimate.
+We need only bounded $u$.
+
+\subsection{Successive digits at large primes}\label{sec:digits}
+
+Suppose $p^a\parallel r$, $p>r^{\rho_0}$ and $a\ge2$. Write
+$m=\lfloor a/2\rfloor$ and $l_{\max}=m+1$. There are boundedly many such
+primes and $a\le 1/\rho_0$. Start with any fixed sublist of mass $M$.
+For each $x\bmod p^m$ omit tuples with nonunit arguments. We can delete
+additional mass averaging $O(Mp^{-c_1})$ over $x$, for some $c_1>0$,
+so that for $1\le t\le l_{\max}$ the mass in any surviving class of
+functions equal coefficientwise modulo $p^t$ on $x+p^m\Z$ is at most
+\begin{equation}\label{eq:digits}
+ r^{o(1)}p^{-t+m\eta}(M+r^{-3}).
+\end{equation}
+
+Equality means that the cross-multiplied numerator is zero coefficientwise.
+Multiplication by a polynomial nonzero modulo $p$ preserves the minimum
+coefficient valuation, by reduction after removing the content. Thus
+the congruences give nested equivalence relations. At positive depths the
+denominators are units modulo $p$ on the entire ball. At depth $m$,
+precision $m$ means equality of the values modulo $p^m$. Precision $m+1$
+requires equality of the values modulo $p^{m+1}$ and of the original
+derivatives modulo $p$, by Taylor expansion.
+
+From the whole residue line pass to each child ball by $Z\mapsto y+pZ$.
+At the root each class of positive precision has mass at most
+$k!(1/p+1/B)^k\le r^{-4}$ for large $r$. The poles and residues recover
+the multiset of shifts modulo $p$ since $p>k$. At any node of depth $j$
+let $M_j(t)$ denote the largest current mass at precision $t$, using the
+whole node mass at $t=0$. For each $l<l_{\max}$ and within each precision
+$l$ class choose a representative $g$ and group by the distinct functions
+\[
+ h=(f-g)/p^l\bmod p
+\]
+in the current ball variable. At the root with $l=0$ use $g=0$. At that
+root for $l\ge1$ all class members have the same poles. Hence the reduction
+is regular at any child admissible for $f$. These groups are exactly the
+precision $l+1$ classes. The degrees are bounded in terms of $k$ alone.
+
+Bin the functions by preimage sizes in $[2^i,2^{i+1})$. In each bin and
+for each $1\le u\le l_{\max}-l$, delete the preimages of functions in the
+bad event of \sect{sec:sampling} at digit $y$. All tests at a node use the
+list before these deletions. Since weights in each bin differ by at most
+a factor two and there are boundedly many tests per tuple, the expected
+deleted mass is $O(p^{-\eta/(2l_{\max})})$ times the node mass. Averaging
+down the tree proves the deletion assertion.
+
+Inside a child's precision $t$ class split according to the parent bin
+indices for every $l<t$. Fix a tuple in one piece. Its parent precision
+$t$ class contributes at most $M_j(t)$. For a different parent class let
+$l<t$ be the last precision of agreement with the fixed tuple. The two
+distinct $h$'s agree through $u=t-l$ coefficients at $y$. Indeed, after
+division by $p^l$ the numerator becomes zero coefficientwise modulo $p^u$
+under $y+pZ$, forcing the Taylor coefficients of indices below $u$ to
+vanish modulo $p$. The test at the fixed tuple bounds the partner mass
+for this $l$ by $2p^{-t+l+\eta}M_j(l)$. Consequently
+\[
+ M_{j+1}(t)\le (1+k\log_2 B)^{l_{\max}}
+ \left(M_j(t)+2\sum_{0\le l<t}p^{-t+l+\eta}M_j(l)\right).
+\]
+The maximum of $p^tM_j(t)$ starts at most $M+r^{-3}$ since
+$p^{l_{\max}}\le r$, and grows by at most a polylogarithm times
+$O(p^\eta)$ per step. This proves \eqref{eq:digits}, including for
+arbitrarily small initial classes.
+
+\subsection{Small primes}\label{sec:smallprimes}
+
+Suppose $r^{10\rho_0}<s'\le r$ has all prime factors at most $r^{\rho_0}$,
+$(c,s')=1$, and $I$ has length $r^{35\rho_0}\le N\le B$. With inversion
+taken modulo $s'$, we claim
+\begin{equation}\label{eq:inverses}
+ \sum_{\substack{n\in I\\(z+n,s')=1}}
+ e\left(\frac{c(z+n)^{-1}}{s'}\right)\ll Nr^{-c_2}
+\end{equation}
+for $c_2>0$ independent of $k$. The savings may depend on $\rho_0$
+through the bounded number of differences.
+
+If some $p^a\parallel s'$ has $p^a\ge r^{2\rho_0}$, reserve $R=p^g$
+with $g$ least such that $p^g>r^{\rho_0}$. Then $g\ge2$ and
+$R\le r^{2\rho_0}$. Otherwise multiply whole prime powers until first
+exceeding $r^{\rho_0}$. This gives $R\le r^{3\rho_0}$ coprime to $s'/R$.
+Pack the remaining prime factors with repetitions greedily into
+$q_i\le r^{10\rho_0}$. Each closed nonfinal block exceeds $r^{9\rho_0}$,
+so their total number $j$ is at most $\lceil 2/\rho_0\rceil$.
+Difference successively with shifts
+$s_i=q_i h_i$, $1\le h_i\le H=\lfloor r^{\rho_0}\rfloor$.
+
+After $l$ steps the phase, up to sign and the original multiplier, is
+\[
+ F_l(Z)=\sum_{I\subseteq\{1,\ldots,l\}}
+       \frac{(-1)^{|I|}}{Z+c_I},\qquad c_I=\sum_{i\in I}s_i.
+\]
+Over the product denominator the numerator is divisible by the product
+of the formal shifts, since setting any one shift to zero kills it.
+Derivatives retain that divisibility and a further difference introduces
+its shift as a factor. Thus for $p^a\parallel s'$ the local summand has
+period dividing $p^{a-\sum_{i\le l}v_p(q_i)}$ while the exponent is
+positive, including the nonunit exclusions. The local phase multiplier
+is a unit by the Chinese remainder theorem.
+
+More explicitly, average the current sum over translates by $q_i h$,
+translating the interval indicator as well. Their union has length $O(N)$
+since $q_iH\le r^{11\rho_0}$. Local factors whose last powers are
+consumed have period dividing $q_i$ and are common to the translates.
+Cauchy's inequality removes them at cost at most one in modulus. Expanding
+the square gives a normalized diagonal $O(1/H)$ and an off-diagonal
+bounded by a constant times the mean absolute next sum divided by $N$.
+Translate back by the smaller shift. Each positive difference occurs at
+most $2H$ times and the interval becomes an intersection. Iterating with
+Cauchy's inequality, a power saving in the final mean suffices. The last
+period divides $R$ and its incomplete part costs $O(R)$.
+
+For $p^g\parallel R$ put $v=a-g$, $F=F_j$ and
+\[
+ P_0=F'\prod_I(Z+c_I)^2,\qquad
+ w_p=\min_\nu v_p\bigl([Z^\nu](P_0/p^v)\bigr).
+\]
+Expansion at infinity gives the leading nonzero coefficient of $P_0$ as
+$\pm(j+1)!\prod_i s_i$, whence
+$w_p\le v_p((j+1)!\prod_i h_i)$. For $g\ge2$ average translations by
+$p^{g-u}t$, $u=\lfloor g/2\rfloor$, $t\bmod p^u$. Terms beyond the
+linear one are divisible by $p^vp^{2g-2u}$. This average vanishes unless
+$P_0/p^v\equiv0\bmod p^u$ on the permitted residues. Set
+$D=2^{j+1}$ and $d=D(D+1)/2$. The proportion is at most
+$Dp^{-g/(3d)+w_p}$. Indeed, for $w_p<u$ there are at most $D$ root
+classes modulo $p^{\lceil(u-w_p)/d\rceil}$. Otherwise $D+1$ roots from
+distinct classes give a Vandermonde determinant of valuation $<u-w_p$,
+contradicting the adjugate identity for the polynomial divided by its
+content, of degree at most $D$. Use $u\ge g/3$. For $w_p\ge u$ the
+bound is trivial.
+
+In the single prime-power choice of $R$, discard shifts for which the
+$p$-part of $(j+1)!\prod_i h_i$ exceeds $r^\xi$, with
+$0<\xi<\rho_0/(6d)$ for every possible $d$. Their proportion saves a
+power since some $h_i$ must be divisible by a power of $p$ exceeding
+$r^{\xi/(2\lceil 2/\rho_0\rceil)}$ for large $r$. On the remaining
+shifts the bound just obtained saves a power of $r$.
+
+In the coprime choice put $\Delta=\prod_{I<I'}(c_I-c_{I'})$ in any fixed
+order. When $g=1$ and $p\nmid\Delta$, the additive Weil bound saves
+$p^{-1/2}$ in the complete average. For $g\ge2$ evaluation at $-c_I$
+gives $w_p\le 2v_p(\Delta)$ if $\Delta\ne0$. Estimating trivially when
+$v_p(\Delta)\ge g$ bounds the product of local averages in modulus by
+\[
+ r^{o(1)}R^{-1/(3d)}(R,\Delta)^2.
+\]
+The fraction with $(R,\Delta)>r^\xi$ saves a power. Some difference has
+gcd exceeding $r^{\xi/\binom{2^j}{2}}$. For any divisor $e$ of $R$ above
+this size, the probability of divisibility by $e$ is at most $1/e+1/H$
+by varying one $h_i$ with invertible coefficient. Sum over $r^{o(1)}$
+divisors and boundedly many differences. This includes $\Delta=0$.
+The empty product is harmless. Taking $\xi$ small proves
+\eqref{eq:inverses}.
+
+For $S\le r$ supported on these small primes and any fixed $x$, the mass
+of tuples with all $x+v_i$ units modulo $S$ and any prescribed value of
+$f_{\mathbf v}(x)$ modulo $S$ is therefore at most
+\begin{equation}\label{eq:masssmall}
+ r^{\eta+o(1)}/S+r^{-4}.
+\end{equation}
+By additive orthogonality the normalized one-variable sums are raised to
+the power $k$. Frequencies of reduced denominator at most $r^\eta$ number
+at most $r^{\eta+o(1)}$. For a larger denominator $s'$ impose the
+additional unit conditions by inclusion-exclusion over divisors $d$ of
+the part of $S$ coprime to $s'$. If $d\le r^{4\rho_0}$ then
+$x+v_i=dn$ leaves an interval in the range of \eqref{eq:inverses} and
+a unit multiplier. Larger divisors cost
+$r^{o(1)}(r^{-4\rho_0}+1/B)$ after normalization. Thus each such
+normalized sum is $O(r^{-c_3})$ with $c_3>0$ independent of $k$. Impose
+also $kc_3>5$. This proves \eqref{eq:masssmall}.
+
+\subsection{Lifts and completion}\label{sec:lifts}
+
+Factor $r=r_1r_2$ with $r_1$ the product of primes occurring exactly once.
+Put $U=\prod_{p^a\parallel r_2}p^m$, where $m=\lfloor a/2\rfloor$ at
+each prime. Condition on $x\bmod U$, with fixed representatives $x_p$.
+In the square of a tuple sum write $D=f_{\mathbf v}-f_{\mathbf w}$.
+At $p^a$ the correlation averages the local primitive character of
+$\prod_i(Z+v_i)/(Z+w_i)$ over $Z=x_p+p^m t$. Nonunits contribute zero.
+
+For $a=2m$ the average vanishes unless $D(x_p)\equiv0\bmod p^m$,
+since the character on $1+p^m t$ is additive with unit multiplier.
+For $p=2$, $a=2m+1$, first averaging by shifts of $2^{m+1}$ gives the
+same necessary condition, losing at most $\sqrt2$ in the eventual bound.
+For odd $p$ and $a=2m+1$ the absolute average is at most
+\begin{equation}\label{eq:odd}
+ p^{-1/2}\ind_{p^m\mid D(x_p)}
+ +\ind_{\{p^{m+1}\mid D(x_p),\ p\mid D'(x_p)\}} .
+\end{equation}
+Indeed the coordinate $1+p^m v\mapsto v-p^m v^2/2\bmod p^{m+1}$ is an
+additive parametrization of this multiplicative group. Multiplication
+verifies the homomorphism property and subtraction gives injectivity.
+Relative to the initial value the phase is a unit multiple of
+$tD(x_p)+p^m t^2D'(x_p)/2$. Summing $t$ first within classes modulo $p$
+forces the first congruence. The remaining quadratic Gauss sum gives
+\eqref{eq:odd}. Both tests use only the base, the derivative condition
+ensuring invariance of the second.
+
+Expand \eqref{eq:odd} at all eligible primes. Let $J$ be the subset choosing
+the second term. Put
+\[
+ t_p=m+\ind_{p\in J},\qquad S_J=\prod_{p^a\parallel r_2}p^{t_p},
+ \qquad w_J=\prod_{\substack{p\ \mathrm{eligible}\\p\notin J}}p^{-1/2}.
+\]
+Then $w_J/S_J\le\sqrt2\,r_2^{-1/2}$. For each $J$ first group by
+the value modulo the small-prime part $S$ of $S_J$ using
+\eqref{eq:masssmall} and a simultaneous representative of the bases.
+Ignoring the small-prime derivative tests only increases the matching
+count. Then expose each large-prime base successively. Within every
+existing class use \sect{sec:digits} and split by terminal precision
+$t_p$. Each new base is uniform conditional on earlier ones. The
+conditional mean extra deletion is $O(p^{-c_1})$ after summing masses.
+If $P$ is the product of the precision moduli so far and $M_P$ the
+largest class mass, \eqref{eq:digits} gives
+\[
+ Pp^{t_p}M_{Pp^{t_p}}\le r^{o(1)}p^{m\eta}(PM_P+Pr^{-3}).
+\]
+Starting with \eqref{eq:masssmall}, using $P\le r$ and $U\le\sqrt r$,
+we obtain a final maximum mass at most $r^{2\eta+o(1)}/S_J$.
+Intersect the surviving lists for the $r^{o(1)}$ choices $J$, requiring
+unit arguments at $r_2$. The additionally deleted mass $d(x)$ from unit
+tuples averages $O(r^{-c_4})$ for some $c_4>0$, since each extra deletion
+involved $p>r^{\rho_0}$. For each $J$ the matching ordered-pair mass is
+at most the same maximum class mass, by summing squares.
+
+At $r_1$ let $D_1$ be the product of primes where no residue among the
+$2k$ entries occurs just once. At every other prime a simple zero or pole
+permits the multiplicative Weil bound. The complete normalized correlation
+on $r_1$ is at most $r^{o(1)}\sqrt{D_1/r_1}$ in modulus. The unrestricted
+pair mass with $D_1>r^\eta$ is $O(r^{-3})$. Indeed, if one such prime
+exceeds $B$ every integer entry is repeated, costing $O_k(B^{-k})$.
+Otherwise there is $d\mid D_1$ with $r^\eta\le d\le B$. Take a single
+prime in that range or multiply up to the first crossing, since $2\eta<b$.
+For $p\mid d$ there are at most $C_kp^k$ residue patterns. Their joint
+mass is at most $C_k^{\omega(d)}d^k(2/d)^{2k}$, where $\omega(d)$ counts
+distinct prime divisors. Sum over divisors of $r_1$.
+
+Let $T(z)$ be $W(z)^k$ restricted to the intersected list at $z\bmod U$
+with the original masses. Then $|W(z)^k-T(z)|\le d(z\bmod U)$.
+Conditional membership is fixed on the lifts and on the $r_1$ coordinate.
+Multiplying local averages and using the matching bounds gives
+\begin{equation}\label{eq:moment}
+\begin{aligned}
+ \frac1r\sum_{z\bmod r}|T(z)|^2
+ &\ll r^{-3}+r^{\eta/2+o(1)}r_1^{-1/2}
+             \sum_J w_J\frac{r^{2\eta}}{S_J}\\
+ &\ll r^{-1/2+3\eta+o(1)} .
+\end{aligned}
+\end{equation}
+
+\subsection{Return to the interval}\label{sec:return}
+
+Split the interval into lengths $N$ between $\lceil r^{1/4+\eps}\rceil$
+and twice this quantity. Put $P=\lfloor Nr^{-2b}\rfloor$. Average
+translates by $aj$ with $1\le a\le P$, $(a,r)=1$ and $1\le j\le B$.
+There are $P'\ge Pr^{-o(1)}$ choices for $a$ by inclusion-exclusion.
+Translation costs $O(r^{-b})$ after division by $N$. Multiplicativity
+bounds the remainder in modulus by the average of $|W(n/a)|$ over $a,n$.
+
+For $V\mid r$ let $v_V(z)$ count these pairs with $n\equiv az\bmod V$.
+Then
+\[
+ \sum_{z\bmod V}v_V(z)^2\ll(1+PN/V)PN\log(2P).
+\]
+For fixed $a,a'$ the values $a'n-an'$ lie in an interval of length at
+most $2PN$. Each multiple of $V$ gives at most
+$1+N(a,a')/\max(a,a')$ solutions by spacing. Sum using
+$\sum_{i\le j}(i,j)/j\le\sum_{d\mid j}1$ and $P\le N$.
+
+By Jensen's inequality the $k$th power of the average is bounded by the
+average of $|W^k|$. For the discarded part Cauchy's inequality at $V=U$,
+$d^2\le d$ and $U\le\sqrt r\le PN$ give $O(r^{-c_4/2+o(1)})$.
+For $T$ use Cauchy's inequality at $V=r$ and \eqref{eq:moment}, giving
+\[
+ \ll r^{o(1)}\sqrt{r^{1/2+3\eta}/(PN)} .
+\]
+Since $PN\asymp r^{1/2+6b}<r$ for large $r$ and $3\eta<6b$, taking the
+fixed $k$th root proves the lemma.
+\end{proof}
+
+In particular, for fixed $\nu>0$ each nonprincipal character modulo $q$
+saves a power of $Q$ on intervals of length at least $Q^{1/3+\nu}$.
+For primitive conductors at least $q^{.1}$ Lemma~\ref{lem:short} applies
+with slack. For smaller ones periodicity suffices. On induction,
+inclusion-exclusion over extra primes with divisors $\le Q^{\nu/2}$
+preserves slack, and the others cost
+$Q^{o(1)}(NQ^{-\nu/2}+1)$. For bounded inducing conductor periodicity
+gives the analogous saving beyond $Q^\nu$.
+
+\section{Prime and sieve tests at one modulus}\label{sec:prime}
+
+Throughout Sections~\ref{sec:prime}--\ref{sec:finite} our lists have
+bounded size, ordinates and $\lambda$, with bounds fixed before $q$ grows.
+A packet is a group of occurrences containing all listed occurrences of
+each of its characters.
+
+\begin{proposition}\label{prop:packet}
+Let $q$ tend to infinity, $Q=q^{3/4}$, $L=\log Q$. Fix
+$0<c_0\le .0001$. Suppose no nonprincipal real character modulo $q$ has
+a real zero with $\lambda<c_0$. Take any sublist of the zeros with
+$|\gamma|\le T$, $\lambda\le H_0$, and partition it into packets such
+that every quotient conductor within a packet is at most $B_0$.
+For fixed $T,H_0,B_0$ and all sufficiently large $q$,
+\begin{equation}\label{eq:packet}
+ \sum_{\calP}\left(\sum_{j\in\calP}e^{-A\lambda_j}\right)^2
+ \le 1-c_0/4 .
+\end{equation}
+\end{proposition}
+
+The primitive function of the principal character contributes no such
+zeros by nonvanishing on the line one. Jutila's estimate bounds the
+list size including multiplicities. The logarithmic derivative argument
+in \sect{sec:density} also bounds multiplicity by $O(1+\lambda)$.
+
+\subsection{The prime response}\label{sec:response}
+
+Write $t_n=\log n/L$. Let $\nu$ put mass $\Lambda(n)/(nL)$ at $t_n$.
+For $f\ge0$ on $[0,\infty)$ put
+$F(z)=\int_0^\infty f(t)e^{-zt}\dd t$. Initially let $f$ be continuous,
+compactly supported, piecewise twice continuously differentiable with
+bounded derivatives, with $\Rea F\ge0$ in the closed right half-plane.
+For nonprincipal $\chi$ and bounded $\gamma,h$ with $h\ge0$,
+\begin{equation}\label{eq:prime}
+\begin{aligned}
+ &\int f(t)e^{ht}\Rea(\chi(n)n^{-i\gamma})\dd\nu\\
+ &\hspace{1cm}\le \frac{f(0)}6-
+   \sum_j\Rea F\bigl(\lambda_j-h+i(L\gamma-\mu_j)\bigr)+o(1).
+\end{aligned}
+\end{equation}
+The retained occurrences belong to $\chi$ and must include every zero
+within one in ordinate of $\gamma$ with $\lambda<h$. For a principal
+character the integral is $\Rea F(-h+iL\gamma)+o(1)$, and for a
+nonprincipal character of bounded conductor it is $o(1)$, by the prime
+number theorem in fixed progressions and partial summation, uniformly at
+bounded heights. In all cases removing primes dividing $q$ costs $o(1)$
+by splitting $\sum_{p\mid q}\log p/(p-1)$ at $L^2$.
+
+We derive the constant in \eqref{eq:prime}. Let $\calL$ be the primitive
+function, $s_0=1+1/L+i\gamma$ and $z_\rho=(1+i\gamma-\rho)L$.
+Integrate $-\Rea(\calL'/\calL)(s_0+iv/L)/L$ against the angular Fourier
+transform of $e^{(1+h)|t|}f(|t|)$ times $\dd v/(2\pi)$. Inversion gives
+the prime sum up to the removal just discussed. In the completed
+derivative the conductor term is constant and the gamma terms are
+$O((1+\log(2+|v|))/L)$. Each zero kernel
+$\Rea(1/(1+z_\rho+iv))$ integrates to $\Rea F(z_\rho-h)$ by its Laplace
+representation. Their nonnegative sum is $O(1+\log(2+|v|)/L)$ by the
+Dirichlet series bound, and the transform is $O((1+v^2)^{-1})$.
+This justifies the exchange. Subtracting $f(0)$ times the identity at
+$v=0$ expresses the prime sum as
+\[
+ -\frac{f(0)}{L}\Rea\frac{\calL'}{\calL}(s_0)
+ -\sum_{|s_0-\rho|<d}\Rea\left(F(z_\rho-h)-\frac{f(0)}{1+z_\rho}\right)
+ +o(1)
+\]
+for fixed small $d>0$. Outside the disk, two integrations by parts bound
+the differences by $O(|1+z_\rho|^{-2})$, summing to $O_d(1/L)$.
+
+For fixed $\nu_1>0$, \sect{sec:short} gives, in a sufficiently narrow
+fixed strip about one at bounded heights,
+\[
+ \log|\calL(\xi+it)|\le (1-\xi)_+(1/3+\nu_1)L+o(L).
+\]
+Truncate at $Q^{1/3+\nu_1}$. The initial segment gives the stated
+estimate after a logarithmic factor. Partial summation with the primitive
+saving up to $Q^{10}$ and periodicity beyond makes the tail power small
+on narrowing the strip.
+
+Differentiate the Poisson--Jensen formula on a circle about $s_0$ with
+radius $R$ between two fixed small positive numbers in the strip, avoiding
+zeros. The boundary term in $-\Rea(\calL'/\calL)(s_0)$ is
+\[
+ -\frac1{\pi R}\int_0^{2\pi}
+        \cos\theta\log|\calL(s_0+Re^{i\theta})|\dd\theta .
+\]
+The right semicircle costs $O_R(\log L)$ by the Euler product. On the
+left the upper bound is
+\[
+ \frac{(1/3+\nu_1)L}{\pi}
+ \int_{\pi/2}^{3\pi/2}\cos^2\theta\dd\theta+o(L)
+ =(1/6+\nu_1/2)L+o(L).
+\]
+Each inside zero subtracts
+$(1-|s_0-\rho|^2/R^2)\Rea(1/(s_0-\rho))$. Keep those within $d<R$
+and replace the parentheses by one at cost $O((d/R)^2 L)$ by the
+kernel sum. The rational terms cancel. Unselected zeros inside have
+the favorable sign and selected ones outside have negligible transforms.
+Let $q$ tend to infinity, then $d$ and then $\nu_1$ to zero. This proves
+\eqref{eq:prime}.
+
+The result extends to $f(t)=e^{-x^2t^2}$ for $x>0$ and to $e^{-4t}$
+by first multiplying by $(1-t/R)_+$. The even extensions are positive
+definite, as are their products with $e^{-\sigma|t|}$ for $\sigma\ge0$.
+This verifies the transform condition. The Gaussian tail after any
+bounded tilt tends uniformly to zero by Mertens' estimate on successive
+unit intervals in $t$. The exponential test is used at zero tilt.
+
+\subsection{Graham's mean square and the sieve inequality}\label{sec:sieve}
+
+For $1<U<V$ write $D=\log(V/U)$, $\log^+x=(\log x)_+$ and set
+\[
+ b(d)=\mob(d)\frac{\log^+(V/d)-\log^+(U/d)}{D},\qquad
+ B_{U,V}(n)=\sum_{d\mid n}b(d).
+\]
+For $N>U$ we use
+\begin{equation}\label{eq:graham}
+ \sum_{n\le N}B_{U,V}(n)^2
+ =\frac{N\min(\log(N/U),D)}{D^2}+O(1+N/D^2).
+\end{equation}
+For $N\ge V$ this is Graham's estimate from \sect{sec:inputs}.
+For $U<N<V$ the weights on $1<n\le N$ are $\log(N/U)/D$ times
+those with $V$ replaced by $N$, by M\"obius inversion. The value at
+one is one. This gives \eqref{eq:graham} throughout the intermediate range.
+
+For bounded coefficients put
+\[
+ Y(n)=\sum_j w_j\chi_j(n)n^{-i\gamma_j},\qquad
+ Y_\chi(t)=\sum_{\chi_j=\chi}w_j e^{-i\mu_j t}.
+\]
+When $N/R^2\ge Q^{1/3+\nu_1}$, a divisor weight
+$B(n)=\sum_{d\mid n,\ d\le R}b_d$, $|b_d|\le1$, satisfies on any
+interval in $(N,2N]$, with $N$ polynomial in $Q$,
+\[
+ \sum |B(n)|^2|Y(n)|^2
+ \le\sum_\chi\sum |B(n)|^2|Y_\chi(t_n)|^2+O(NQ^{-c}).
+\]
+Distinct-character terms on multiples of $[d,e]$ vanish if this lcm
+shares a prime with $q$. Otherwise \sect{sec:short} and partial
+summation save a power. Short prefixes can be written as differences
+of two intervals of length comparable to $N/[d,e]$ with threshold slack.
+Summing $1/[d,e]$ costs $O(\log^3(2R))$ by grouping by the gcd. Drop
+the unit restriction on each remaining square before expanding. Bounded
+variation multipliers are allowed by partial summation. When all distinct
+quotient conductors are bounded the threshold becomes $Q^{\nu_1}$.
+
+Put $\tau(t)=(t-1/3)_+/(2t)$ and $\tau(0)=0$. For continuous compactly
+supported $g\ge0$ we obtain
+\begin{equation}\label{eq:sieve}
+ \int g\tau|Y|^2\dd\nu\le
+ \sum_\chi\int g|Y_\chi|^2\dd t+o(1).
+\end{equation}
+Indeed, on $u<t\le v$ with $u>1/3$ take $\eta'$ just below
+$(u-1/3)/2$ and $B=B_{3/2,Q^{\eta'}}$. At primes in this range $B=1$.
+Higher prime powers have total measure $o(1)$. Majorize the prime sum
+there by the integer sum with weight $t_nB(n)^2/n$. The preceding
+inequality removes distinct characters at negligible cost summed over
+dyadic intervals. For each remaining square \eqref{eq:graham} yields
+\[
+ \int_u^v(t/\eta')|Y_\chi(t)|^2\dd t+o(1).
+\]
+The derivative of $t_n n^{-1-i(\gamma_j-\gamma_k)}$ is $O(n^{-2})$,
+so the $O(n/L^2)$ summatory error costs $o(1)$ even at growing
+normalized frequencies. Partition using the supremum of $g\tau$ on
+each piece. Let $\eta'$ approach its endpoint and then decrease the mesh.
+The coefficient tends uniformly to $g$ away from $1/3$. Mertens'
+estimate handles a short interval there. Gaussian tails work as in
+\sect{sec:response}.
+
+\section{Gaussian bounds with repeated occurrences}\label{sec:gauss}
+
+Use the functions
+\[
+ J_x(z)=\int_0^\infty e^{-x^2t^2-zt}\dd t,\qquad
+ f_{x,h}(t)=e^{-x^2t^2+ht}.
+\]
+For $0<y\le x$, $u,s_0\ge0$ and $v\in\R$,
+\begin{equation}\label{eq:gauss}
+ \frac{\Rea J_x(u+iv)}{J_x(u)}
+ \ge e^{-v^2/(4x^2)}
+ \ge e^{-v^2/(4y^2)}
+ \ge \frac{\Rea J_y(-s_0+iv)}{J_y(-s_0)} .
+\end{equation}
+For the first inequality convolve the Gaussian transform with the
+symmetric Cauchy law of scale $u$, interpreting scale zero as a point
+mass. Paired translates introduce $\cosh(vw/(2x^2))\ge1$. For the last
+use the first at $y$ together with the full-line integral
+\[
+ \Rea\bigl(J_y(-s_0+iv)+J_y(s_0+iv)\bigr)
+ =\frac{\sqrt\pi}{y}e^{(s_0^2-v^2)/(4y^2)}
+   \cos\left(\frac{s_0v}{2y^2}\right).
+\]
+
+\subsection{Centering}\label{sec:center}
+
+Set $f=f_{x,h}$, $g=f_{y,a}$ with nonnegative shifts, $m\ge0$,
+$\kappa=1/6$ and $\omega=\tau/(1-\tau)$. Define
+\[
+ \begin{aligned}
+ I&=\int_0^\infty\frac{f^2}{g+m\omega f}\dd t,&
+ D&=J_y(-a)+mJ_x(-h),\\
+ R(t)&=J_x(t-h)-\kappa,&
+ P&=-\int f\Rea Y\dd\nu .
+ \end{aligned}
+\]
+Apply \eqref{eq:sieve} to $-Y-b(t)$, adjoining the principal character
+with a real coefficient by step approximation. No character on the zero
+list is principal, so the right side gains $\int g b^2\dd t$. For
+$R'=-\Rea Y$ one has
+\[
+ |-Y-b|^2\ge2(v-b)R'+b^2-v^2 .
+\]
+Substitute $b=-\tau v/(1-\tau)$ and use Mertens' estimate for terms
+involving only the coefficients. For continuous $p\ge0$ and continuous
+real $v$, initially on compact ranges, this gives
+\[
+ \int p\omega(2vR'-v^2)\dd\nu
+ \le \sum_\chi\int p|Y_\chi|^2\dd t+o(1).
+\]
+Add this with $p=mf$ to the integral of
+$g(2vR'-v^2)\le g|Y|^2$. Set $v=zf/(g+m\omega f)$ and optimize at the
+bounded scalar $z=P/I$ to obtain
+\begin{equation}\label{eq:center}
+ P^2\le I\left(\int g|Y|^2\dd\nu+
+        m\sum_\chi\int f|Y_\chi|^2\dd t\right)+o(1).
+\end{equation}
+One can cut off the combined inequality and then take limits using the
+integrable majorants $f,g,f^2/g$. Quadratic dependence gives uniformity
+in bounded $z$.
+
+\subsection{Local and global weights}\label{sec:local}
+
+All $w_j$ here are nonnegative. A starred sum runs over ordered pairs
+of different occurrences with the same character, including copies of
+a multiple zero. Put
+\[
+ b_{jk}=e^{-(\mu_j-\mu_k)^2/(4x^2)},\qquad
+ H'=\sum_{j,k}^{*}w_jw_k b_{jk},\quad M=\sum_j w_j^2,\quad U=\sum_j w_j .
+\]
+Each tested character must have no zero of parameter below $h$ within
+distance one of a tested ordinate. A singleton may itself be earlier if it is the
+only violation and is explicitly retained. For distinct characters in a
+global test require no zero of their quotient below $a$ within distance one of
+the ordinate difference. In a local test these quotient conductors are
+bounded. From \eqref{eq:prime} and \eqref{eq:gauss},
+\begin{equation}\label{eq:lower}
+ P\ge\sum_jw_jR(\lambda_j)
+     +\sum_{j,k}^{*}w_jJ_x(\lambda_k-h)b_{jk}+o(1).
+\end{equation}
+In \eqref{eq:center} the diagonal and each starred pair cost at most $ID$
+and $IDb_{jk}$ respectively, before multiplication by the weights. This
+uses bounded heights in the principal prime test and the second half of
+\eqref{eq:gauss}. Distinct characters cost at most $I\kappa$ globally
+and $o(1)$ within a packet. We may use fixed upper bounds for $I,D$
+since the bracket in \eqref{eq:center} is nonnegative and $D$ bounds
+individual terms.
+
+Here is an elementary consequence. If
+$P^2\le c^2U^2+B(M+H')+o(1)$, with $c\ge0$, $B>0$, then
+\begin{equation}\label{eq:basic}
+ \sum_j\frac{\bigl((R(\lambda_j)_+)^2-c^2\bigr)_+}{B}\le1+o(1).
+\end{equation}
+For $w_j=(R(\lambda_j)-c)_+$, \eqref{eq:lower} gives
+$P\ge M+cU+H'+o(1)$. Squaring and subtracting gives
+\[
+ M(M+2cU-B)+(2M+2cU-B)H'+(H')^2\le o(1).
+\]
+A fixed positive excess of $M+2cU$ over $B$ forces $M$ bounded away
+from zero by the bounded list size, a contradiction. This proves
+\eqref{eq:basic}.
+
+In a packet take $y=x$, $a=h$, $m=0$. With $c=0$, $B=J_x(-h)^2$
+we obtain the local weight
+\[
+ L_{x,h}(t)=\left(\frac{(J_x(t-h)-\kappa)_+}{J_x(-h)}\right)^2,
+ \qquad \sum_{j\in\calP} L_{x,h}(\lambda_j)\le1+o(1).
+\]
+When all products within a packet have conductors tending to infinity,
+another weight with sum at most $1+o(1)$ at a valid global shift $a$ is
+\[
+ M_{x,a}(t)=\bigl(2L_{x,a}(t)-\kappa/J_x(-a)\bigr)_+ .
+\]
+Indeed, use Cauchy's inequality on the real part and
+$(\Rea Y)^2=(|Y|^2+\Rea Y^2)/2$. The first term has the local bound,
+and the second uses \eqref{eq:prime} at the sum of the heights with
+the lower bound $a$ valid there. Thus \eqref{eq:basic} applies with
+$c^2=J_x(-a)\kappa/2$ and $B=J_x(-a)^2/2$.
+
+\subsection{Marking a minimum in each packet}\label{sec:mark}
+
+In a global test fix an upper bound $D\ge\max(2\kappa,J_x(0))$ as
+above. Put
+\[
+ c^2=I\kappa,\qquad B=I(D-\kappa),\qquad d=c^2/B,\qquad R_j=R(\lambda_j).
+\]
+Mark one minimum in each included packet, using the index $0$ locally.
+Then
+\begin{equation}\label{eq:marked}
+ \sum_{\calP}\left[
+ \frac{\bigl((R_0)_+^2-c^2\bigr)_+}{B}+
+ \sum_{j\ne0}\frac{\bigl((R_j+dR_0)_+^2-(1+d)^2c^2\bigr)_+}{B}
+ \right]\le1+o(1).
+\end{equation}
+One may also use the first summand's formula on every occurrence since
+$R_0\ge R_j$.
+
+For the gain in \eqref{eq:marked}, put
+$Q_0=2\sum_{\calP}w_0\sum_{j\ne0}w_j$. Distinct characters in the same
+packet cost $o(1)$. Retaining the full starred correlation gives
+\[
+ P^2\le c^2 U^2+BM-c^2Q_0+IDH'+o(1).
+\]
+Indeed distinct pairs outside packets have weight at most $U^2-M-Q_0$,
+even if some marked pairs are starred. If $Bw_j\le J_x(\lambda_j-h)$
+on all starred rows, then \eqref{eq:lower}, $2P-1\le P^2$ and
+$2B\ge ID$ give
+\begin{equation}\label{eq:quadratic}
+ 2\sum_j w_jR_j-BM+c^2Q_0\le1+c^2U^2+o(1).
+\end{equation}
+
+Pass to limits on any subsequence with fixed labels and convergent
+parameters. The estimates hold for bounded weights depending on these
+data. For $0\le t\le c$ choose
+\[
+ Bw_0=(R_0-t)_+,\qquad Bw_j=(R_j-t+c^2w_0)_+\quad(j\ne0).
+\]
+In nonsingleton packets $R_0\le J_x(0)-\kappa\le D-\kappa$, so
+$c^2w_0\le\kappa$ and the starred weight condition holds. The left side
+of \eqref{eq:quadratic} minus $2tU$ equals $BM$. In the limit
+\[
+ BM\le1-t^2/c^2+(cU-t/c)^2.
+\]
+There is $t<c$ with $c^2U(t)=t$. The difference is nonnegative at zero.
+If $U(c)\ge1/c$, first consider whether the marked weights alone suffice
+to reach $1/c$. If so reduce them proportionally to that sum and put
+all others equal to zero. Otherwise keep the marked weights and reduce
+all others proportionally to reach $1/c$. For these reduced weights
+at $t=c$ the same left side minus $2cU$ is at least $BM>0$ by the
+defining positive parts. Its upper bound is $(1-cU)^2=0$. Continuity
+now proves the assertion.
+
+At this $t$ divide by $1-t^2/c^2$. Completing a square gives, for $v>0$,
+\[
+ \frac{(R-vt)_+^2}{1-t^2/c^2}\ge\bigl((R)_+^2-v^2c^2\bigr)_+.
+\]
+Apply it with $v=1$ to the first weights and then with $v=1+d$, using
+$Bw_j\ge(R_j+dR_0-(1+d)t)_+$. This proves \eqref{eq:marked}.
+
+\subsection{A shift beyond a single real occurrence}\label{sec:shift}
+
+Suppose the leading real character has a real zero of parameter $\alpha$,
+and all remaining zeros in its packet have $\lambda\ge h$ with
+$\alpha\le h\le3$. Require this floor also for every other zero of the
+character within distance one of any tested height. With $x=1.8$ we have
+\begin{equation}\label{eq:shift}
+ \sum_{\mathrm{remaining}\ j}L_{1.8,h}(\lambda_j)\le16+o(1).
+\end{equation}
+For a row of the first character keep the earlier zero in \eqref{eq:prime}.
+Its possible loss is at most $Db_j$ where
+\[
+ D=J_x(-h),\qquad b_j=\min\{1,4x/(\sqrt\pi\,|\mu_j|)\}
+\]
+with $b_j=1$ at $\mu_j=0$. This follows from the integral and integration
+by parts using unimodality, with $D\ge\sqrt\pi e^{h^2/(4x^2)}/(2x)$.
+Set $b_j=0$ on other characters. Only $\lambda_j<h+6\le9$ can have
+positive response since $J_x(u)\le1/u$ for $u>0$. With $f(t)=e^{-4t}$
+at height and shift zero, \eqref{eq:prime} and the trivial lower bound
+give on the first character
+\[
+ \sum_j\frac{4+\lambda_j}{(4+\lambda_j)^2+\mu_j^2}
+ \le \frac14+\frac16+o(1).
+\]
+On relevant rows $b_j^2$ divided by this kernel is at most
+$13+16x^2/(4\pi)$. Thus $\sum b_j^2<9$ there. With
+$w_j=(R_j-Db_j)_+$ the adjusted lower bound for $P$ is $M+H'+o(1)$
+and \eqref{eq:center} yields $M+H'\le D^2+o(1)$. The triangle inequality
+on relevant rows bounds the norm of $(R_j)_+$ by $4D+o(1)$, proving
+\eqref{eq:shift}.
+
+\section{An exponential weight and a counting argument}\label{sec:detector}
+
+Gaussian responses eventually vanish. We now construct an exponential
+weight whose sum is also at most $1+o(1)$. Use $\phi_0=1/3$, with
+$b=1/3$ globally and $b=0$ in one packet. For $x,y,z>0$ set
+\[
+ \begin{aligned}
+ r&=\phi_0+x+y,& k&=2(b+\phi_0+3x+y+z),\\
+ C&=\frac{1/2+(\phi_0+x)/y}{xz},&
+ B_t(l)&=\frac{1-e^{-2tl}}{6l}+\left(\frac{1-e^{-tl}}{l}\right)^2,\\
+ C_b(l)&=C\sqrt{B_r(l)B_z(l)},&
+ W_b(l)&=e^{-kl}/C_b(l).
+ \end{aligned}
+\]
+Values at zero are defined by continuity. We claim
+$\sum_j W_b(\lambda_j)\le1+o(1)$ in the specified scope. The three
+choices used below are
+\[
+ \begin{array}{c|ccccc}
+ \text{Weight}&b&x&y&z&k\\ \hline
+ W&1/3&1/16&1/6&1/9&163/72\\
+ Z&1/3&.03&.085&.055&269/150\\
+ V&0&1/36&1/12&1/18&10/9
+ \end{array}
+\]
+
+For small fixed $\eps>0$ and $0\le v\le z$ put
+\[
+ \begin{gathered}
+ u=b+2x+\eps+v,\quad U=Q^u,\quad V'=Q^{u+y},\quad Y=Q^{u+r+\eps},\\
+ \Psi=B_{U,V'},\qquad \Theta=B_{3/2,Q^x}.
+ \end{gathered}
+\]
+For each zero,
+\begin{equation}\label{eq:detect}
+ \sum_{U<n\le Y}\Psi(n)\Theta(n)\chi_j(n)n^{-\rho_j}=-1+o(1).
+\end{equation}
+Expand both weights. For $d\le V'$, $e\le Q^x$, $a'=[d,e]$, the complete
+series on multiples of $a'$ vanishes since the character series converges
+to zero at its zero, including after induction. The tail starting at
+$Y/a'\ge Q^{\phi_0+\eps}$ saves a power times $1/a'$ by \sect{sec:short}
+and partial summation up to $Q^{10}$, then periodicity. The lcm
+reciprocals sum to $O(\log^3 Q)$. Both weights equal one at $n=1$,
+and $\Psi$ vanishes on $1<n\le U$.
+
+Sum \eqref{eq:detect} with bounded nonnegative weights $w_j$ and use
+Cauchy's inequality. The first factor in the bound for the square is,
+by \eqref{eq:graham} and partial summation,
+\[
+ \sum_{U<n\le Y}\frac{\Psi(n)^2}{n}
+ =\int_0^y\frac{t\dd t}{y^2}+\int_y^{r+\eps}\frac{\dd t}{y}+o(1)
+ =\frac12+\frac{\phi_0+x+\eps}{y}+o(1).
+\]
+The second is the sum with weights $\Theta(n)^2/n$ of
+$|\sum_j w_j\chi_j(n)n^{1-\rho_j}|^2$. Distinct-character terms are
+$o(1)$ since $U/[d,e]\ge Q^{b+\eps}$ for the $\Theta$ expansion and
+\sect{sec:short} gives the corresponding quotient threshold. Real power
+factors and their logarithmic derivatives stay bounded. For same-character
+squares drop coprimality and use \eqref{eq:graham} as in \sect{sec:sieve}.
+Writing $j\sim i$ for identical characters, including $j=i$, the second
+factor is at most
+\[
+ \frac1x\sum_{j\sim i}w_jw_i\int_u^{u+r+\eps}e^{t Z_{ji}}\dd t+o(1),
+ \qquad Z_{ji}=\lambda_j+\lambda_i+i(\mu_i-\mu_j).
+\]
+Average in $v$ before taking absolute values. With
+$D_t(Z)=\int_0^t e^{-vZ}\dd v$ the average of the integral is
+\[
+ z^{-1}e^{(b+2x+r+z+2\eps)Z}D_{r+\eps}(Z)D_z(Z).
+\]
+Let $\eps$ tend to zero after $Q$ grows. The absolute factors change
+uniformly by $o(1)$ in this limit, since $\Rea Z$ is bounded and
+$|D_{r+\eps}-D_r|\le\eps$. Hence
+\begin{equation}\label{eq:weighted}
+ \left(\sum_j w_j\right)^2\le C\sum_{j\sim i}w_jw_i
+ e^{k(\lambda_j+\lambda_i)/2}|D_r(Z_{ji})D_z(Z_{ji})|+o(1).
+\end{equation}
+
+For each row $j$,
+\[
+ \sum_{i\sim j}|D_t(Z_{ji})|^2\le B_t(\lambda_j)+o(1).
+\]
+Indeed, take $f(v)=\sinh(a(t-v))$ on $[0,t]$ and zero beyond, with
+$a>0$. Then
+\[
+ \Rea F(iu)=\frac{a(\cosh(at)-\cos(tu))}{a^2+u^2}
+ =\frac{ae^{at}}2|D_t(a+iu)|^2.
+\]
+For $\Rea z\ge0$ one has
+$\Rea F(z)\ge (ae^{at}/2)|D_t(a+z)|^2$. Apply the minimum principle to
+the real part after subtracting $(ae^{at}/2)\xi D_t(a+z)^2$ for each
+$|\xi|=1$, using decay on large semicircles. At height $\gamma_j$ and
+shift zero, \eqref{eq:prime} and the trivial absolute prime bound give
+an upper bound for the sum of real transforms of
+\[
+ (\cosh(at)-1)/a+\sinh(at)/6+o(1).
+\]
+Set $a=\lambda_j$ and multiply by $2e^{-at}/a$ to obtain the row bound.
+One may use fixed positive limits along subsequences by integral continuity
+uniform in frequency, or divide the test by $a$ and extend to $a=0$.
+
+Apply $2uv\le u^2+v^2$ to the weighted exponentials in
+\eqref{eq:weighted}, then Cauchy's inequality on each row. The upper bound
+becomes $\sum_j w_j^2 e^{k\lambda_j} C_b(\lambda_j)+o(1)$. Taking
+$w_j=W_b(\lambda_j)$ proves the claim. Each $B_t$ is a Laplace transform
+of a positive measure on $[0,2t]$. Thus the denominators decrease,
+and the weights decrease since $k\ge r+z$. The ratios
+\[
+ \frac{e^{-Al}}{V(l)},\qquad
+ \frac{e^{-2Al}}{V(l)W(l)},\qquad
+ \frac{e^{-2Al}}{V(l)Z(l)}
+\]
+also decrease, by the displayed values of $k$.
+
+\section{First occurrences and admissible shifts}\label{sec:first}
+
+Work along a putative counterexample sequence to \eqref{eq:packet}.
+Enlarge the list to all zeros through a bounded $T'\ge T$ of width
+$\lambda\le H_0+20+2\log(1/c_0)$. We may choose $T'$ with an empty
+interval $T'<|\gamma|\le T'+2$ in this width, since Jutila at height
+$\log q$ gives only a bounded number. This enlargement covers the shifts
+below. Pass to subsequences of fixed list size, character identifications
+and conjugation labels. Each pair's quotient conductor may be taken
+to stay bounded or tend to infinity. Bounded quotient defines an
+equivalence relation by the conductor product inequality. Merge packets
+accordingly, which only increases the left side of \eqref{eq:packet}.
+Each packet now has all its product conductors bounded or all tending
+to infinity, by comparison with the square of one representative.
+
+In the original units $L_0=\log q$ take the first-zero rectangle
+\[
+ (1-\beta)L_0\le \tfrac13\log\log L_0,\qquad |\gamma|\le\ell ,
+\]
+with $10\ell\le L_0$ and the same width empty for
+$\ell<|\gamma|\le10\ell$, as in \cite[Lemma 6.1]{HB} and
+\cite[(2.1)--(2.2)]{Xyl}. We may require the integer $\ell>4T'+6$.
+There are $\asymp\log L_0$ disjoint candidate annuli after omitting any
+bounded initial range, whereas \cite[(1.7)]{Jutila} with $\eps=1/3$
+counts $O((\log L_0)^{7/9+o(1)})$ zeros. Even a multiplicity loss
+polynomial in $\log\log L_0$ is harmless. The classical $\zeta$ region
+excludes the principal function.
+
+Let $\alpha$ be the smallest $\lambda$ in the rectangle. If the rectangle
+is empty the list is empty. For $\alpha\ge.510$ use case H. Otherwise
+distinguish case R, a real zero of a real character, and the conjugate
+case. An occurrence beyond $T'$ is absent from the tests, but $\alpha$
+still gives the global quotient and product shifts. The empty interval
+above $T'$ guarantees that a zero violating a packet shift within one of
+a tested height belongs to the enlarged list.
+
+\subsection{A leading conjugate pair}\label{sec:pair}
+
+In the units $L_0$, Xylouris \cite[\S2.2 and Table 11]{Xyl} gives a
+first parameter at least $.44$ when the first character or the first
+zero is nonreal. The following are the bounds from Tables 2 and 7 of
+\cite{Xyl}, with the all-cases comparison on p.~77. In each column the
+first parameter is at most the given endpoint. The row $\lambda'$ bounds
+the next parameter on the leading character after removing the leading
+occurrence and, for a real character, its nonreal conjugate. A further
+copy counts again. Conjugation gives the corresponding assertion on the
+conjugate character. The row $\lambda_2$ bounds the parameters on all
+other characters. We use weak lower bounds throughout.
+\[
+ \begin{array}{c|rrrrrr}
+ \text{Endpoint}&.46&.48&.50&.52&.54&.56\\ \hline
+ \lambda' &1.61&1.53&1.47&1.40&1.34&1.28\\
+ \lambda_2&1.56&1.45&1.36&1.27&1.19&1.11\\[4pt]
+ \text{Endpoint}&.58&.60&.62&.64&.66&.68\\ \hline
+ \lambda' &1.23&1.18&1.13&1.09&1.04&1.00\\
+ \lambda_2&1.04&.97&.91&.85&.79&.74
+ \end{array}
+\]
+Multiply endpoints and both bounds by $.75$ in our units. In particular
+$\alpha\ge.330$. Case A comprises a leading pair in separate packets
+or an absent pair. If present and separate, all products within each
+leading packet have unbounded conductor, so the $M$ test in
+\sect{sec:local} applies. In case T the pair is together and $\chi^2$
+has bounded conductor. We show directly that $\alpha>.430$ in this case.
+
+Let $\chi,\gamma$ correspond to one of the pair. Its conductor tends to
+infinity by nonvanishing on the line one at bounded heights for fixed
+characters. Thus $\chi^3$ is nonprincipal and $\chi^2,\chi^4$ have
+bounded conductor. Put $z=\chi(n)n^{-i\gamma}$ on units, $y=\Rea z$,
+$b=.866$ and $c=2/(3b)$. Then
+\[
+ \begin{aligned}
+ -\Rea z-\tfrac13\Rea z^3
+ &=-4y^3/3\le c(y^4+b^2y^2)
+   =d_0+d_2\Rea z^2+d_4\Rea z^4,\\
+ (d_0,d_2,d_4)&=c(3/8+b^2/2,\,1/2+b^2/2,\,1/8).
+ \end{aligned}
+\]
+The inequality is $y^2(y+b)^2\ge0$. Use the prime measure with tilt
+$\alpha$ and width $x=.925$. Write
+$J=J_x(0)$, $D=J_x(-\alpha)$ and
+$E_j=\exp(-(jL\gamma)^2/(4x^2))$. The left side after integration is
+at least $J-2/9+o(1)$ by \eqref{eq:prime}. If $\chi^2$ is principal,
+then $\gamma\ne0$, the linear term also sees the conjugate at $-\gamma$
+and the cubic sees the zero at $\gamma$, adding $4JE_2/3$. If $\chi^4$
+is principal the cubic sees the conjugate at $-\gamma$, adding
+$JE_4/3$. The two cubic occurrences are distinct when both apply.
+By \eqref{eq:gauss} the right side is at most $d_0D$ plus $d_jDE_j$
+for each principal even power, up to $o(1)$. At $\alpha=.430$ the
+certificate checks
+\[
+ d_0D+2/9<J,\qquad d_2D<4J/3,\qquad d_4D<J/3 .
+\]
+These persist below $.430$, proving the exclusion.
+
+\subsection{A leading real zero}\label{sec:real}
+
+Write $\chi_1$ for the first character. Let $h$ be the smallest remaining
+parameter through $T'$ in the enlarged list. To prove a floor $h_0$ we
+need only consider $h\le h_0$. At the next zero of $\psi$ at height
+$\gamma$ use on the units the nonnegative polynomial
+\[
+ (1+\chi_1(n))(1+\Rea(\psi(n)n^{-i\gamma})).
+\]
+For a test from \sect{sec:response} with $f(0)=1$ at shift $h$ put
+$D=F(-h)-F(\alpha-h)$. For $\psi\ne\chi_1$, \eqref{eq:prime} gives
+\begin{equation}\label{eq:different}
+ 0\le D+1/2-F(0)+o(1).
+\end{equation}
+Indeed $\chi_1\psi$ could equal $\chi_1$ only for principal $\psi$, which
+is absent. If $\psi=\chi_1$ the fourth term is principal. Its combination
+with the translated leading response is at most $D$ by the triangle
+inequality on the nonnegative difference in the integrand. Hence
+\begin{equation}\label{eq:same}
+ 0\le 2D+1/3-F(0)+o(1).
+\end{equation}
+This covers another copy at height zero. For a minimum taken just within
+the leading packet the distinct-character product has bounded conductor
+and \eqref{eq:different} holds with $1/3$ in place of $1/2$. Only the
+first and next character need the local floor. The integral
+$D=\int f(t)e^{ht}(1-e^{-\alpha t})\dd t$ increases with $h,\alpha$.
+
+For the same character we can improve the comparison when $h\le.860$.
+Take $x=1.5$, $J=J_x(0)$ and $E=\exp(-(L\gamma)^2/(4x^2))$.
+Retain the next occurrence in the height-zero test too. This subtracts
+$JE$. In the translated test, bounding the added tilt in modulus gives
+\[
+ \Rea J_x(\alpha-h+iL\gamma)\ge JE-(J_x(\alpha-h)-J).
+\]
+The principal term is at most $J_x(-h)E$ by \eqref{eq:gauss}. Adding
+all terms yields
+\[
+ 0\le1/3+(1+E)(J_x(-h)-2J)+o(1),
+\]
+excluded by the certified inequality at $.860$. The argument works at
+$\gamma=0$ for two labeled occurrences as well.
+
+For $\alpha\in[.015,.510]$ the case R records in \texttt{verify.py}
+specify upper endpoints $b$ and floors $t_0$. At $\alpha=b$, $h=t_0$
+the listed Gaussian widths contradict \eqref{eq:different}. For
+$t_0>.860$ the certificate also contradicts \eqref{eq:same} with
+$x=1.620$. Below or at that cutoff the preceding improvement suffices.
+Consequently each such record has just one leading occurrence and the
+remaining parameters are at least $t_0$.
+
+\section{From the weights to the packet bound}\label{sec:finite}
+
+In this section write $f(t)=e^{-At}$. We first separate the small real
+case because its margin is proportional to $\alpha$.
+
+\subsection{Small real parameters}\label{sec:tiny}
+
+Suppose $c_0\le\alpha\le.0001$ and set $D_1=\log(1/\alpha)>9.21$.
+The remaining parameters are at least $.85D_1$ globally and $1.1D_1$
+in the first packet. Indeed, in \eqref{eq:different} take the triangle
+$(1-t/r)_+$ with $r=1.1$, and for the local version and \eqref{eq:same}
+take $r=.8$. At the proposed $h=gD_1$,
+\[
+ D\le\alpha\int_0^r t(1-t/r)e^{ht}\dd t
+ \le \frac{\exp(-(1-gr)D_1)}{(gD_1)^2}
+\]
+since $t(1-t/r)\le r-t$. At $D_1=9.21$ these bounds give strict
+contradictions, which persist for larger $D_1$. Take the least remaining
+parameter within the first packet for the local comparison. Proving
+this stronger floor first covers the global same-character case.
+All shifts stay bounded since $c_0$ is fixed.
+
+Remove the leading occurrence and let $s_i$ be the remaining sums of
+$f$ in the packets, with packet one leading. Apply \sect{sec:detector}
+locally, then weighted Cauchy locally followed by the global $Z$ bound.
+This gives
+\[
+ s_1\le\frac{f(1.1D_1)}{V(1.1D_1)}+o(1),\qquad
+ \sum_i s_i^2\le\frac{f(.85D_1)^2}{V(.85D_1)Z(.85D_1)}+o(1).
+\]
+In fact, in each packet $(\sum f)^2\le(\sum V)(\sum f^2/V)$.
+The whole sum in \eqref{eq:packet} is bounded by
+$1-2A\alpha+2A^2\alpha^2+2s_1+\sum_i s_i^2$. After dividing the
+errors by $\alpha$, both displayed main bounds decrease with $D_1$,
+by \sect{sec:detector} and the exponent checks in \texttt{tiny()}.
+Substituting $9.21$ and lowering the two arguments to $10.12$ and
+$7.82$ gives at most $1-\alpha+o(1)$ for the whole sum.
+
+For $.0001\le\alpha\le.015$ the successive upper endpoints $b$ and
+global and first-packet floors $t,h$ are
+\[
+ \begin{array}{rrr|rrr|rrr}
+ b&t&h&b&t&h&b&t&h\\ \hline
+ .0002&7.05&10.42&.0015&5.76&8.39&.0090&4.40&6.23\\
+ .0004&6.63& 9.76&.0030&5.27&7.61&.0120&4.16&5.84\\
+ .0008&6.19& 9.06&.0060&4.73&6.76&.0150&3.96&5.53
+ \end{array}
+\]
+Read each group downwards. At $b$ use \eqref{eq:different} with width
+$1.510$ and \eqref{eq:same} locally with $2.300$. The latter exclusion
+covers the stronger local distinct-character comparison as well.
+Let $a$ be the preceding endpoint, starting at $.0001$. Write
+$L'=L_{1.8,3}$. Up to $o(1)$,
+\[
+ \begin{aligned}
+ s_1&\le y=\min\left\{\frac{f(h)}{V(h)},\
+ \sup_{v\ge h}\frac{f(v)}{.32V(v)+(.68/16)L'(v)}\right\},\\
+ \sum_{i\ne1}s_i^2&\le z=\min\left\{\frac{f(t)^2}{V(t)Z(t)},\
+ \sup_{v\ge t}\frac{f(v)^2}{Z(v)(.30V(v)+.70L'(v))}\right\}.
+ \end{aligned}
+\]
+Equation~\eqref{eq:shift} supplies the factor $16$ in the first packet.
+Elsewhere shift $3$ is valid without loss. Apply the same Cauchy argument
+as above. Cells of width $.01$ through $12$, followed by tails using
+only the exponential weights, give $(f(a)+y)^2+z<1-a/2$.
+This proves \eqref{eq:packet} for these cases.
+
+\subsection{The remaining cases}\label{sec:cases}
+
+In \texttt{verify.py} a record header gives the case, $a,b,t_0$, the
+width of a bin for a minimum and the original search step in thousandths,
+then an allowance $b_0$ and two coefficients $w,z$ in billionths.
+Each subsequent row gives $h,x,y$ in thousandths, an integer $m$ and
+a coefficient $c'$ in billionths. Only the checking mesh, which may
+refine down to $.001$, matters to the proof. Case H has all
+$\lambda\ge.510$. Otherwise $\alpha\in[a,b]$ and the occurrences after
+the leading one or pair have $\lambda\ge t_0$.
+The function \texttt{coverage()} checks contiguous coverage and the
+comparisons of \sect{sec:first}. For clarity the data for case R are
+given here, with $x$ the width in \eqref{eq:different}.
+\[
+ \begin{array}{rrrr|rrrr}
+ a&b&t_0&x&a&b&t_0&x\\ \hline
+ .015&.021&3.660&1.470&.165&.205&1.510&1.240\\
+ .021&.030&3.340&1.450&.205&.250&1.320&1.200\\
+ .030&.040&3.070&1.430&.250&.300&1.150&1.170\\
+ .040&.058&2.720&1.390&.300&.350& .967&1.100\\
+ .058&.080&2.420&1.360&.350&.400& .860&1.100\\
+ .080&.125&1.990&1.310&.400&.455& .780&1.070\\
+ .125&.165&1.710&1.270&.455&.510& .680&1.040
+ \end{array}
+\]
+
+Each row is one global application of \eqref{eq:marked} at shifts $h,a$,
+widths $x,y$ and the indicated $m$. Denote the first weight by $U(t)$ and
+write
+\[
+ U^+(t,r)=
+ \frac{\bigl((R(t)+dR(r))_+^2-(1+d)^2c^2\bigr)_+}{B}
+\]
+for a subsequent weight when the minimum is at most $r$. Both decrease
+in $t$. We assign the weights as follows.
+
+\begin{enumerate}
+\item A leading packet has $n=1$ mark for R or each separate A packet,
+and $n=2$ for T. Set $[l,r]=[a,b]$. For other minima below $2.4$,
+partition from $t_0$ using the stated bin width, ending the last bin at
+$2.4$. Mark one minimum. For minima at least $2.4$ without a designated
+leader take $n=0$ and $l=2.4$.
+
+\item Include the entire packet in a row if $h\le l$. In a leading packet
+with one mark and $l<h\le t_0$, include just the leading occurrence.
+Retain it explicitly even if earlier, with no starred partner in this test.
+Otherwise omit the packet. Make these choices for the whole list at once.
+The shift $a$ for quotients is justified by the full rectangle. For
+unmarked packets use the weaker $U$ throughout. Discard Gaussian weights
+for $t>3.6$.
+
+\item Assign the marks a total $H$ consisting of the allowance,
+$n(wW(r)+zZ(r))$, and for each row including the marks
+$c'[U(r)+(n-1)U^+(r,r)]$. The allowance is $b_0$ on R or T, $b_0/2$
+on each leading A packet and zero otherwise. Unmarked packets have $H=0$.
+Assign each remaining occurrence
+\[
+ G(t)=wW(t)+zZ(t)+\sum_{h\le l}c'U^+(t,r),
+\]
+using $U(t)$ instead for $n=0$. The total assigned to the entire list is
+at most $b_0+w+z+\sum c'+o(1)$. No allowance is needed for an absent
+pair.
+\end{enumerate}
+
+For a positive local weight $\ell$ of sum at most $u+o(1)$ on the
+remainder, put $p=n f(l)$. It suffices to prove
+\begin{equation}\label{eq:cert}
+ p^2\le H,\qquad
+ \left(p+\frac{u f(t)}{\ell(t)}\right)^2
+ \le H+\frac{uG(t)}{\ell(t)}\quad(t\ge t_*).
+\end{equation}
+Indeed average the second inequality with masses $\ell(t)/u$, filling
+unused probability at zero increment with the first inequality.
+Jensen's inequality bounds the square of the packet sum by
+$H+\sum G(t)+o(1)$. A rescaling by $1+o(1)$ is harmless on bounded
+lists because the exponential part makes $\ell$ strictly positive on
+the fixed compact range. With no marks \eqref{eq:cert} becomes
+$\ell G\ge f^2$.
+
+Write $L_x=L_{x,l}$ and $M_x=M_{x,a}$. A hat on $F$ means
+$F/(1-F(r))$ with the subtracted value rounded down. Removing one mark
+makes its sum on the remainder at most $1+o(1)$. For a convex combination
+on the whole packet take $u=1-n\ell(r)$ with $\ell(r)$ rounded down.
+Combinations directly on the remainder use $u=1$. The following choices
+specify every local test.
+
+\begin{description}
+\item[Case R.] On the remainder use
+\[
+ (1-v-g)\widehat L_{1.13}+gV+(v/16)L_{1.8,\min(3,t_0)}.
+\]
+Take $(v,g)=(.17,.21)$ for $a<.09$ and $(.02,.09)$ otherwise.
+This uses \eqref{eq:shift}.
+
+\item[Case A.] On the remainder use
+\[
+ v\widehat L_{1.20}+.08V+.09\widehat L_{.75}
+     +(.83-v)\widehat M_{.90}.
+\]
+Take $v=.56$ for $a<.365$ and $.51$ otherwise.
+
+\item[Case T.] Use $.967L_{1.12}+.033V$ on the whole packet.
+There is an additional local exclusion. If
+$2L_{1.15}(b)+L_{1.15}(t)>1$, a third occurrence through $t$ is
+impossible by \sect{sec:local}, even for different characters.
+Increase the starting point from $t_0$ by thousandths while the strict
+test holds at the new point. This improves only the remainder floor in
+that packet.
+
+\item[Other marked packets.] Use $(1-v-g)L_x+gL_{.85}+vV$ on the
+whole packet. For $l<.68$ take $x=1.19$, $v=.037$, $g=0$.
+Otherwise take $x=1.34+.30(l-.68)$ rounded to the nearest thousandth
+with ties up. Use $v=.055,.052,.050,.058$ on successive intervals cut
+at $.70,1,1.65$, and $g=.067,.045,.020,0$ with cuts $.75,1.20,1.65$.
+At equality use the later value.
+
+\item[Unmarked packets.] Use $.85L_{2.13}+.15V$ at shift $2.4$.
+\end{description}
+
+The starting point $t_*$ is $t_0$ for leading packets with the stated
+increase in T, $l$ for other marked packets and $\max(2.4,t_0)$ without
+marks. Once \eqref{eq:cert} is verified, summation proves
+\eqref{eq:packet} since every record costs less than $.999$ and
+$c_0\le.0001$.
+
+\subsection{Exact arithmetic and coverage of the continuum}\label{sec:arithmetic}
+
+The file \texttt{verify.py} contains the entire certificate. A floating-point
+linear program with successively added violated constraints was used to
+find it. Verification uses integer and rational arithmetic with outward
+rounding at scale $10^{42}$. We give the error bounds in detail.
+
+\paragraph{Elementary functions.}
+For $|t|\le512$ evaluate $\exp(t/2^{14})$ through order $18$ with error
+at most twice the magnitude of term $19$, then square $14$ times.
+Quadrature uses a lookup table rounding the exponent up or down on the
+grid $2^{-19}$, combining a multiple of $4096$ grid steps and a
+nonnegative remainder. Directed products give the table entries.
+Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$, consecutive alternating sums and
+integer square roots enclose $\sqrt\pi$.
+
+\paragraph{Gaussian transforms.}
+For $0\le u\le9$ at hundredths, enclose $J_1(u)$ by integrating the
+Taylor polynomials of orders $281$ and $280$ for $e^{-ut}$ against
+$e^{-t^2}$. The remainders have fixed signs and term magnitudes obey
+$2jT_j=u^2T_{j-2}$. To interpolate from $u$ down by $0\le v<.01$,
+use the moments $A_j$ of $t^j/j!$ against $e^{-t^2-ut}$. They satisfy
+\[
+ 2A_1=1-uA_0,\qquad 2jA_j=A_{j-2}-uA_{j-1}\quad(j\ge2).
+\]
+The degree-five interpolant has nonnegative error at most $2v^6/720$,
+since the sixth Gaussian moment on the half-line is less than two.
+Reflection $J_1(-u)=\sqrt\pi e^{u^2/4}-J_1(u)$ and rescaling give the
+other values. Positive-argument local weights beyond the interpolation
+range may be weakened to zero.
+
+\paragraph{Quadrature for the centered integral.}
+In \eqref{eq:center} write $F=f_{x,h}$, $R=g/F$ and
+$P=F/(R+m\omega)$. To the right of
+$1/3$ on $[u,v]$ one has $(\log P)''\ge-K$ with
+\[
+ K=6+\tfrac14\max\{3v,3+1/(u-1/3)\}^2 .
+\]
+Indeed the log second derivative of the denominator is the weighted
+mean of the log second derivatives plus the weighted variance of the
+slopes. The mean is at most $2x^2$. The slope of $\log R$ lies between
+$-2.4$ and $2.645v$, that of $\log\omega$ between $0$ and $1/(u-1/3)$,
+and $x\le1.15$. On the left $K=6$ suffices. The generated grid checks
+$K(v-u)^2/8\le1/9000$ using an integer upper bound. Convexity after
+adding $Kt^2/2$ bounds $\log P$ by its chord plus $1/9000$.
+Weighted arithmetic--geometric mean then bounds the integral by
+$9000/8999$ times the upper trapezoid. The gap of length $24/(3\cdot2^{25})$
+just right of $1/3$ has $P\le e^{4.8\cdot.34}<6$. After $10$ use the
+tangent to the exponent in
+$\exp(-(2x^2-y^2)t^2+(2h-a)t)$, whose slope there is negative.
+For $m=0$, $x=y$ one has $I=J_x(a-2h)$ directly.
+Use the same upper $I,D$ in the entire weight formula, including $d$.
+The method \texttt{Test.resp} uses six times the response in scaled units.
+
+\paragraph{Cell tests and tails.}
+On a cell take lower bounds $e,g$ on $\ell,G$ from the right endpoint
+and an upper bound $f$ on the target from the left. Check
+\[
+ (pe+uf)^2\le(He+ug)e .
+\]
+Together with $p^2\le H$ this suffices by convexity of
+$(p+yf)^2-yg$ on $0\le y\le u/e$. Bisect any failed cell, so a successful
+return covers the entire interval through $12$. Above $12$ retain only
+the $V$ part locally, ignoring $G$ for marked packets and retaining only
+the exponential weights globally otherwise. The ratios in
+\sect{sec:detector} decrease. Every positivity test needed to normalize
+a weight is checked. Omitting any row early at large $t$ when lower
+bounding $G$ is safe by nonnegativity.
+
+There are $35$ records, $1{,}386$ Gaussian rows and $7{,}522$ packet
+ranges. The largest cost is
+\[
+ \frac{998000031}{1000000000}=0.998000031<0.999 .
+\]
+This proves the finite assertions of Sections~\ref{sec:first} and
+\ref{sec:finite} with the stated published first-zero data. Together
+with the small real case this completes the proof of
+Proposition~\ref{prop:packet}.
+
+\paragraph{Separate lift checks.}
+The routine \texttt{lift\_examples} checks $3{,}860$ cases of
+\sect{sec:lifts} for $5^2,5^3,5^5,7^3$. It compares the exact additive
+coordinate on the lifts with its linear or quadratic expression and
+computes the squared norm as a polynomial in a primitive root of unity.
+At order $p^j$ the coefficient vector of the difference from the claimed
+norm must be constant on each class modulo $p^{j-1}$, by the cyclotomic
+polynomial. The examples include the degenerate case with no cancellation
+in the final digit. The uniform argument is the proof of
+Lemma~\ref{lem:short}.
+
+\section{Density estimates for the Fourier model}\label{sec:density}
+
+Return to $X$ and write
+\[
+ u_i=(1-\beta_i)\log X,\qquad T_i=1+|\gamma_i|,\qquad
+ r_i=\cond(\chi_i),\qquad b_*=10^{-7}.
+\]
+The model list consists of primitive zeros with $u_i\le b_*\log X$ and
+$r_iT_i\le X^{.52}$, with sign $-1$, and the pole $\rho=1$ of conductor
+one with sign $+1$. The full box $r_i,T_i\le X^{.52}$ has
+$\ll\exp(3.2U)$ occurrences with $u_i\le U\le b_*\log X$ by Jutila.
+Even this box has at most $X^{.000001}$ entries for large $X$.
+
+A unit interval contains $O(\log(2r_i(T_i+2)))$ zeros of one function.
+More locally, within $1/\log X$ of $t$, $|t|\le2X^{.52}$, one function
+has $O(1+U)$ zeros with $u_i\le U$. At $1+(1+U)/\log X+it$ the sum
+of the real reciprocal zero kernels is $O(\log X)$ by the completed
+logarithmic derivative, Stirling and the absolute Dirichlet series
+bound, including the possible pole term. Each indicated zero contributes
+$\gg\log X/(1+U)$. This also absorbs multiplicities into any strict
+exponential slack below.
+
+\subsection{Restricted quotient conductors}\label{sec:restricted}
+
+Consider a list in the full box with $u_i\le U$, $T_i\le X^t$ and all
+quotient conductors at most $X^v$. We use the following log-free bounds,
+without requiring a common modulus. The parameter $p$ is a margin in
+the lengths of the character sums.
+\begin{equation*}
+ \begin{array}{ccc|c}
+ v&t&p&\text{Upper bound up to a constant}\\ \hline
+ 1.04&.05&.157&\exp(1.70U)\\
+ 1.04&.00001&.001&\exp(1.06U)\\
+ .0001&.00001&.001&\exp(.36U)\\
+ .51&.00001&.001&\exp(.71U)
+ \end{array}
+\end{equation*}
+Separate $\zeta$ by Jutila at modulus two. Its bound fits each row since
+$2.001t$ is below the displayed exponent. For the other characters repeat
+the proof through \eqref{eq:weighted} with base $X$, keeping $\eps$
+fixed. Replace $\phi_0,b$ by $A_0,B_0$ and set
+\[
+ A_0=.52/3+p,\qquad B_0=v/3+p,\qquad x=y=z=\eps=.0002 .
+\]
+
+Here are the uniform estimates justifying this step. The tail in
+\eqref{eq:detect} starts beyond $X^{A_0+\eps}$ after division by the lcm.
+In the quadratic expansion distinct-character sums start beyond
+$X^{B_0+\eps}$. Burgess from \sect{sec:inputs} saves a factor
+$X^{p/3-\eps_1}$ in both for any fixed sufficiently small $\eps_1>0$.
+On induction to an lcm impose additional unit conditions by
+inclusion-exclusion. Applying Burgess to each divided length only
+decreases its $2/3$ power and costs a divisor bound, also for short
+partial intervals by using the full dyadic length. Partial summation
+through $X^{10}$ loses at most $X^{t+20b_*+o(1)}$, with logarithmic
+losses from lcm reciprocals. Beyond $X^{10}$ periodicity suffices in
+\eqref{eq:detect}. Each error is $O(X^{-.0002})$ before summing the list.
+
+In same-character squares drop the coprimality restriction. For
+$\Theta=B_{3/2,X^x}$ count multiples of lcms directly to obtain
+\[
+ \sum_{n\le N}\Theta(n)^2=a_\Theta N+O(X^{2x}),
+ \qquad a_\Theta\ll1/\log X
+\]
+by letting $N$ grow in \eqref{eq:graham}. This prevents the height from
+multiplying a logarithmic error. Partial summation costs
+$O(X^{2x-u+t+2b_*+o(1)})$ per pair, with $u\ge B_0+2x+\eps$ the
+starting parameter of \sect{sec:detector}. This saves a power after
+summation. The main integral has coefficient $a_\Theta\log X=O(1)$.
+The first Cauchy factor is $O(1)$ by \eqref{eq:graham}.
+
+With all weights one and $N_0$ occurrences, averaging the start as in
+\sect{sec:detector} now gives
+\[
+ N_0^2\ll e^{2(A_0+B_0+3x+y+z+2\eps)U}
+ \sum_{i\sim j}\frac1{1+((\gamma_i-\gamma_j)\log X)^2}+o(1).
+\]
+Each $D$ factor is bounded by its length and by $2/|\Ima Z|$.
+Each row sums to $O(1+U)$ by the local zero count. The exponent is
+strictly below the tabulated one in all four rows, absorbing the
+polynomial loss.
+
+For the model list, uniformly for $0\le U\le b_*\log X$,
+\begin{equation}\label{eq:modelcount}
+ \#\{i:u_i\le U\}\ll(1+\log X)^2 e^{1.99U}.
+\end{equation}
+Use the first row through $T_i\le X^{.05}$. For larger $T_i$, in a dyadic
+box meeting $r_iT_i\le X^{.52}$ the upper endpoints satisfy
+$R^2T\ll X^{2\cdot.52-.05}$. Jutila gives exponent $2.001\cdot.99<1.99$.
+This explains the choice of spectral cutoff. At bounded $U$ the full-box
+bound is log-free.
+
+\subsection{One fixed modulus}\label{sec:fixed}
+
+For $d\ge1$, $T\ge2$ and $1/2\le\sigma\le1$ we use
+\begin{equation}\label{eq:fixed}
+ \sum_{\chi\bmod d}N(\sigma,T,\chi)
+ \ll_\eps(dT)^{(5/2)(1-\sigma)+\eps}.
+\end{equation}
+For $\sigma\ge4/5$ this follows from Jutila. We give the Montgomery
+argument \cite{Mont} below that point to make explicit the single power
+of $d$. Put $P=d(T+2)$. Losses $P^{O(\eps)}$ may be made arbitrarily
+small.
+
+For samples one apart on each character, through height
+$2T+\log^2P+10$, the sum over samples of
+$|\sum_{n\asymp N}a_n\chi(n)n^{-it}|^2$ is
+$\ll P^\eps(P+N)\sum|a_n|^2$ for polynomial lengths. Integrate first
+over a slightly enlarged interval. Orthogonality forces
+$m\equiv n\bmod d$, and the off-diagonal kernel is $O(N/|m-n|)$.
+The factor $\varphi(d)$ is absorbed by spacing $d$ in the harmonic sum.
+A value of the square is at most its integral over a unit interval
+containing it plus the integral of its absolute derivative there.
+Cauchy's inequality and the same estimate with a logarithm in the
+coefficients justify sampling. Maximal partial intervals cost logarithms
+by dyadic decomposition, summing squared norms of disjoint pieces at
+each level.
+
+The corresponding fourth moment of $L(1/2+it,\chi)$ is
+$\ll P^{1+O(\eps)}$. Group by primitive conductor $r\mid d$, paying
+$P^{o(1)}$ for missing Euler factors and divisor counts. The smooth
+approximate functional equation gives two polynomials through
+$P^{1/2+\eps}$, with negligible tail, root factors of modulus one and
+weights of variation and supremum $O(P^\eps)$ on dyadic intervals.
+Shift the weight integral with kernel $e^{s^2}/s$ to $\Rea s=\eps$
+or a large positive constant and use Stirling, also for the first
+logarithmic derivative of the weight. Polar terms for $\zeta$ are bounded.
+After partial summation decompose the variable intervals into dyadic
+pieces. H\"older's inequality costs logarithms. Square the polynomial
+on each piece and apply the sample inequality at modulus $r$ and length
+at most $P^{1+2\eps}$. Its squared coefficient norm is
+$\ll P^{o(1)}(\sum_{\mathrm{piece}}1/n)^2$ by the divisor bound. These
+norms sum to $P^{o(1)}$ at each level. This proves the fourth moment,
+also for common shifts of the sample points in the stated range.
+
+Select a one-spaced subset per character at cost $O(\log P)$ using the
+unit-interval count. For $\sigma\le1/2+\eps$ the total count suffices.
+Otherwise put
+\[
+ M(s)=\sum_{n\le P}\mob(n)\chi(n)n^{-s},\qquad
+ Y=P^{3/(2(2-\sigma))}.
+\]
+At a zero $\rho$ smooth the coefficients of $LM$ by $e^{-n/Y}$ at
+$s=\rho$. The $n=1$ term is $1+o(1)$, subsequent terms through $P$
+vanish and the part beyond $Y\log^2P$ is negligible. Shift the Mellin
+contour to real part $1/2-\beta$ in the integration variable. The residue
+at zero vanishes. A principal pole costs negligibly after dropping
+$O(\log^3 P)$ principal zeros at $|\gamma|\le\log^2P$. Gamma decay cuts
+the integral at $\log^2P$. Thus each remaining sample has either a dyadic
+polynomial of size $\gg1/\log P$ from $P<n\le Y\log^2P$ or
+\[
+ 1\ll_\eps Y^{1/2-\sigma}
+  \int_{|v|\le\log^2P}|LM(1/2+i\gamma+iv)|\dd v .
+\]
+For the first type the maximal inequality and partial summation of
+$n^{\sigma-\beta}e^{-n/Y}$ give
+$\ll P^{O(\eps)}(P^{2-2\sigma}+Y^{2-2\sigma})$ points.
+For $R'$ points of the second type, H\"older's inequality with the fourth
+moment of $L$ and second of $M$ gives
+\[
+ R'\ll P^{3/4+O(\eps)}(R')^{1/4}Y^{1/2-\sigma}.
+\]
+Both counts are $\ll P^{3(1-\sigma)/(2-\sigma)+O(\eps)}$.
+Through $\sigma=4/5$ this proves \eqref{eq:fixed}.
+
+\section{Bilinear approximation on the exceptional spectrum}\label{sec:spec}
+
+All integrals on the frequency circle use normalized Lebesgue measure.
+Choose $w\ge0$ smooth, supported in $(1/4,5/4)$ and identically one on
+$[.4,1.1]$. Define
+\[
+ \begin{aligned}
+ S(\alpha)&=\sum_n\Lambda(n)w(n/X)e(n\alpha),\\
+ I_i(v)&=\int_0^\infty w(x/X)x^{\rho_i-1}e(vx)\dd x .
+ \end{aligned}
+\]
+For $r_i\mid q$ induce $\chi_i$ to $\chi_{i,q}$ and put
+\[
+ C_i(a,q)=\frac1{\varphi(q)}
+       \sum_{x\bmod q}\overline{\chi_{i,q}(x)}e(ax/q).
+\]
+At a reduced $a/q$, with $q=r_i b$, this vanishes unless $b$ is
+squarefree and coprime to $r_i$. Otherwise its modulus is
+$\sqrt{r_i}/\varphi(q)$ by the induced Gauss sum formula.
+With $R=X^{.005}$ and signs $\epsilon_i$ from \sect{sec:density}, put
+\[
+ G(\alpha)=\sum_i\epsilon_i\sum_{b\le R}
+ \sum_{\substack{a\bmod r_i b\\(a,r_i b)=1}}C_i(a,r_i b)
+ \sum_{m\in\Z}I_i\left(\alpha-\frac{a}{r_i b}-m\right).
+\]
+
+Let $p_n$ be a probability on integers of $[X,2X]$ with
+$\sum p_n^2\le X^{-.49}$. Write
+\[
+ Z(\alpha)=\sum_n p_n e(-n\alpha),\qquad
+ |Z(\alpha)|^2=\sum_h\rho(h)e(h\alpha).
+\]
+The coefficients $\rho(h)$ are nonnegative, sum to one, vanish for
+$|h|>X$, and satisfy $\rho(0)\le X^{-.49}$. Put
+$\nu=10^{-14}$, $\eta=X^{-\nu}$ and $\calE=\{\alpha:|Z(\alpha)|\ge\eta\}$.
+Then $|\calE|\le X^{-.49+2\nu}$ and for every $v$,
+\begin{equation}\label{eq:spectrum}
+ \sum_{a\bmod d}|Z(a/d+v)|^2\le d\sum_{d\mid h}\rho(h).
+\end{equation}
+Summing over $d\asymp D$ costs
+$\ll X^{o(1)}(D+D^2X^{-.49})$ by the divisor bound for nonzero $h$.
+Our aim is to prove, for some fixed $c>0$,
+\begin{equation}\label{eq:approx}
+ \left|\int_0^1(S^2-G^2)Z\dd\alpha\right|\ll X^{1-c}.
+\end{equation}
+
+\subsection{Overlaps}\label{sec:overlaps}
+
+For $0\le\beta_i\le1$ the second derivative test on $x/X$ gives
+$|I_i(v)|\ll Xe^{-u_i}/\sqrt{T_i}$, using the trivial estimate at bounded
+heights. When $X|v|$ exceeds a sufficiently large multiple of $T_i$,
+repeated integration by parts gives
+$\ll_D Xe^{-u_i}(X|v|)^{-D}$. Each translated peak may therefore be cut
+at width $X^{.0001}T_i/X$ with negligible error. For fixed $i,b$ the
+supports are disjoint since $r_i bT_i\le X^{.525}$.
+
+Two grids of denominators $q,r$ have at most $2qrD$ pairs of points of
+nonzero circular distance at most $D<1/2$. Their difference grid has
+step $1/[q,r]$ and multiplicity $(q,r)$, with zero removed. For one
+pair of indices and two fixed cofactors use the longer width for distances
+and the shorter for intersection length. The integral of all noncoincident
+absolute products is
+\[
+ \ll X^{.0002+o(1)} R^2\sqrt{r_iT_i r_jT_j}.
+\]
+Even after summing both cofactors and all pairs of indices this is
+$O(X^{.55})$. At coincident reduced centers in the full mean square,
+summing over numerators kills different primitive characters by
+orthogonality. For the same character, Plancherel and integration by
+parts in $\log(x/X)$ give
+\[
+ \left|\int_{\R} I_i(v)\overline{I_j(v)}\dd v\right|
+ \ll Xe^{-u_i-u_j}(1+|\gamma_i-\gamma_j|)^{-2}.
+\]
+The last kernel sums logarithmically per row. The coefficient multiplier
+is at most $r_i/\varphi(r_i b)\ll X^{o(1)}/b$. Thus \eqref{eq:modelcount}
+and twice the product bounded by the sum of squares yield
+\begin{equation}\label{eq:norm}
+ \int|G|^2\ll X^{1+o(1)},\qquad
+ \int|G_{u_i>h\log X}|^2\ll X^{1-.01h+o(1)}
+\end{equation}
+for fixed $0<h<b_*$. Also $\int|S|^2\ll X\log X$.
+
+\subsection{A window at fixed modulus}\label{sec:window}
+
+For $X^{.212}\le N\le X^{.43}$ and $1\le d\le X/N$ let
+\[
+ \mathcal W(d,N)=\{\alpha:\|d\alpha\|\le X^{.0005}/N\},
+\]
+where $\|\cdot\|$ is distance to an integer. We claim
+\begin{equation}\label{eq:window}
+ \int_{\calE\cap\mathcal W(d,N)}|S-G|^2\dd\alpha
+ \ll X^{1-10^{-9}}.
+\end{equation}
+
+Write $\alpha=a/d+v$ with all numerators. The height
+$T_d=X^{.790}/d$ is at least $X^{.002}$ and
+$X|v|/T_d\le X^{-.0015}$. Expand $e(an/d)$ on the units in characters
+modulo $d$ with coefficients $C(a,d)$ as above, including for nonreduced
+$a$. Prime powers at primes dividing $d$ cost $O(\log^2 X)$. For each
+character the smooth explicit formula gives the pole if principal,
+minus the sum of $I_\rho(v)$ through height $T_d$, with error
+$O(\log^2X)$.
+
+Indeed shift the Mellin integral of the primitive logarithmic derivative
+against the test to real part $-1/2$. A possible trivial zero at zero
+contributes $O(1)$. The new integral is
+$O(X^{-1/2}(1+X|v|)^{1/2}\log^2X)$ by Plancherel in log coordinates
+through height $C(1+X|v|)$, then by integration by parts. The functional
+equation bounds the logarithmic derivative on that line. Take horizontal
+contours avoiding zeros by the usual logarithmic derivative estimate and
+let their heights grow. Zeros above $T_d$ are negligible by the same
+integration by parts in log coordinates and the unit-interval count.
+Deleted Euler factors cost $O(\log^2X)$.
+
+At fixed $v$ the sum over all $a$ of the squares of the transformed
+character errors is $d/\varphi(d)$ times the sum of their squares by
+additive and character orthogonality. The errors are negligible after
+integration. Discard zeros $u>b_*\log X$, extending each character's
+$v$-integral to the full line and using the Plancherel row bound of
+\sect{sec:overlaps}. For $\beta\ge1/2$ a unit layer starting at $u$ has
+$\ll_\eps X^{.790\eps}\exp(1.975(u+1))$ entries by \eqref{eq:fixed}.
+Against $e^{-2u}$ this costs $\ll X^{1-.02b_*+o(1)}$ for sufficiently
+small $\eps$. For $\beta<1/2$ use $O(dT_d\log X)$ entries with the
+factor $X^{-1}$.
+
+At a numerator reduced to $a'/q$, $q\mid d$, summing over unit fibers
+shows that only $r_i\mid q$ contribute and that their coefficients are
+$C_i(a',q)$. Among the remaining zeros those with $r_iT_i>X^{.52}$
+cost at most $X^{1-.52/2+o(1)}$ each pointwise by the peak and Gauss
+bounds. Their number at this $d$ is at most $X^{.000001}$ by
+\eqref{eq:fixed} or Jutila. Squaring and multiplying by $|\calE|$ saves
+a power since $.52+.49>1$. For $r_iT_i\le X^{.52}$ but $q/r_i=b>R$,
+integrate and sum the individual squares over reduced numerators at $q$.
+Plancherel costs $\ll X^{1+o(1)}/b$ per index. The triangle inequality
+over the list and the divisors of $d$ suffices. Aligned model indices
+above $T_d$ have negligible tails.
+
+Finally, peaks centered elsewhere contribute little. With
+$z=X^{.0005}/N$ and $U=X^{.0001}T_i/X$, there are at most
+$2qd(U+z/d)$ nonaligned center pairs at fixed $i,b,q=r_i b$, with
+intersection lengths at most $2\min(U,z/d)$. The measure is $O(qUz)$,
+so the squared cost is $\ll X^{1+.0001+o(1)}z/b$. Supports for fixed
+$i,b$ are disjoint. Summing norms over at most $X^{.000001}$ indices
+and $b\le R$ still saves a power. Together these estimates prove
+\eqref{eq:window}.
+
+\subsection{Deletions and Type I sums}\label{sec:typeone}
+
+Set $\lambda_0=10^{-10}$ and $h_0=10^{-12}$. Remove from $\calE$ the
+windows $\mathcal W(d,X^{.25})$ for $d\le X^{\lambda_0}$ and for
+$d=r_i b$ with $u_i\le h_0\log X$, $b\le X^{\lambda_0}$.
+By \eqref{eq:modelcount} there are at most $X^{2\lambda_0}$ such
+windows and all $d\le X^{.75}$. Their total squared error saves a
+power by \eqref{eq:window}. Call the remaining set $\calE'$.
+
+On $\calE'$ the integral of $|G|^2$ saves a power relative to $X$.
+Above $h_0\log X$ use \eqref{eq:norm}. Below it the removed windows
+cover all peaks for $b\le X^{\lambda_0}$ since $r_i b T_i\le X^{.525}$.
+For fixed $i$ and $b\asymp B$ with $B>X^{\lambda_0}$, allowing a
+clipped first range, \eqref{eq:spectrum} gives
+\[
+ \sum_{b\asymp B}\sum_{\substack{a\bmod r_i b\\(a,r_i b)=1}}
+  \ind_{\calE}\left(\frac{a}{r_i b}+v\right)
+ \ll\eta^{-2}r_i B X^{o(1)}(1+BX^{-.49}).
+\]
+Indeed for each nonzero $h$ the number of such $b$ with $r_i b\mid h$
+is $\ll X^{o(1)}$. Multiply by $X^{o(1)}|I_i(v)|^2/(r_i B^2)$ and
+integrate. The individual squares total
+$\ll X^{1+o(1)}\eta^{-2}(1/B+X^{-.49})$. The noncoincident cross terms
+are covered by \sect{sec:overlaps}. Summing norms over the low indices
+suffices since $2\cdot1.99h_0+2\nu<\lambda_0$.
+
+Choose measurably a reduced Dirichlet approximation $\alpha=a/b+v$
+with $b\le\sqrt X$, $b|v|\le X^{-1/2}$, using $\lfloor\sqrt X\rfloor+1$
+in the error denominator. Put $H=b(1+X|v|)$. On $\calE'$ we have
+$X^{\lambda_0}\le H\le 2\sqrt X$ by the short-denominator deletion.
+For dyadic $b\asymp B$, $H\asymp D$, \eqref{eq:spectrum} gives
+\begin{equation}\label{eq:dioph}
+ \int_{\substack{\alpha\in\calE'\\ b\asymp B,\ H\asymp D}}
+ (X/H)^2\dd\alpha
+ \ll X^{1+o(1)}\eta^{-2}(1/D+X^{-.49}),
+\end{equation}
+since the shifts have length $O(D/(BX))$ and $B\ll D$.
+
+Use the Heath-Brown convolution identity with $\mu_0$ the M\"obius
+function truncated at $(2X)^{1/6}$ and $\mathbf{1}$ the constant
+arithmetic function one. Up to $2X$,
+\[
+ \Lambda=\sum_{j=1}^6(-1)^{j-1}\binom6j
+       \log *\mu_0^{*j}*\mathbf{1}^{*(j-1)} .
+\]
+Indeed, with $\delta$ the convolution identity, the sixth convolution
+power of $\delta-\mathbf{1}*\mu_0$ vanishes there. Expand and convolve
+with $\Lambda$, using $\Lambda*\mathbf{1}=\log$.
+Divide variables dyadically. The product of the lower lengths is
+comparable to $X$. There are $O(\log^{12}X)$ blocks, with grouped
+coefficients $\ll X^{o(1)}$ by divisor bounds.
+
+If an unrestricted variable with coefficient one or $\log$ has lower
+length at least $X^{.28}$, group the others as $m\asymp M\ll X^{.72}$.
+Partial summation including $w$ gives the bound
+\begin{equation}\label{eq:typeone}
+ X^{o(1)}\sum_{m\asymp M}\min(X/M,1/\|m\alpha\|)
+ \ll X^{o(1)}(M+H+X/H).
+\end{equation}
+For small $bM|v|$, nonmultiples of $b$ cost $O((M+b)\log(2b))$ by
+spacing, and multiples cost $O(\min(X/b,1/(b|v|)))$, with the natural
+interpretation at $v=0$. Otherwise residues of $ma/b$ farther than
+$CM|v|$ from an integer have the same spacing bound. The other
+$O(\min(b,bM|v|))$ residues move in steps $b|v|$ through $O(1+M|v|)$
+unit intervals. Harmonic summation in each costs
+$O(X/M+\log(2X)/(b|v|))$. Multiplication gives
+$O((bX|v|+M)\log(2X))$ in this case. This proves \eqref{eq:typeone},
+which saves a power in squared integral on $\calE'$ by
+\eqref{eq:dioph} and $2\cdot.72-.49+2\nu<1$.
+
+\subsection{Type II sums and the Fej\'er kernel}\label{sec:typetwo}
+
+All remaining lengths are below $X^{.28}$. Choose a single length
+at least $X^{.212}$ if possible. Otherwise multiply to the first
+crossing of $X^{.212}$, reaching at most $X^{.424}$. This gives a
+group of product $X^{.212}\le N\le X^{.43}$ and complementary
+$M\asymp X/N$. Fourier inversion of $t\mapsto w(\exp t)$ separates
+the weight by modulus-one twists with bounded integrated absolute
+coefficient. The integral triangle inequality reduces matters to
+\[
+ T(\alpha)=\sum_{m,n}a_m b_n e(mn\alpha),\qquad
+ |a_m|,|b_n|\ll X^{o(1)}
+\]
+on full intervals $[M,CM]$, $[N,CN]$, $C=2^{12}$, filling gaps with zeros.
+
+For each $N$ put
+\[
+ B_N(\alpha)=\sum_{h\ne0}\rho(h)
+ \sum_{\substack{n\mid h\\N\le n\le CN}}
+ \ind_{\mathcal W(|h|/n,N)}(\alpha).
+\]
+The coefficient mass is $\ll X^{o(1)}$, and all moduli are at most $X/N$.
+By \eqref{eq:window} the part of $\calE'$ where any
+$B_N\ge X^{-\lambda_0}$ contributes
+$\ll X^{1-10^{-9}+\lambda_0+o(1)}$ to the integral of $|S-G|^2$.
+There are only logarithmically many different dyadic products $N$.
+Write $\mathcal D$ for what remains.
+
+Put $J=\lceil3CM\rceil$ and use the nonnegative Fej\'er kernel
+\[
+ K(t)=\sum_{|j|<J}(1-|j|/J)e(jt)
+     =J^{-1}\left|\sum_{0\le j<J}e(jt)\right|^2 .
+\]
+We claim
+\begin{equation}\label{eq:fejer}
+ \int_{\mathcal D}|T|^2\dd\alpha
+ \ll X^{o(1)}M\eta^{-2}
+ \sup_{\alpha\in\mathcal D}
+ \sum_{N\le l,n\le CN}
+ \int_0^1|Z(\beta)|^2 K(l\alpha-n\beta)\dd\beta .
+\end{equation}
+Pair $T$ with an $L^2(\mathcal D)$ unit vector and use Cauchy's inequality
+in $m$. The first factor in the bound for the square costs $MX^{o(1)}$.
+Majorize the second sum of squares by twice the sum with triangular
+weights over all integer $m$, since $1-|m|/J\ge 2/3$ on the original
+range. Expand. Positivity of the kernel permits absolute values on the
+$b$ coefficients and on the vector factors. By symmetry and
+$2|xy|\le|x|^2+|y|^2$ the result is bounded by the largest row integral
+over $\mathcal D$, where $\ind_{\mathcal D}\le\eta^{-2}|Z|^2$. This
+proves \eqref{eq:fejer} with the $l$ summation intact.
+
+The constant frequency in the row costs $O(N^2X^{-.49})$. Otherwise
+$jn=h\ne0$ with $|j|<J$, and the $l$ sum is
+\[
+ \ll\min(N,1/\|j\alpha\|)
+ \ll N\bigl(X^{-.0005}+\ind_{\mathcal W(|j|,N)}(\alpha)\bigr).
+\]
+After using the divisor bound and $B_N<X^{-\lambda_0}$ the row is
+$\ll X^{o(1)}N(NX^{-.49}+X^{-.0005}+X^{-\lambda_0})$.
+Since $N\le X^{.43}$ and $2\nu<\lambda_0$ this gives a power saving
+against $X$ in \eqref{eq:fejer}. Combining the blocks on $\mathcal D$,
+the model bound on $\calE'$ and the removed parts gives
+$\int_{\calE}|S-G|^2\ll X^{1-c}$. On $\calE$ use Cauchy's inequality
+with the full norms in \eqref{eq:norm}. On its complement use
+$|Z|<\eta$. This proves \eqref{eq:approx}, with $c$ decreased if necessary.
+
+\section{The correlation and its uniform truncation}\label{sec:model}
+
+\subsection{Arithmetic coefficients}\label{sec:coeff}
+
+For primitive $\chi,\psi$ of conductors $r,s'$ put $q_0=[r,s']$.
+For even $n$ define
+\[
+ S(\chi,\psi,n)=
+ \sum_{q_0\mid q}\ \sum_{\substack{a\bmod q\\(a,q)=1}}
+ C_\chi(a,q) C_\psi(a,q)e(-na/q).
+\]
+Write $\frS(n)$ for the two-principal version. Then
+\[
+ \frS(n)=\prod_{p\mid n}\frac p{p-1}
+          \prod_{p\nmid n}\left(1-\frac1{(p-1)^2}\right)\gg1.
+\]
+The quotient $K(\chi,\psi,n)=S(\chi,\psi,n)/\frS(n)$ is the average of
+$\overline{\chi(a)\psi(n-a)}$ over $a\bmod q_0$ with both arguments
+units. Indeed first restrict to $q$ dividing a common multiple $M$ of
+$q_0$. Additive inversion gives $M/\varphi(M)^2$ times the sum of
+these products on permitted residues modulo $M$. Each reduced frequency
+of denominator $q$ contributes zero unless both conductors divide $q$,
+and otherwise the unit fibers have size $\varphi(M)/\varphi(q)$.
+Dividing by the principal version and applying the Chinese remainder
+theorem gives the average. Let $M$ run through factorials. The principal
+factors follow by counting allowed residues. Absolute convergence follows
+from the Gauss sum formula as quantified below.
+
+Write $D=q_0/(q_0,n)$. Then
+\begin{equation}\label{eq:arith}
+ |K|\le1,\qquad K\ne0\ \Longrightarrow\ \cond(\chi\psi)\mid D,\qquad
+ |K|\ll_\eps D^{-1/2+\eps}.
+\end{equation}
+Multiplication by any unit congruent to one modulo $D$ preserves the
+average and multiplies the summand by the conjugate product character.
+This proves the middle assertion. At $P=p^j\parallel q_0$ one character
+is primitive locally. Its transform vanishes at nonunits and has modulus
+$\sqrt P$ on units. The other transform on units has modulus at most
+$\sqrt P$. On units their phases are constant multiples of the
+corresponding characters, so Fourier inversion bounds the local numerator
+by the absolute product-character Gauss sum at $n$.
+All $\varphi(D_p)$ frequencies in the unit orbit of $n$ have the same
+modulus, where $D_p=P/(P,n)$. Parseval bounds it by
+$\sqrt{P\varphi(P)/\varphi(D_p)}$. Divide by $\varphi(P)$ for $p\mid n$
+and by $p^{j-1}(p-2)$ otherwise. For $D_p>1$ the resulting bound is
+$p/(p-1)$ or $p/(p-2)$, respectively, times $D_p^{-1/2}$. In the second
+case $p>2$. Elsewhere use one. Multiplication proves \eqref{eq:arith}.
+
+For truncation to $q/r,q/s'\le R$, nonzero terms occur only at
+$q=q_0 l$ with $l$ squarefree and coprime to $q_0$. The term at $q_0$
+has modulus $\ll X^{o(1)}\sqrt{rs'}/q_0$. The factor at $l$ is
+$c_l(n)/\varphi(l)^2$, where $c_l$ is the Ramanujan sum, by factoring
+the additive transforms over the two coprime moduli and changing
+numerator variables. Uniformly on the block,
+\[
+ \sum_{l\ge1}\frac{\mob(l)^2\sqrt l\,|c_l(n)|}{\varphi(l)^2}
+ \ll X^{o(1)}
+\]
+by convergence away from primes of $n$ and factors $1+O(1/\sqrt p)$
+at such primes. If $q_0/r$ or $q_0/s'$ exceeds $\sqrt R$ the full
+absolute series saves $R^{1/4}$ in the denominator up to $X^{o(1)}$.
+Otherwise every omitted term has $l>\sqrt R$ with the same saving.
+
+\subsection{A real-valued model}\label{sec:realmodel}
+
+With the pole indexed by $0$, put
+\[
+ \begin{aligned}
+ J_{ij}(n)&=\int_0^n w(x/X)w((n-x)/X)
+                  x^{\rho_i-1}(n-x)^{\rho_j-1}\dd x,\\
+ J(n)&=J_{00}(n)\asymp X,\\
+ F(n)&=\sum_{i,j}\epsilon_i\epsilon_j K(\chi_i,\chi_j,n)
+                      \frac{J_{ij}(n)}{J(n)} .
+ \end{aligned}
+\]
+The integrands vanish off the positive support. The plateau of $w$
+gives the lower bound for $J$ uniformly on the block. Conjugation makes
+$F$ real. We have
+\begin{equation}\label{eq:arch}
+ |J_{ij}|/J\ll e^{-u_i-u_j}\max(T_i,T_j)^{-1/2}.
+\end{equation}
+For bounded $u_i,u_j$ the trivial upper bound is
+$(1+o(1))e^{-u_i-u_j}$. For like signs of the ordinates the second
+derivative of the phase in $x/X$ is at least a constant times the larger
+absolute ordinate in modulus. For opposite signs the first derivative
+has that lower bound and is monotone on at most two intervals. The
+amplitude after removing the displayed exponentials has uniformly
+bounded variation.
+
+In $\int G^2 e(-n\alpha)\dd\alpha$ discard noncoincident peaks by
+\sect{sec:overlaps}. At coincident centers Fourier inversion on the real
+line gives $J_{ij}$ times the numerator sum in \sect{sec:coeff}. The
+truncation error there saves a fixed power after at most $X^{.000002}$
+ordered pairs. Thus
+\[
+ \int_0^1G(\alpha)^2e(-n\alpha)\dd\alpha
+   =\frS(n)J(n)F(n)+O(X^{1-c}).
+\]
+For $p$ supported on exceptional even numbers, every corresponding
+coefficient of $S^2$ is $O(\sqrt X\log^3 X)$ since at least one
+summand is a proper prime power. By \eqref{eq:approx},
+\begin{equation}\label{eq:correlation}
+ \left|\sum_n p_n\frS(n)J(n)F(n)\right|\ll X^{1-c}
+       \qquad\text{if}\quad \sum_n p_n^2\le X^{-.49}.
+\end{equation}
+
+\subsection{Truncating the pairs}\label{sec:trim}
+
+Uniformly for $H\ge1$, the absolute contribution to $F$ from
+$\max(u_i,u_j)>H$ is $\ll e^{-.4H}$. To see this, put the larger
+parameter in $[m,m+1)$ and set $B=\exp(20(m+1))$. If either
+\[
+ D_{ij}=\frac{[r_i,r_j]}{([r_i,r_j],n)}
+ \qquad\text{or}\qquad \max(T_i,T_j)
+\]
+exceeds $B$, then \eqref{eq:arith} or \eqref{eq:arch} saves
+$e^{-9(m+1)}$ while the full-box count costs $O(e^{6.4(m+1)})$ for
+pairs. Otherwise put the smaller parameter in $[l,l+1)$, $0\le l\le m$.
+For large $X$ the relevant heights are at most $X^{.00001}$ since
+$m\le b_*\log X$. The second row of \sect{sec:restricted} gives
+$O(e^{1.06(l+1)})$ first choices. For each such $i$ and nonzero
+coefficient the possible $j$ satisfy $\cond(\chi_i\chi_j)\le B$.
+Their pairwise quotient conductors are at most $B^2\le X^{.0001}$.
+The third row gives $O(e^{.36(m+1)})$ choices, including a possible
+extra pole. Layer endpoints are capped at $b_*\log X$. Multiplying by
+\eqref{eq:arch} and summing bounds this layer by
+\[
+ \ll\sum_{l=0}^m e^{.06l-.64m}\ll e^{-.58m}.
+\]
+Summing proves the assertion. At bounded $H$ the full-box list is bounded.
+We can then truncate the heights and $D_{ij}$ at sufficiently large
+fixed constants at any prescribed further uniform cost by
+\eqref{eq:arith}--\eqref{eq:arch}.
+
+\section{Positivity in the presence of a possible Siegel zero}\label{sec:siegel}
+
+There is a small absolute $c_1>0$ such that the full box of
+\sect{sec:density} contains at most one zero with $u<c_1$. Such a zero is
+simple and real and belongs to a real character. We give the standard
+argument in these ranges. At $\sigma=1+a/\log X$, $0<a<1$, $b=t\log X$,
+the completed logarithmic derivative gives
+\[
+ \begin{aligned}
+ -\frac1{\log X}\Rea\frac{L'}L(\sigma+it,\chi)
+ &\le\ind_{\chi\ \mathrm{principal}}\frac{a}{a^2+b^2}+O(1)\\
+ &\quad-\sum_\rho\frac{a+u_\rho}
+ {(a+u_\rho)^2+(b-\gamma_\rho\log X)^2}
+ \end{aligned}
+\]
+uniformly for moduli $\le X^{1.04}$ and $|t|\le2X^{.52}$.
+Missing Euler factors cost $O(1)$ in this normalization. The classical
+$\zeta$ region excludes a principal near zero. For a putative
+nonprincipal zero take $t=\gamma$ and sum $3+4\Rea z+\Rea z^2$ on units
+with $z=\chi(n)n^{-it}$ against $\Lambda(n)n^{-\sigma}/\log X$.
+The polynomial is nonnegative. The first two terms cost at most
+$3/a-4/(a+u)+O(1)$. If $\chi^2$ is nonprincipal the last term adds
+$O(1)$. If $\chi^2$ is principal and $t\ne0$, the conjugate zero supplies
+another subtraction $4(a+u)/((a+u)^2+4b^2)$, exceeding
+$a/(a^2+4b^2)$ for $u<a/10$. Choose $a$ small and $c_1<a/10$.
+A repeated real zero or two distinct primitive real characters are
+excluded by $1+\chi$ or $(1+\chi)(1+\psi)$ on the common units, giving
+$1/a-2/(a+c_1)+O(1)$ as upper bound. The product of distinct primitive
+real characters is nonprincipal.
+
+Write the possible first zero as $1-\delta_1$ of $\chi_1$ with conductor
+$r_1$, and let $\tau=\delta_1\log X$. First consider any sequence
+$X\to\infty$ along which $\tau\to0$. Necessarily $r_1\to\infty$.
+Siegel's theorem gives $\delta_1\gg_\eps r_1^{-\eps}$ for every $\eps>0$,
+so $\tau=X^{-o(1)}$. Set
+\[
+ L_1=\log(1/\tau),\qquad U_0=100L_1,\qquad
+ B=\exp(20(U_0+1))=X^{o(1)} .
+\]
+
+For every other primitive zero $1-\delta+i\gamma$ of $\chi$ with
+conductor $r$ in the model, $\delta_1<\delta<1/7$. The
+Deuring--Heilbronn input of Pintz
+\cite[Theorem 4, (2.26)--(2.27)]{P19} is, for fixed small $\eps>0$ and
+$Y\ge Y_0(\eps)$,
+\begin{equation}\label{eq:pintz}
+ \begin{aligned}
+ Y&=\bigl(r_1^2r\cond(\chi_1\chi)(|\gamma|+2)^2\bigr)^{3/8},\\
+ \delta_1&\ge
+ (1-\eps)(1-6\delta)(\log 2)\,
+ \frac{Y^{-(1+\eps)\delta/(1-6\delta)}}{\log Y}.
+ \end{aligned}
+\end{equation}
+The same primitive character is allowed, and the principal case uses
+conductor one. See also the discussion after (4.24) in \cite{P19}.
+Here $Y$ grows with $r_1$. No other zero can have bounded $u$ on this
+sequence since $\log Y=O(\log X)$. By \sect{sec:trim}, the contribution
+involving any other zero is uniformly $o(1)$. If $r_1/(r_1,n)>B$,
+\eqref{eq:arith} gives $F(n)=1+o(1)$.
+
+\paragraph{The four terms.}
+Now suppose $r_1/(r_1,n)\le B$. The four terms involving only the pole
+and the first zero have a uniform lower bound $\gg\tau$. Indeed use the
+unit average of \sect{sec:coeff} and the probability measure
+\[
+ \dd\omega_n(x)=\frac{w(x/X)w((n-x)/X)}{J(n)}\dd x .
+\]
+Index the first zero by $1$ and the pole by $0$. With $\mathbb E_a$ the
+uniform average over permitted residue pairs modulo $r_1$, the sum of
+these terms is exactly
+\[
+ \begin{aligned}
+ &1-K(\chi_1,\chi_0,n)\frac{J_{10}(n)}{J(n)}
+   -K(\chi_0,\chi_1,n)\frac{J_{01}(n)}{J(n)}
+   +K(\chi_1,\chi_1,n)\frac{J_{11}(n)}{J(n)}\\
+ &\quad=\mathbb E_a\int_0^n
+ \bigl(1-\chi_1(a)x^{-\delta_1}\bigr)
+ \bigl(1-\chi_1(n-a)(n-x)^{-\delta_1}\bigr)\dd\omega_n(x).
+ \end{aligned}
+\]
+Here $\chi_0$ denotes the conductor-one character. Both factors are
+nonnegative. The second is at least $1-(X/4)^{-\delta_1}\gg\tau$ on
+the support. The first is at least one on $\chi_1(a)=-1$, an event of
+probability at least $1/3$ for large $X$. Indeed the mean of $\chi_1(a)$
+is the single-character ratio in \eqref{eq:arith}, zero unless
+$r_1\mid r_1/(r_1,n)$ and then $O(r_1^{-.45})$.
+
+\paragraph{The error relative to the real-zero parameter.}
+We need an error $o(\tau)$ here. Retain only
+\begin{equation}\label{eq:active}
+ u_i,u_j\le U_0,\qquad T_i,T_j,D_{ij}\le B .
+\end{equation}
+The error in imposing \eqref{eq:active} is $o(\tau)$ by \sect{sec:trim}
+and, for the second cutoff,
+the full-box count $O(e^{3.2U_0})$ per index and saving $B^{-.45}$.
+Call a conductor active if its index meets these individual $u,T$
+restrictions and $r/(r,n)\le B$. This includes the first character.
+Except on a set of at most $X^{.49+o(1)}$ integers, every two active
+conductors, allowing repetition, have lcm at most $X^{.51}$. Otherwise
+their lcm $d$ divides $kln$ for integers $1\le k,l\le B$. There are
+$X^{o(1)}$ choices of the two indices in the whole box and of $k,l$,
+and each progression has at most $1+XB^2/d$ points.
+
+At a surviving target each active $r$ and $\cond(\chi_1\chi)$ is at most
+$X^{.51}$. Thus $\log Y/\log X\le1.5\cdot.51+o(1)$. For a retained
+nonzero coefficient with the first zero the product conductor is at most
+$B$. For a partner of the pole, $r\le B$ and
+$\cond(\chi_1\chi)\le r_1 B$. In both special cases
+$\log Y/\log X\le(9/8)\cdot.51+o(1)$. Taking logarithms in
+\eqref{eq:pintz} gives
+\[
+ L_1\le (1+\eps)\frac{u}{1-6\delta}\frac{\log Y}{\log X}+O(1).
+\]
+Since $\delta\le U_0/\log X=o(1)$, all other active zeros have
+$u\ge L_1/.79$ and partners of the pole or first zero have
+$u\ge L_1/.60$, for sufficiently small fixed $\eps$.
+
+With a fixed pole or first zero the remaining partners have pairwise
+quotient conductors at most $B^2$ by \eqref{eq:arith}. The third row
+of \sect{sec:restricted} and \eqref{eq:arch} bound their sum by
+$O(\exp(-.64L_1/.60))=o(\tau)$. For two other indices use the fourth
+row of \sect{sec:restricted} on the active set for the smaller parameter
+and the third row on its partners for the larger. Their total is
+\[
+ \ll\sum_{m\ge l\ge\lfloor L_1/.79\rfloor}e^{-.29l-.64m}
+ \ll e^{-.93L_1/.79}=o(\tau).
+\]
+This proves $F(n)\gg\tau$ off the deleted set.
+
+Consequently there is a fixed $\tau_0>0$ such that for all sufficiently
+large $X$ with $\tau\le\tau_0$ we can discard at most $X^{.493}$ targets
+and obtain $F(n)\ge c\tau$ elsewhere for a fixed $c>0$. Otherwise
+we could choose violating blocks with $X$ growing and $\tau\to0$,
+contradicting the uniform four-term lower bound and the
+$X^{.49+o(1)}$ estimate. The lower bound is ineffective but exceeds a
+constant times $X^{-\eps}$ for every fixed $\eps>0$.
+
+\section{Ordinary blocks and completion of the proof}\label{sec:end}
+
+In all remaining blocks there is no primitive real zero of a nonprincipal
+real character of conductor $\le X^{.52}$ with $u<\tau_0$, taking
+$\tau_0<c_1$. Fix $0<c_0\le\min(.0001,\tau_0/5)$. By \sect{sec:trim}
+truncate to $u_i,u_j\le H$, $|\gamma_i|,|\gamma_j|\le T$ and
+$D_{ij}\le C$, with $H,T,C$ fixed and $C$ integral, at cost $<c_0/16$.
+Terms with one pole and one zero require bounded conductor by
+\eqref{eq:arith}, impossible for large $X$ at bounded heights and $u$
+by nonvanishing on the line one.
+
+For each even $n$ let $d$ be the lcm of the conductors on the bounded
+list that divide $C!\,n$, with empty lcm one. Every retained conductor
+divides $d$ since $D_{ij}\mid C!$ and $[r_i,r_j]\mid D_{ij}n$.
+There are only boundedly many possible $d$ at each $X$. For $d>X^s$
+discard the progression $d\mid C!\,n$. Its step $d/(d,C!)$ gives
+$O_C(X^{1-s})$ points. For the remaining values put
+\[
+ q=d\lfloor X^s/d\rfloor,\qquad X^s/2\le q\le X^s .
+\]
+
+Induce to $q$ all characters on the list whose conductors divide $d$.
+Distinct primitive sources remain distinct. Even the additional
+characters modulo $q$ meet the real-zero cutoff of
+Proposition~\ref{prop:packet}, since $L=(3/4)\log q\ge(\log X)/5$
+and $q\le X^{.52}$. Join characters whose quotient conductor is at most
+$C$ and take connected components. Along a path the quotient conductor
+divides $C!$ since each edge quotient is induced from it. Every retained
+pair with nonzero coefficient belongs to one such packet after conjugating
+the second occurrence, by \eqref{eq:arith}. The list is closed under
+conjugation.
+
+Since $u\ge A\lambda$, the bounded-parameter estimate of
+\sect{sec:realmodel} and \eqref{eq:packet} bound the absolute contribution
+of all retained zero pairs by
+\[
+ (1+o(1))\sum_{\calP}\left(\sum_{j\in\calP}e^{-A\lambda_j}\right)^2
+ \le 1-c_0/4+o(1).
+\]
+The pole pair equals one. Hence $F(n)\ge c_0/8$ for large $X$ on the
+complement of the discarded progressions.
+
+\begin{proof}[Proof of Theorem~\ref{thm:goldbach}]
+In both cases the excluded count is $O(X^{1-s})$ since $.493<79/159$.
+If at least $X^{.49}$ exceptional even numbers remained in the block,
+the uniform probability on them would meet \eqref{eq:correlation}.
+Its left side is $\gg_\eps X^{1-\eps}$ by positivity, $\frS(n)\gg1$
+and $J(n)\gg X$, using \sect{sec:siegel} in the real-zero case.
+Taking $\eps<c$ contradicts \eqref{eq:correlation} for sufficiently
+large $X$. Thus the block count is $O(X^{79/159})$. Summing dyadically
+proves the assertion. The use of Siegel's theorem makes the threshold
+ineffective.
+\end{proof}
+
+\section{Limits of the counting and scaling arguments}\label{sec:limits}
+
+\paragraph{The sharp criterion for absolute pair counts.}
+Let $u_i\ge0$ be a finite list partitioned into packets. For each
+$U\ge0$ suppose that the total count through $U$ is at most $Ce^{asU}$
+and the count in each packet at most $Ce^{bsU}$, where $a\ge b\ge0$,
+$s>0$ and $C$ is independent of the top of the list. Give each ordered
+pair in one packet weight $e^{-u_i-u_j}$. These bounds alone imply
+uniform exponential decay of the tail $\max(u_i,u_j)>H$ exactly when
+\[
+ (a+b)s<2.
+\]
+Indeed, placing the smaller and larger parameters in unit layers $l\le m$,
+count the first entry globally and its partner locally. The tail is at most
+a constant times
+\[
+ \sum_{m\ge\lfloor H\rfloor}e^{(bs-1)m}
+   \sum_{0\le l\le m}e^{(as-1)l}.
+\]
+Both $bs-1$ and $(a+b)s-2$ are negative under the criterion, absorbing
+even the factor $m+1$ when $as=1$. Conversely, put all entries at a single
+large $M>H$, in $\lfloor e^{(a-b)sM}\rfloor$ packets of size
+$\lfloor e^{bsM}\rfloor$. Both count bounds hold with $C=1$ at every
+$U$. Since $\lfloor t\rfloor\ge t/2$ for $t\ge1$, the weight is at least
+$\tfrac18\exp(((a+b)s-2)M)$. Thus a remote layer can retain positive
+weight at equality and grow exponentially above it. This extremal list
+makes no assertion about the distribution of actual zeros.
+
+At bounded heights the primitive-family bound of \sect{sec:inputs} with
+$R=X^s$ supplies only $a=4+2\eps$. Even granting $b=0$, the limiting
+endpoint is $s=1/2$, where the idealized $\eps=0$ estimate still fails
+the criterion. Discarding multiples of steps above $X^s$ for a power
+saving below $X^{1/2}$ requires $s>1/2$. A logarithmic or $X^{o(1)}$
+loss leaves no power margin. In \sect{sec:trim} the restricted counts
+give $1.06+.36=1.42<2$ in $\log X$ units. The same upper-bound argument
+works for a symmetric relation whose neighbors obey the second count,
+without a packet partition.
+
+For the single window of \sect{sec:window}, a loss
+$(dT)^{\kappa(1-\beta)}$ against $X^{-2(1-\beta)}$ calls for
+$\kappa\log(dT)/\log X<2$. Here $2.5\cdot.790=1.975$.
+Substitution of $d^2T$ at $d=X^{.788}$ and $T=X^{.002}$ would give
+$2.5(2\cdot.788+.002)=3.945$. Nor does convergence give a universal
+margin below the pole contribution one. At any fixed $u_0$ a packet of
+$\lceil e^{u_0}\rceil$ entries already has squared mass at least one and
+fits the count bounds for a sufficiently large fixed $C$. This is why
+the finite-parameter tests in Sections~\ref{sec:prime}--\ref{sec:finite}
+are needed even inside the convergent range.
+
+\paragraph{Why cube conductors cannot simply be deleted.}
+For a large odd prime $p$ take $d=p^3$, $X=p^{25/4}$. Then $d=X^{.48}$
+and the even multiples of $d$ in $[X,2X]$ number $X/(2d)+O(1)\asymp
+X^{.52}$. There are primitive odd characters modulo $d$, for instance
+a faithful character of the cyclic unit group. For such $\chi$ and each
+such multiple $n$, one has $n-a\equiv-a\bmod d$ on the permitted units,
+so
+\[
+ K(\chi,\overline{\chi},n)=\chi(-1)=-1.
+\]
+The coefficient has full modulus and adverse sign. Deleting the entire
+progression or assuming a uniform saving in the absolute coefficient
+cannot give the target exponent. This example implies neither a bad zero
+nor an exceptional Goldbach integer.
+
+\paragraph{The length threshold and the classical alternative.}
+Suppose arbitrary primitive conductor $r$ admits a power saving for
+lengths at least $r^{\theta+\eps}$ for every fixed $\eps>0$.
+With $Q=q^\kappa$, Sections~\ref{sec:prime}--\ref{sec:detector} need
+cancellation beyond $Q^{1/3+\nu}$ for every fixed $\nu>0$.
+The length condition from this input is $\kappa\ge3\theta$.
+For the fixed certificate $A=53/20$, majorizing $X^{\beta-1}$ by
+$e^{-A\lambda}$ for all $q\le X^s$ requires $A\kappa s\le1$.
+For $\kappa\ge.75$ the first-zero comparisons of \sect{sec:pair} keep
+the same conservative endpoints on rescaling by $\kappa$.
+Thus for $\theta\ge1/4$ this calculation permits at most
+$s=1/(3A\theta)$, and allows $s>1/2$ exactly when
+\[
+ \theta<\frac2{3A}=\frac{40}{159}.
+\]
+This is a limitation of the specified tests and normalization.
+\[
+ \begin{array}{l|ccc}
+ \text{Interval estimate}&\kappa&s&1-s\\ \hline
+ \text{Burgess with parameter three}&1&20/53&33/53\\
+ \text{Lemma~\ref{lem:short}}&3/4&80/159&79/159
+ \end{array}
+\]
+
+To see the first row directly, omit Lemma~\ref{lem:short} and put
+$Q=q$, $L=\log q$, $s=20/53$, keeping $A=53/20$. Burgess saves a
+power at lengths $\ge Q^{1/3+\nu}$ for every primitive conductor
+dividing $q$. Inclusion-exclusion for induced characters costs a divisor
+factor. Bounded conductors still work beyond $Q^\nu$. These are the only
+interval estimates needed in Sections~\ref{sec:prime}--\ref{sec:finite}.
+The semicircle calculation still gives $1/6$, the sieve threshold remains
+$1/3$, and the normalized published first-zero bounds can only improve.
+The real and bounded-square comparisons were proved in the test units.
+Periodicity beyond $Q^{10}$ still handles the detector tail.
+Sections~\ref{sec:density}--\ref{sec:siegel} already use the classical
+parameter-three bound at growing heights independently of the auxiliary
+lemma. In \sect{sec:end} one still has $q\le X^{.52}$ and
+$L\ge(\log X)/5$. The exceptional progressions now cost $O(X^{33/53})$,
+and $.49,.493<33/53$. Thus the same packet and spectral arguments give
+$E(X)\ll X^{33/53}$, where $33/53<.66$.
+
+\section*{Reproducibility}
+The accompanying \texttt{verify.py} requires only the Python standard
+library, version 3.9 or later. From the release directory run
+\begin{center}
+\texttt{OMP\_NUM\_THREADS=1 python3 -I -B -W error verify.py}
+\end{center}
+The program checks the finite inequalities and exponent margins.
+It uses the stated published estimates as inputs. The analytic arguments
+are given in the text.
+
+\section*{AI Disclosure}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{Aquila}
+W.~Aquila, Additive energy and the exceptional set in Goldbach's problem,
+preprint (2026), \hexagon{2611.01316v2}.
+
+\bibitem{Burgess}
+D.~A.~Burgess, The character sum estimate with $r=3$,
+\emph{J. London Math. Soc.} (2) \textbf{33} (1986), 219--226.
+\doi{10.1112/jlms/s2-33.2.219}.
+
+\bibitem{Droll}
+A.~D.~Droll, Goldbach's conjecture holds for all but $O(X^{0.129})$ even
+numbers up to $X$, preprint (2026), \hexagon{2611.01394v1}.
+
+\bibitem{Graham}
+S.~Graham, An asymptotic estimate related to Selberg's sieve,
+\emph{J. Number Theory} \textbf{10} (1978), 83--94.
+\doi{10.1016/0022-314X(78)90010-0}.
+
+\bibitem{HB}
+D.~R.~Heath-Brown, Zero-free regions for Dirichlet $L$-functions, and the
+least prime in an arithmetic progression, \emph{Proc. London Math. Soc.}
+(3) \textbf{64} (1992), 265--338. \doi{10.1112/plms/s3-64.2.265}.
+
+\bibitem{IK}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory},
+Amer. Math. Soc. Colloq. Publ. \textbf{53}, American Mathematical Society,
+Providence, RI, 2004.
+
+\bibitem{Jutila}
+M.~Jutila, On Linnik's constant, \emph{Math. Scand.} \textbf{41}
+(1977), 45--62. \doi{10.7146/math.scand.a-11701}.
+
+\bibitem{Li99}
+Hongze Li, The exceptional set of Goldbach numbers,
+\emph{Quart. J. Math. Oxford Ser.} (2) \textbf{50} (1999), 471--482.
+\doi{10.1093/qjmath/50.200.471}.
+
+\bibitem{Li00}
+Hongze Li, The exceptional set of Goldbach numbers (II),
+\emph{Acta Arith.} \textbf{92} (2000), 71--88.
+\doi{10.4064/aa-92-1-71-88}.
+
+\bibitem{Huixi}
+Huixi Li, Short character sums for arbitrary moduli,
+preprint, December 24, 2026,
+\href{https://hexagonmath.org/2612.07415v1}{Hexagon:2612.07415v1}.
+
+\bibitem{LL}
+Huixi Li and Zhixin Liu, Fourth moments of prime exponential sums and
+exceptional sets for sums and differences of primes, preprint (2026),
+\arxiv{2610.26756v1}.
+
+\bibitem{Lu}
+W.~C.~Lu, Exceptional set of Goldbach number, \emph{J. Number Theory}
+\textbf{130} (2010), 2359--2392. \doi{10.1016/j.jnt.2010.03.017}.
+
+\bibitem{Mont}
+H.~L.~Montgomery, \emph{Topics in Multiplicative Number Theory},
+Lecture Notes in Math. \textbf{227}, Springer-Verlag, Berlin, 1971.
+
+\bibitem{MV}
+H.~L.~Montgomery and R.~C.~Vaughan, The exceptional set of Goldbach's
+problem, \emph{Acta Arith.} \textbf{27} (1975), 353--370.
+\doi{10.4064/aa-27-1-353-370}.
+
+\bibitem{P18}
+J.~Pintz, A new explicit formula in the additive theory of primes with
+applications II. The exceptional set in Goldbach's problem, preprint
+(2018), \arxiv{1804.09084v2}.
+
+\bibitem{P19}
+J.~Pintz, Some new density theorems for Dirichlet $L$-functions, in
+\emph{Number Theory Week 2017}, Banach Center Publ. \textbf{118} (2019),
+231--244. \doi{10.4064/bc118-14}.
+
+\bibitem{P23}
+J.~Pintz, A new explicit formula in the additive theory of primes with
+applications I. The explicit formula for the Goldbach problem and the
+Generalized Twin Prime Problem, \emph{Acta Arith.} \textbf{210} (2023),
+53--94. \doi{10.4064/aa220728-31-3}.
+
+\bibitem{PA}
+J.~Pintz and I.~Alth\"ofer, The Goldbach exceptional set: an exponent
+of $7/12$ and conditional refinements, preprint (2026),
+\arxiv{2610.15559v1}.
+
+\bibitem{Wronski}
+M.~Wro\'nski, Coupled sieve weights for the binary Goldbach exceptional
+set, preprint, December 31, 2026, \hexagon{2612.13167v1}.
+
+\bibitem{Xyl}
+T.~Xylouris, On the least prime in an arithmetic progression and estimates
+for the zeros of Dirichlet $L$-functions, \emph{Acta Arith.}
+\textbf{150} (2011), 65--91. \doi{10.4064/aa150-1-4}.
+
+\bibitem{Zhao}
+G.~Zhao, The exceptional set of Goldbach problem and Linnik's constant,
+preprint, revised January 2026, \arxiv{2511.05631v2}.
+
+\bibitem{Zhou}
+T.~Zhou, L.~Zou, K.~Yang, X.~Miao and T.~Yang, A mean-square estimate
+for the binary Goldbach problem under Dirichlet GRH, preprint (2026),
+\hexagon{2612.01454v1}.
+
+\end{thebibliography}
+\end{document}

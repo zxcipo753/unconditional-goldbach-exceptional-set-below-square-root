@@ -1,0 +1,35 @@
+{
+  "title": "The binary Goldbach exceptional set below the square-root barrier",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2027-01-01",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "The manuscript gives an unconditional bound E(X) = O(X^(79/159)) for the number of positive even integers up to X that are not sums of two primes. The exponent equals 1/2 - 1/318. The argument combines an approximation on the large spectrum of a probability measure with a fixed-modulus estimate for groups of Dirichlet zeros. It treats a possible exceptional real zero separately. The accompanying standalone Python program checks the finite weight inequalities and exponent margins by integer and rational arithmetic. The implied constant is ineffective.",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "binary Goldbach problem",
+    "exceptional sets",
+    "Dirichlet L-functions",
+    "zero-density estimates",
+    "character sums",
+    "interval arithmetic"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/unconditional-goldbach-exceptional-set-below-square-root",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

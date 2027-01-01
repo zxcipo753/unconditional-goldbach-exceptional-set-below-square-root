@@ -1,0 +1,32 @@
+cff-version: "1.2.0"
+message: "Please cite this release when using the manuscript or its finite certificate."
+type: software
+title: "The binary Goldbach exceptional set below the square-root barrier"
+version: "1.0.0"
+date-released: "2027-01-01"
+authors:
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+contact:
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+repository-code: "https://github.com/zxcipo753/unconditional-goldbach-exceptional-set-below-square-root"
+license: "MIT"
+abstract: >-
+  Manuscript and standalone Python verifier for the unconditional bound
+  E(X) = O(X^(79/159)) on the binary Goldbach exceptional set.
+  The verifier checks the finite weight inequalities and exponent margins
+  using integer and rational arithmetic.
+keywords:
+  - "binary Goldbach problem"
+  - "exceptional sets"
+  - "Dirichlet L-functions"
+  - "zero-density estimates"
+  - "character sums"
+  - "interval arithmetic"
