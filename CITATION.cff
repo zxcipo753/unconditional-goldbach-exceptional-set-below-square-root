@@ -15,7 +15,7 @@ contact:
     family-names: "Peng"
     orcid: "https://orcid.org/0009-0009-2486-2485"
     email: "qianpeng@student.unimelb.edu.au"
-version: "1.3.0"
+version: "1.3.1"
 date-released: "2027-01-01"
 doi: "10.5281/zenodo.25860118"
 repository-code: "https://github.com/zxcipo753/unconditional-goldbach-exceptional-set-below-square-root"

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Offline verifier for the finite parts of main.tex. Python 3.9+, standard library.
-No computed zero data, floating-point comparisons, network or external files.
+No computed zero data, floating-point comparisons or network access.
+By default no external files are needed. With --check-release main.tex,
+also compare the two source files and check the printed numerical summaries.
 Values in the certificate are integers. See parse() for the field order.
 """
 from math import isqrt
@@ -248,12 +250,13 @@ def energy(x,y,m,slopes):
 def detector_spec(b,x,y,m,slopes,cap):
     x,y,m,cap=map(Q,(x,y,m,cap))
     c=Q(1,3)+x
-    assert 0<energy(x,y,m,slopes)<=cap
+    E=energy(x,y,m,slopes)
+    assert 0<E<=cap
     k=2*(b+2*x+c+y)
-    return c,y,k,int(1000*m),cap/x
+    return (c,y,k,int(1000*m),cap/x),E
 
-NZ=detector_spec(Q(1,3),'.037','.176','3.5',(120,133,123,103,78,43),'6.767')
-NV=detector_spec(0,'.018','.084','4.5',(119,123,115,102,85,56),'25.129')
+NZ,EZ=detector_spec(Q(1,3),'.037','.176','3.5',(120,133,123,103,78,43),'6.767')
+NV,EV=detector_spec(0,'.018','.084','4.5',(119,123,115,102,85,56),'25.129')
 
 def source(v,x):
     return sexp(v.numerator,v.denominator,x)
@@ -1238,15 +1241,19 @@ def compare_detectors():
     bottom=Q(new_det(1,t,t),S)
     assert L>=loL>0 and top>=bottom>0
     z=Q(23164159,C)
+    endpoints=[]
     for label,l,r in [('R6',Q(strong_det(XZ,t,t),S),upper_raised(XZ)),
                       ('Averaged',bottom,top)]:
         lo=Q(ex(-2*A40*u)[0],S)/(L*z*r)
         hi=Q(ex(-2*A40*u)[1],S)/(loL*z*l)
         i=floorq(lo*10**6)
+        assert Q(i,10**6) < lo
         assert 0<lo<=hi<Q(i+1,10**6)
         assert i==(1982024 if label=='R6' else 506835)
+        endpoints.append((Q(i,10**6),Q(i+1,10**6)))
         print(label,'at 4.2+ with A=20/9, ratio between',i,'and',i+1,'millionths.',flush=True)
     assert bottom>Q('3.9')*upper_raised(XZ)
+    return endpoints
 
 def tail40(base,z):
     # Uniform unmarked packets. The global charge is z/C times Z.
@@ -1396,8 +1403,9 @@ def separating_rows(data,other=None,maximum=14000):
         factor=mass*S/(p+q*f)**2
         yield [ceilq(factor*g) for g in charges]
 
-def dual_check(data):
+def dual_check(data,release=False):
     assert len(DUAL)==44 and all((j<20)==(d[4]<=2300) for j,d in enumerate(DUAL))
+    summary=[]
     for maximum,mass,norm,bound,multiply in [(2300,1071826248,1000300000,'1.071',5),
                                              (14000,1194635576,1002300000,'1.19',1)]:
         assert sum(d[-1] for d in DUAL if d[4]<=maximum)==mass
@@ -1405,8 +1413,14 @@ def dual_check(data):
         sums=list(map(sum,zip(*cols)))
         assert len(sums)==49 and max(sums)<=norm and sums[1]*multiply<=norm
         assert mass>Q(bound)*norm
+        if release:
+            assert sums[0]==1000000661
+            assert sums[1]==(169435574 if maximum==2300 else 1002285387)
+            assert max(sums[2:])==1000215589
+            summary.append((len(cols),mass,norm,sums[1],norm))
         print('Dual check',len(cols),'tests. Maximum column score',max(sums),'Z score',sums[1],
               'required cost above',bound,flush=True)
+    return summary
 
 def library():
     # Extra columns for the negative result only. Units and ranges as in main.tex.
@@ -1443,8 +1457,139 @@ def library_job(data,rows):
         count+=len(values)
     return best,short,count
 
-def main():
+def between(text,start,end):
+    """Select one delimited passage within a section (bytes or text)."""
+    assert text.count(start)==1, start
+    tail=text.partition(start)[2]
+    assert end in tail, end
+    return tail.partition(end)[0]
+
+def release_source(path):
+    from hashlib import sha256
+    from pathlib import Path
+    import re
+    tex=Path(path).read_bytes()
+    source=Path(__file__).read_bytes()
+    body,marker,appendix=tex.partition(b'\\appendix\n')
+    assert marker and marker not in appendix
+    blocks=appendix.split(b'\\subsection{')[1:]
+    assert len(blocks)==3
+    pins={
+        'PEN': (64,1813,'0845a388afc276ad1298a508325da0a836072545764c2c72ea7e72c57ebb1699'),
+        'CERT': (4437,145419,'f94b470c46681f0e8e64da43bac1963072fee3b66b059ec68e6d605399d61468'),
+        'DUAL': (44,1413,'7047b51f170d427b4c8bba6b39beca451f43ddc70aa77a22e89b162fd2c63751'),
+    }
+    for name,(lines,size,digest) in pins.items():
+        section,=[s for s in blocks if s.partition(b'\n')[0].endswith(b'('+name.encode()+b')}')]
+        literal=between(section,b'\\begin{verbatim}\n',b'\\end{verbatim}\n')
+        if name=='CERT':
+            other=between(source,b'\nCERT="""\n',b'"""\n')
+        else:
+            declaration=b'PEN={}' if name=='PEN' else b'DUAL=[]'
+            other=between(source,b'\n'+declaration+b'\nfor line in """\n',b'""".strip().splitlines():\n')
+        assert literal==other, (name,'source mismatch')
+        assert literal.endswith(b'\n') and literal.count(b'\n')==lines, name
+        assert len(literal)==size and sha256(literal).hexdigest()==digest, name
+        print(name,lines,'lines,',size,'bytes, SHA-256',digest,flush=True)
+    # Typesetting variations are allowed only outside the verbatim blocks.
+    prose=re.sub(r'(?<=\d)(?:\{,\}|,|\\,)(?=\d{3}(?!\d))','',body.decode('utf-8'))
+    return ' '.join(prose.split())
+
+def release_records(data,early,cost):
+    expected={
+        'H': (1,41,999800023,[(650,650)]),
+        'A': (26,1058,999800026,[(545,560)]),
+        'T': (28,1086,999800023,[(451,454)]),
+        'R': (62,2135,999800028,[(460,470),(476,482),(578,584)]),
+        'Early R': (14,149,999800002,[(15,18)]),
+    }
+    stats={}
+    for kind in expected:
+        group=early if kind=='Early R' else [d for d in data if d[0][0]==kind]
+        high=max(map(cost,group))
+        ties=sorted(d[0][1:3] for d in group if cost(d)==high)
+        stats[kind]=(len(group),sum(len(rows) for _,rows in group),high,ties)
+        assert stats[kind]==expected[kind], (kind,stats[kind])
+    return stats
+
+def release_library(data,choices):
+    # Check inclusion with the internal coefficient set to one, including code 1.
+    head,rows=next(d for d in data if d[0][:2]==('R',578))
+    base=set(choices)
+    assert len(rows)==47
+    for row in rows:
+        unit=(*row[:4],0,1,row[6])
+        assert unit in base
+        if row[4]:
+            test=Test(head,unit)
+            r=test.resp(584)
+            assert row[4]==1 and test.h<=1129 and r>0 and test.C2<r*r<6*test.B+test.C2
+
+def release_summaries(tex,data,early,cost,ratios,dual,counts,unconditioned,total,score):
+    import re
+    def check(passage,*expected):
+        numbers=tuple(map(Q,re.findall(r'-?(?:\d+\.\d+|\.\d+|\d+)',passage)))
+        assert numbers==expected, (passage,numbers,expected)
+    def table(section):
+        rows=between(section,r'\midrule',r'\bottomrule').split(r'\\')
+        assert not rows.pop().strip()
+        return [row.strip().split('&') for row in rows]
+    def interval(a,b):
+        return f'[.{a:03d},.{b:03d}]'
+
+    assert 6766376005 < C*EZ < 6766376006
+    assert 25128326140 < C*EV < 25128326141
+    energy_text=between(tex,r'\subsection{Exact evaluation}',r'\section{The first occurrences}')
+    z,v=floorq(C*EZ),floorq(C*EV)
+    check(between(energy_text,'upper sums lie between','for $Z$'),z,z+1)
+    check(between(energy_text,'for $Z$, and','for $V$'),v,v+1)
+    check(between(energy_text,'Only the upper caps','enter the weights'),NZ[-1]*Q('.037'),NV[-1]*Q('.018'))
+
+    head,rows=worked=next(d for d in data if d[0][:2]==('R',578))
+    check(between(tex,'For example, the R record on','The same record'),
+          *(Q(x,1000) for x in head[1:6]),Q(head[7],C),Q(head[9],C),len(rows),
+          Q(sum(row[5] for row in rows),C),Q(cost(worked),C))
+    stats=release_records(data,early,cost)
+    summary=between(tex,'The certificate contains',r'\end{tabular}')
+    check(between(summary,'The maximum record cost is',r'\]'),max(map(cost,data)),C,1)
+    check(summary.partition('The maximum record cost is')[0],len(PEN),len(data),sum(len(r) for _,r in data))
+    n,_,high,ties=stats['Early R']
+    check(between(summary,'For the','The six disjoint'),n,Q(early[-1][0][2],1000),20,9,
+          high,C,Q(high,C),*(Q(x,1000) for x in ties[0]))
+    check(between(summary,'The counts are','rectangle tests'),*counts)
+    entries=table(summary)
+    assert [row[0] for row in entries]==list('HATR')
+    for kind,nrecords,nrows,maximum,where in entries:
+        n,k,high,ties=stats[kind]
+        assert tuple(map(int,(nrecords,nrows,maximum)))==(n,k,high)
+        if kind=='H':
+            assert where==r'minimum $\ge.650$'
+        else:
+            assert where.replace(' ','')==','.join('$'+interval(a,b)+'$' for a,b in ties), where
+
+    old,new=table(between(tex,r'\subsection{What the averaged detector gains}',
+                         r'\subsection{Two tests with unchanged coefficients}'))
+    assert (old[0],new[0])==(r'\text{Earlier }Z',r'\text{Averaged }Z')
+    assert [tuple(map(Q,row[1:])) for row in (old,new)]==ratios
+    family=between(tex,r'\subsection{The finite family of columns}',r'\subsection{A rational dual certificate}')
+    check(between(family,'the actual','Gaussian columns.'),len(rows),total)
+    check(between(family,'This gives','conditioned columns.'),unconditioned,total-unconditioned)
+    assert max(d[4] for d in DUAL[:20])==2283
+    assert max(d[4] for d in DUAL)==6549
+    proof=between(tex,r'\label{dual}',r'\end{proof}')
+    assert [tuple(map(int,row)) for row in table(proof)]==dual
+    check(between(proof,'largest rounded Gaussian score in the extra library is','in both cases'),score)
+    _,mass,D,Z,_=dual[0]
+    check(between(proof,'In the first row','On all'),5,Z,D,mass,D,Q('1.071'))
+    n,mass,D,_,_=dual[1]
+    check(between(proof,'On all','These are integer comparisons'),n,mass,D,Q('1.19'))
+    check(between(tex,'The largest $t$ in the first twenty rows is','Hence even'),Q(max(d[4] for d in DUAL[:20]),1000))
+
+def main(release_path=None):
     from concurrent.futures import ProcessPoolExecutor
+    release=release_path is not None
+    if release:
+        tex=release_source(release_path)
     data=parse()
     assert len(data)==117
     assert len(PEN)==64 and sum(len(r) for _,r in data)==4320
@@ -1453,8 +1598,8 @@ def main():
     scales()
     for key,val in PEN.items():
         validate_penalty(*key,*val)
-    compare_detectors()
-    dual_check(data)
+    ratios=compare_detectors()
+    dual=dual_check(data,release)
     gap(data,'A',286,1777,1061591)
     gap(data,'R',578,1579,1130088)
     tail40(4100,14500000)
@@ -1470,6 +1615,8 @@ def main():
     print('Checking',len(data),'records and',sum(len(r) for _,r in data),'Gaussian rows.',flush=True)
     choices=list(library())
     assert len(choices)==len(set(choices))==22934
+    if release:
+        release_library(data,choices)
     with ProcessPoolExecutor(max_workers=6) as pool:
         tasks=[pool.submit(batch,data[i::6]) for i in range(6)]
         checks=[pool.submit(library_job,data,choices[i::12]) for i in range(12)]
@@ -1488,6 +1635,12 @@ def main():
     assert largest==999800028 and max(map(cost,early))==999800002
     assert largest==max(map(cost,data))<999950000
     assert tuple(sum(v[i] for v in results) for i in (1,2,3))==(99869,14732080,58502463)
+    if release:
+        assert max(small)==max(best)==1000215589
+        assert sum(total)==27698 and sum(total)-len(choices)==4764
+        counts=tuple(sum(v[i] for v in results) for i in (1,2,3))
+        release_summaries(tex,data,early,cost,ratios,dual,counts,len(choices),sum(total),max(best))
+        print('Release checks passed for energies, records, ratio endpoints, library and dual scores.')
     print('Packet ranges, interval tests, rectangle tests',*[sum(v[i] for v in results) for i in (1,2,3)])
     print('Largest record cost',largest,'/ 1000000000.')
     print('PASS for all records at 200/87 by monotonicity. Full 20/9 coverage remains open.')
@@ -5932,4 +6085,10 @@ R 640 650 640 1061 3 15 133540666 0 13936312 0 0 0 0 0 0
 3700 1300 900 80 0 96657 2100
 """
 if __name__=="__main__":
-    main()
+    import sys
+    if len(sys.argv)==1:
+        main()
+    elif len(sys.argv)==3 and sys.argv[1]=='--check-release':
+        main(sys.argv[2])
+    else:
+        raise SystemExit('Usage: verify.py [--check-release main.tex]')

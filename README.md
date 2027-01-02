@@ -1,6 +1,6 @@
 # An unconditional Goldbach exceptional set bound of exponent 0.42
 
-Peiwei Wu and Qian Peng · 1 January 2027 · v1.3.0
+Peiwei Wu and Qian Peng · 1 January 2027 · v1.3.1
 
 [Concept DOI](https://doi.org/10.5281/zenodo.25860118) · [v1 DOI: 10.5281/zenodo.25860119](https://doi.org/10.5281/zenodo.25860119) · [GitHub repository](https://github.com/zxcipo753/unconditional-goldbach-exceptional-set-below-square-root)
 
@@ -31,6 +31,7 @@ Run the following command in the directory containing the script with Python 3.9
 
 ```sh
 python3 -I -B verify.py
+python3 -I -B verify.py --check-release main.tex
 ```
 
 The verifier uses the Python standard library, six worker processes, integer arithmetic and rational enclosures. It reads no external data and requires no network connection. Keep assertions enabled.
